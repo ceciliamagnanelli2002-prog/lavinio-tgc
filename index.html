@@ -363,7 +363,7 @@
       <button class="top-tab active" data-tab="home">Bustine</button>
       <button class="top-tab" data-tab="album">Album</button>
       <button class="top-tab" data-tab="rules">Regole</button>
-      <button class="top-tab" data-tab="admin">Admin</button>
+      <button class="top-tab" data-tab="admin" style="display:none;">Admin</button>
     </div>
     <div class="user-pill">
       <div class="user-avatar">L</div>
@@ -483,7 +483,7 @@
     <button class="nav-btn active" data-tab="home"><span>📦</span><span>Bustine</span></button>
     <button class="nav-btn" data-tab="album"><span>📖</span><span>Album</span></button>
     <button class="nav-btn" data-tab="rules"><span>🎲</span><span>Regole</span></button>
-    <button class="nav-btn" data-tab="admin"><span>⚙️</span><span>Admin</span></button>
+    <button class="nav-btn" data-tab="admin" style="display:none;"><span>⚙️</span><span>Admin</span></button>
   </nav>
 
   <div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
@@ -1006,7 +1006,42 @@ function renderKpis() {
   document.getElementById("btn-buy-pack").disabled = state.credits < 100;
 }
 
-function switchTab(tab) {
+const ADMIN_PIN_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; // PIN predefinito: 1234
+const ADMIN_SESSION_KEY = "lavinio_tgc_admin_ok";
+const IS_ADMIN_LINK = new URLSearchParams(window.location.search).get("admin") === "1";
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function ensureAdminUnlocked() {
+  if (!IS_ADMIN_LINK) return false;
+  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") return true;
+  const pin = window.prompt("Inserisci PIN Admin:");
+  if (!pin) return false;
+  const hash = await sha256Hex(pin.trim());
+  if (hash === ADMIN_PIN_HASH) {
+    sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    return true;
+  }
+  toast("PIN non valido");
+  return false;
+}
+
+function applyAdminVisibility() {
+  document.querySelectorAll('[data-tab="admin"]').forEach(el => {
+    el.style.display = IS_ADMIN_LINK ? "" : "none";
+  });
+}
+
+async function switchTab(tab) {
+  if (tab === "admin") {
+    const ok = await ensureAdminUnlocked();
+    if (!ok) {
+      tab = "home";
+    }
+  }
   document.querySelectorAll(".app-shell > section").forEach(s => s.style.display = s.id === "tab-" + tab ? "" : "none");
   document.querySelectorAll(".top-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -1079,6 +1114,7 @@ document.getElementById("btn-reset").addEventListener("click", () => {
   state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto");
 });
 
+applyAdminVisibility();
 claimDailyPackIfReady();
 renderKpis();
 renderBinder();
