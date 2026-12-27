@@ -297,11 +297,45 @@
   .slot.locked .card-shell { background: var(--slot-border); box-shadow: none; }
   .slot.locked .card-inner { background: linear-gradient(160deg, #3b4252, #262b36); display: grid; place-items: center; }
   .q-mark { font-size: 1.5rem; font-weight: 900; color: rgba(255,255,255,0.28); }
-  .rarity-pill {
-    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-    font-size: 0.62rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-    color: #fff; background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.35); white-space: nowrap;
+  .album-rarity-bar {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px;
   }
+  .rarity-stat-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 800;
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid rgba(15,23,42,0.12);
+    cursor: pointer; font-variant-numeric: tabular-nums;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .rarity-stat-pill:hover { transform: translateY(-1px); }
+  .rarity-stat-pill.active { box-shadow: 0 0 0 2px var(--accent); }
+  .rarity-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+  .rarity-stat-pill[data-rarity="Comune"] { color: #334155; border-color: rgba(100,116,139,0.45); background: #f1f5f9; }
+  .rarity-stat-pill[data-rarity="Comune"] .rarity-dot { background: #64748b; }
+  .rarity-stat-pill[data-rarity="Rara"] { color: #1d4ed8; border-color: rgba(59,130,246,0.55); background: #eff6ff; }
+  .rarity-stat-pill[data-rarity="Rara"] .rarity-dot { background: #2563eb; }
+  .rarity-stat-pill[data-rarity="Ultra rara"] { color: #7e22ce; border-color: rgba(168,85,247,0.6); background: #faf5ff; }
+  .rarity-stat-pill[data-rarity="Ultra rara"] .rarity-dot { background: #9333ea; }
+  .rarity-stat-pill[data-rarity="Leggendaria"] { color: #b45309; border-color: rgba(245,158,11,0.7); background: #fffbeb; }
+  .rarity-stat-pill[data-rarity="Leggendaria"] .rarity-dot { background: #d97706; }
+
+  .rarity-pill {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    font-size: 0.62rem; font-weight: 850; padding: 2px 9px; border-radius: 999px;
+    color: #fff; background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.42);
+    white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  .rarity-pill[data-rarity="Comune"] { background: rgba(51,65,85,0.92); border-color: #cbd5e1; }
+  .rarity-pill[data-rarity="Rara"] { background: rgba(29,78,216,0.94); border-color: #93c5fd; }
+  .rarity-pill[data-rarity="Ultra rara"] { background: rgba(126,34,206,0.95); border-color: #f0abfc; }
+  .rarity-pill[data-rarity="Leggendaria"] { background: linear-gradient(90deg, #b45309, #d97706); color: #fffbeb; border-color: #fde047; }
+
+  .front-rar[data-rarity="Comune"] { background: rgba(148,163,184,0.28); color: #e2e8f0; }
+  .front-rar[data-rarity="Rara"] { background: rgba(59,130,246,0.38); color: #bfdbfe; }
+  .front-rar[data-rarity="Ultra rara"] { background: rgba(168,85,247,0.42); color: #f5d0fe; }
+  .front-rar[data-rarity="Leggendaria"] { background: rgba(245,158,11,0.42); color: #fef08a; }
   .copy-tag {
     position: absolute; top: 5px; right: 5px; font-size: 0.62rem; font-weight: 900;
     padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
@@ -423,6 +457,7 @@
 
     <!-- ALBUM -->
     <section id="tab-album" style="display:none;">
+      <div class="album-rarity-bar" id="album-rarity-bar" aria-label="Riepilogo rarità album"></div>
       <div class="binder-frame">
         <div class="binder-rings" aria-hidden="true">
           <div class="binder-ring"></div><div class="binder-ring"></div>
@@ -444,10 +479,10 @@
         <table>
           <thead><tr><th>Rarità</th><th>Prob.</th><th>Riciclo</th></tr></thead>
           <tbody>
-            <tr><td>Comune</td><td>68%</td><td>20 cr</td></tr>
-            <tr><td>Rara</td><td>20%</td><td>45 cr</td></tr>
-            <tr><td>Ultra rara</td><td>9%</td><td>90 cr</td></tr>
-            <tr><td>Leggendaria</td><td>3%</td><td>200 cr</td></tr>
+            <tr><td>Comune</td><td>68%</td><td>15 cr</td></tr>
+            <tr><td>Rara</td><td>20%</td><td>35 cr</td></tr>
+            <tr><td>Ultra rara</td><td>9%</td><td>70 cr</td></tr>
+            <tr><td>Leggendaria</td><td>3%</td><td>150 cr</td></tr>
           </tbody>
         </table>
       </div>
@@ -759,7 +794,7 @@ const CATALOG = [
   }
 ];
 const WEIGHTS = { "Comune": 68, "Rara": 20, "Ultra rara": 9, "Leggendaria": 3 };
-const RECYCLE = { "Comune": 20, "Rara": 45, "Ultra rara": 90, "Leggendaria": 200 };
+const RECYCLE = { "Comune": 15, "Rara": 35, "Ultra rara": 70, "Leggendaria": 150 };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const STORAGE_KEY = "lavinio_tgc_state_v2";
 const OVERRIDE_KEY = "lavinio_tgc_overrides_v2";
@@ -770,6 +805,7 @@ function defaultState() {
 let state = loadState();
 let overrides = loadOverrides();
 let filterMode = "ALL";
+let rarityFilter = "ALL";
 let pageIndex = 0;
 let isOpening = false;
 
@@ -871,7 +907,7 @@ function openPackSequence() {
     art.appendChild(img);
     const cap = document.createElement("div");
     cap.className = "front-cap";
-    cap.innerHTML = `<span class="front-name">${card.name}</span><span class="front-rar">${card.rarity}</span>`;
+    cap.innerHTML = `<span class="front-name">${card.name}</span><span class="front-rar" data-rarity="${card.rarity}">${card.rarity}</span>`;
     surf.appendChild(art);
     surf.appendChild(cap);
     front.appendChild(surf);
@@ -931,7 +967,7 @@ function buildSlot(card, count) {
       const copy = document.createElement("div"); copy.className = "copy-tag"; copy.textContent = "x" + count;
       inner.appendChild(copy);
     }
-    const pill = document.createElement("div"); pill.className = "rarity-pill"; pill.textContent = card.rarity;
+    const pill = document.createElement("div"); pill.className = "rarity-pill"; pill.dataset.rarity = card.rarity; pill.textContent = card.rarity;
     inner.appendChild(pill);
   }
   shell.appendChild(inner);
@@ -955,8 +991,32 @@ function openModal(card, count) {
 }
 document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); });
 
+function renderRarityBar() {
+  const bar = document.getElementById("album-rarity-bar");
+  if (!bar) return;
+  const rarities = ["Comune", "Rara", "Ultra rara", "Leggendaria"];
+  bar.innerHTML = "";
+  rarities.forEach(rar => {
+    const total = CATALOG.filter(c => c.rarity === rar).length;
+    const owned = CATALOG.filter(c => c.rarity === rar && (state.owned[c.id] || 0) > 0).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "rarity-stat-pill" + (rarityFilter === rar ? " active" : "");
+    btn.dataset.rarity = rar;
+    btn.innerHTML = `<span class="rarity-dot"></span><span>${rar} ${owned}/${total}</span>`;
+    btn.addEventListener("click", () => {
+      rarityFilter = rarityFilter === rar ? "ALL" : rar;
+      pageIndex = 0;
+      renderRarityBar();
+      renderBinder();
+    });
+    bar.appendChild(btn);
+  });
+}
+
 function filteredCatalog() {
   return CATALOG.filter(c => {
+    if (rarityFilter !== "ALL" && c.rarity !== rarityFilter) return false;
     const owned = (state.owned[c.id] || 0) > 0;
     if (filterMode === "OWNED") return owned;
     if (filterMode === "MISSING") return !owned;
@@ -965,6 +1025,7 @@ function filteredCatalog() {
 }
 
 function renderBinder() {
+  renderRarityBar();
   const list = filteredCatalog();
   const perSpread = 12;
   const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
