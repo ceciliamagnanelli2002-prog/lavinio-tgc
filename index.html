@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef4fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Lavinio TGC</title>
+<style>
+  :root {
+    --bg-top: #eef4fb;
+    --bg-bottom: #dce8f6;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.12);
+    --binder-outer: #26211e;
+    --page-bg: #f6f2ea;
+    --page-shadow: rgba(15, 23, 42, 0.14);
+    --slot-border: rgba(15, 23, 42, 0.14);
+    --comune: #94a3b8;
+    --rara: #3b82f6;
+    --ultrarara: #a855f7;
+    --leggendaria: #f59e0b;
+    --nav-h: 66px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    padding: calc(10px + var(--safe-t)) 14px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 5px; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.3px; }
+  .brand span { font-size: 0.68rem; font-weight: 800; color: var(--muted); letter-spacing: 0.8px; }
+  .top-tabs { display: none; gap: 4px; align-items: center; }
+  @media (min-width: 760px) { .top-tabs { display: flex; } }
+  .top-tab {
+    background: transparent; border: none; color: var(--muted);
+    font-weight: 700; font-size: 0.9rem; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .top-tab.active { background: var(--accent-soft); color: var(--accent); }
+  .user-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: #f1f5f9; border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 0.82rem; font-weight: 700;
+  }
+  .user-avatar {
+    width: 26px; height: 26px; border-radius: 999px;
+    background: #c2410c; color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 800;
+  }
+
+  .app-shell {
+    width: 100%; max-width: 560px; margin: 0 auto;
+    padding: 12px 12px calc(var(--nav-h) + var(--safe-b) + 22px);
+  }
+  @media (min-width: 920px) { .app-shell { max-width: 1080px; } }
+
+  .subbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sub-tabs {
+    display: flex; gap: 6px; background: rgba(255,255,255,0.72);
+    padding: 4px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.08);
+  }
+  .sub-tab {
+    background: transparent; border: none; color: var(--muted);
+    font-weight: 750; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; min-height: 32px;
+  }
+  .sub-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+  .kpi-strip { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 750; color: var(--ink); }
+  .kpi-chip {
+    background: rgba(255,255,255,0.85); border: 1px solid rgba(15,23,42,0.08);
+    border-radius: 999px; padding: 5px 10px; font-variant-numeric: tabular-nums;
+  }
+
+  /* Bustina + animazione apertura */
+  .sheet {
+    background: rgba(255,255,255,0.94); border: 1px solid rgba(15,23,42,0.09);
+    border-radius: 20px; padding: 16px; box-shadow: 0 10px 26px rgba(15,23,42,0.08); margin-bottom: 12px;
+  }
+  .pack-hero { text-align: center; padding: 4px 0 2px; }
+  .pack-stage {
+    position: relative; width: 150px; aspect-ratio: 3 / 4; margin: 0 auto 12px;
+    perspective: 900px;
+  }
+  .pack-visual {
+    width: 100%; height: 100%; border-radius: 18px;
+    background: linear-gradient(150deg, #1d4ed8, #0f172a 58%, #d97706 170%);
+    border: 3px solid #fff;
+    box-shadow: 0 16px 32px rgba(15,23,42,0.28);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    position: relative; overflow: hidden; cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.35s ease;
+  }
+  .pack-visual::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 22px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 8px, transparent 8px 16px);
+    border-bottom: 1px dashed rgba(255,255,255,0.55);
+  }
+  .pack-visual.rip {
+    animation: packRip 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+  }
+  @keyframes packRip {
+    0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    35% { transform: scale(1.08) rotate(-3deg); filter: brightness(1.45); }
+    70% { transform: scale(1.16) translateY(-18px); opacity: 0.55; filter: brightness(2.2); }
+    100% { transform: scale(0.75) translateY(-48px); opacity: 0; }
+  }
+  .pack-shimmer {
+    position: absolute; inset: -40%;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.38) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: shimmer 3.2s infinite;
+  }
+  @keyframes shimmer {
+    0%, 65% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* 3 carte sbustate con 3D flip + alone rarità */
+  .rip-panel {
+    display: none;
+    background: linear-gradient(180deg, #161d2d, #0d121d);
+    color: #fff;
+    border-radius: 20px;
+    padding: 16px 12px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 16px 36px rgba(15,23,42,0.28);
+  }
+  .rip-panel.open { display: block; }
+  .rip-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; padding: 0 4px;
+  }
+  .rip-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  @media (max-width: 420px) {
+    .rip-grid { gap: 7px; }
+  }
+
+  .flip-card {
+    perspective: 900px;
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 3 / 4.28;
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .flip-card.deal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .flip-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
+  }
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 3px;
+    display: flex; flex-direction: column;
+  }
+  .flip-back {
+    background: linear-gradient(145deg, #334155, #1e293b);
+  }
+  .flip-card[data-rarity="Comune"] .flip-back {
+    box-shadow: 0 0 14px rgba(148, 163, 184, 0.45);
+    border: 1.5px solid rgba(203, 213, 225, 0.65);
+  }
+  .flip-card[data-rarity="Rara"] .flip-back {
+    box-shadow: 0 0 22px rgba(59, 130, 246, 0.82), 0 0 42px rgba(37, 99, 235, 0.35);
+    border: 1.5px solid #60a5fa;
+  }
+  .flip-card[data-rarity="Ultra rara"] .flip-back {
+    box-shadow: 0 0 26px rgba(168, 85, 247, 0.9), 0 0 48px rgba(147, 51, 234, 0.45);
+    border: 1.5px solid #e879f9;
+  }
+  .flip-card[data-rarity="Leggendaria"] .flip-back {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.98), 0 0 58px rgba(251, 191, 36, 0.6);
+    border: 1.5px solid #fde047;
+    animation: auraPulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes auraPulse {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.24); }
+  }
+  .back-surface {
+    flex: 1; border-radius: 11px;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,0.16), transparent 62%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 8px, transparent 8px 16px),
+      #0f172a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px; text-align: center;
+  }
+  .back-emblem {
+    width: 42px; height: 42px; border-radius: 999px;
+    display: grid; place-items: center; font-weight: 900; font-size: 0.9rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28);
+  }
+  .back-hint { font-size: 0.66rem; color: #cbd5e1; font-weight: 700; letter-spacing: 0.4px; }
+
+  .flip-front {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #94a3b8, #475569);
+  }
+  .flip-card[data-rarity="Rara"] .flip-front { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
+  .flip-card[data-rarity="Ultra rara"] .flip-front { background: linear-gradient(135deg, #e879f9, #7e22ce); }
+  .flip-card[data-rarity="Leggendaria"] .flip-front { background: linear-gradient(135deg, #fde047, #d97706); }
+  .front-surface {
+    flex: 1; border-radius: 11px; overflow: hidden; background: #0f172a;
+    display: flex; flex-direction: column;
+  }
+  .front-art { flex: 1; position: relative; overflow: hidden; }
+  .front-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .front-cap {
+    padding: 5px 6px; background: #0f172a; color: #f8fafc;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 0.7rem; font-weight: 800;
+  }
+  .front-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .front-rar {
+    font-size: 0.58rem; padding: 1px 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); flex-shrink: 0;
+  }
+
+  /* Raccoglitore Album */
+  .binder-frame {
+    background: linear-gradient(145deg, #332c27, var(--binder-outer));
+    border-radius: 22px; padding: 10px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255,255,255,0.14);
+    position: relative;
+  }
+  .binder-pages { display: grid; grid-template-columns: 1fr; gap: 6px; position: relative; }
+  @media (min-width: 780px) { .binder-pages { grid-template-columns: 1fr 1fr; gap: 14px; } }
+  .binder-page {
+    background: var(--page-bg); border-radius: 14px; padding: 12px 10px 10px;
+    box-shadow: inset 0 0 0 1px rgba(15,23,42,0.08), 0 4px 12px var(--page-shadow);
+  }
+  .page-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 460px) { .page-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; } }
+  .page-num { text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-top: 8px; }
+  .binder-rings { display: none; }
+  @media (min-width: 780px) {
+    .binder-rings {
+      display: flex; flex-direction: column; justify-content: space-evenly;
+      position: absolute; left: 50%; top: 18px; bottom: 18px; transform: translateX(-50%);
+      z-index: 5; pointer-events: none;
+    }
+    .binder-ring {
+      width: 24px; height: 12px; border-radius: 999px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b 65%, #334155);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+    }
+  }
+
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  .card-shell {
+    width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; padding: 3px;
+    background: linear-gradient(135deg, #94a3b8, #475569); position: relative; overflow: hidden;
+    box-shadow: 0 5px 12px rgba(15,23,42,0.16);
+  }
+  .card-shell[data-rarity="Rara"] { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
+  .card-shell[data-rarity="Ultra rara"] { background: linear-gradient(135deg, #e879f9, #7e22ce); }
+  .card-shell[data-rarity="Leggendaria"] { background: linear-gradient(135deg, #fde047, #d97706); }
+  .card-inner { width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #1e2430; position: relative; }
+  .card-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot.locked .card-shell { background: var(--slot-border); box-shadow: none; }
+  .slot.locked .card-inner { background: linear-gradient(160deg, #3b4252, #262b36); display: grid; place-items: center; }
+  .q-mark { font-size: 1.5rem; font-weight: 900; color: rgba(255,255,255,0.28); }
+  .rarity-pill {
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+    font-size: 0.62rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    color: #fff; background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.35); white-space: nowrap;
+  }
+  .copy-tag {
+    position: absolute; top: 5px; right: 5px; font-size: 0.62rem; font-weight: 900;
+    padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
+  }
+  .slot-id { font-size: 0.64rem; color: var(--muted); font-weight: 700; line-height: 1; }
+  .slot-name { font-size: 0.72rem; font-weight: 750; color: var(--ink); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot.locked .slot-name { color: var(--muted); font-weight: 600; }
+
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+  button {
+    background: #fff; color: var(--ink); border: 1px solid rgba(15,23,42,0.14);
+    border-radius: 12px; padding: 10px 14px; font-weight: 750; font-size: 0.88rem; cursor: pointer; min-height: 42px;
+  }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  @media (min-width: 520px) { .btn-row { flex-direction: row; justify-content: center; } }
+  .code-row { display: flex; gap: 8px; margin-top: 10px; }
+  input {
+    flex: 1; min-width: 0; background: #f8fafc; color: var(--ink);
+    border: 1px solid rgba(15,23,42,0.16); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; min-height: 42px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid rgba(15,23,42,0.08); font-size: 0.86rem; }
+
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    height: calc(var(--nav-h) + var(--safe-b)); padding-bottom: var(--safe-b);
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(15,23,42,0.09); display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  @media (min-width: 760px) { .bottom-nav { display: none; } }
+  .nav-btn {
+    background: transparent; border: none; border-radius: 0; min-height: unset; padding: 6px 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--muted); font-size: 0.72rem; font-weight: 750;
+  }
+  .nav-btn.active { color: var(--accent); }
+
+  .modal {
+    position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal.open { display: flex; }
+  .modal-box { width: 100%; max-width: 330px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 12px); transform: translateX(-50%);
+    z-index: 70; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 750; display: none; white-space: nowrap;
+  }
+  @media (min-width: 760px) { .toast { bottom: 18px; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LAVINIO <span>TGC</span></div>
+    <div class="top-tabs">
+      <button class="top-tab active" data-tab="home">Bustine</button>
+      <button class="top-tab" data-tab="album">Album</button>
+      <button class="top-tab" data-tab="rules">Regole</button>
+      <button class="top-tab" data-tab="admin">Admin</button>
+    </div>
+    <div class="user-pill">
+      <div class="user-avatar">L</div>
+      <span id="top-count">0/38</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <div class="subbar">
+      <div class="sub-tabs" id="album-filter-tabs">
+        <button class="sub-tab active" data-filter="ALL">Tutte</button>
+        <button class="sub-tab" data-filter="OWNED">Trovate</button>
+        <button class="sub-tab" data-filter="MISSING">Mancanti</button>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-chip">Bustine: <span id="kpi-packs">0</span></div>
+        <div class="kpi-chip">Crediti: <span id="kpi-credits">0</span></div>
+        <div class="kpi-chip">Gratis: <span id="kpi-timer">--:--:--</span></div>
+      </div>
+    </div>
+
+    <!-- HOME / BUSTINE -->
+    <section id="tab-home">
+      <div class="sheet pack-hero">
+        <div class="pack-stage">
+          <div class="pack-visual" id="pack-visual" title="Tocca per aprire">
+            <div class="pack-shimmer"></div>
+            <div style="font-size:0.65rem;font-weight:800;letter-spacing:1px;opacity:0.9;margin-top:8px;">BUSTA X3</div>
+            <div style="font-size:1.2rem;font-weight:900;">LAVINIO</div>
+            <div style="font-size:0.74rem;opacity:0.88;">Serie 1 · 38 carte</div>
+          </div>
+        </div>
+        <h2 style="margin:0 0 4px;font-size:1.12rem;">Apri una bustina</h2>
+        <div style="color:var(--muted);font-size:0.84rem;">Tocca la bustina o il bottone: le 3 carte escono coperte e illuminate per rarità.</div>
+        <div class="btn-row">
+          <button class="primary" id="btn-open-pack">Apri bustina</button>
+          <button id="btn-buy-pack">Compra (100 cr)</button>
+          <button id="btn-recycle-dupes">Ricicla doppioni</button>
+        </div>
+        <div class="code-row">
+          <input id="code-input" placeholder="Codice bonus (es. LAVINIO-START)">
+          <button id="btn-redeem">Riscatta</button>
+        </div>
+      </div>
+
+      <div class="rip-panel" id="rip-panel">
+        <div class="rip-head">
+          <div>
+            <div style="font-weight:850;font-size:0.95rem;">Carte nella bustina</div>
+            <div style="font-size:0.76rem;color:#cbd5e1;" id="rip-sub">Tocca ogni carta per girarla</div>
+          </div>
+          <button id="btn-flip-all" style="padding:7px 11px;min-height:34px;font-size:0.78rem;">Gira tutte</button>
+        </div>
+        <div class="rip-grid" id="rip-grid"></div>
+      </div>
+    </section>
+
+    <!-- ALBUM -->
+    <section id="tab-album" style="display:none;">
+      <div class="binder-frame">
+        <div class="binder-rings" aria-hidden="true">
+          <div class="binder-ring"></div><div class="binder-ring"></div>
+          <div class="binder-ring"></div><div class="binder-ring"></div>
+        </div>
+        <div class="binder-pages" id="binder-pages"></div>
+      </div>
+      <div class="pager">
+        <button id="btn-prev-page">← Precedente</button>
+        <div class="kpi-chip" id="page-indicator">Pagina 1 / 1</div>
+        <button id="btn-next-page">Successiva →</button>
+      </div>
+    </section>
+
+    <!-- REGOLE -->
+    <section id="tab-rules" style="display:none;">
+      <div class="sheet">
+        <h3 style="margin:0 0 8px;">Probabilità &amp; Riciclo</h3>
+        <table>
+          <thead><tr><th>Rarità</th><th>Prob.</th><th>Riciclo</th></tr></thead>
+          <tbody>
+            <tr><td>Comune</td><td>70%</td><td>20 cr</td></tr>
+            <tr><td>Rara</td><td>22%</td><td>45 cr</td></tr>
+            <tr><td>Ultra rara</td><td>7%</td><td>90 cr</td></tr>
+            <tr><td>Leggendaria</td><td>1%</td><td>200 cr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="tab-admin" style="display:none;">
+      <div class="sheet">
+        <h3 style="margin:0 0 8px;">Codici bustina</h3>
+        <div class="code-row">
+          <input id="new-code" placeholder="Es. CENA-SABATO">
+          <input id="new-code-packs" type="number" value="1" min="1" max="10" style="max-width:74px;">
+          <button class="primary" id="btn-create-code">Crea</button>
+        </div>
+        <div id="codes-list" style="margin-top:8px;color:var(--muted);font-size:0.84rem;"></div>
+      </div>
+      <div class="sheet">
+        <h3 style="margin:0 0 8px;">Backup &amp; Immagini locali</h3>
+        <div class="btn-row">
+          <button id="btn-export">Esporta JSON</button>
+          <label style="flex:1;">
+            <input type="file" id="import-json" accept="application/json" style="display:none;">
+            <div style="display:grid;place-items:center;min-height:42px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,0.14);font-weight:750;cursor:pointer;">Importa JSON</div>
+          </label>
+          <button id="btn-reset">Reset</button>
+        </div>
+        <div style="margin-top:10px;"><input type="file" id="multi-upload" accept="image/*" multiple></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home"><span>📦</span><span>Bustine</span></button>
+    <button class="nav-btn" data-tab="album"><span>📖</span><span>Album</span></button>
+    <button class="nav-btn" data-tab="rules"><span>🎲</span><span>Regole</span></button>
+    <button class="nav-btn" data-tab="admin"><span>⚙️</span><span>Admin</span></button>
+  </nav>
+
+  <div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+const CATALOG = [
+  {
+    "id": "01",
+    "name": "Gianlu",
+    "rarity": "Comune",
+    "image": "01_Gianluca_CT_Comune.jpeg",
+    "fallbackImage": "cards/01_Gianluca_CT_Comune.jpeg"
+  },
+  {
+    "id": "02",
+    "name": "Meli",
+    "rarity": "Comune",
+    "image": "02_Melissa_CW_Comune.jpeg",
+    "fallbackImage": "cards/02_Melissa_CW_Comune.jpeg"
+  },
+  {
+    "id": "03",
+    "name": "VR",
+    "rarity": "Comune",
+    "image": "03_Marco_VR_Comune.jpeg",
+    "fallbackImage": "cards/03_Marco_VR_Comune.jpeg"
+  },
+  {
+    "id": "04",
+    "name": "Ale",
+    "rarity": "Comune",
+    "image": "04_Alessandro_Comune.jpeg",
+    "fallbackImage": "cards/04_Alessandro_Comune.jpeg"
+  },
+  {
+    "id": "05",
+    "name": "Toni",
+    "rarity": "Comune",
+    "image": "05_Leonardo_Toni_Comune.jpeg",
+    "fallbackImage": "cards/05_Leonardo_Toni_Comune.jpeg"
+  },
+  {
+    "id": "06",
+    "name": "Lino",
+    "rarity": "Comune",
+    "image": "06_Marcolino_Comune.jpeg",
+    "fallbackImage": "cards/06_Marcolino_Comune.jpeg"
+  },
+  {
+    "id": "07",
+    "name": "Pippo",
+    "rarity": "Comune",
+    "image": "07_Pippo_Comune.jpeg",
+    "fallbackImage": "cards/07_Pippo_Comune.jpeg"
+  },
+  {
+    "id": "08",
+    "name": "Ema",
+    "rarity": "Comune",
+    "image": "08_Ema_Comune.jpeg",
+    "fallbackImage": "cards/08_Ema_Comune.jpeg"
+  },
+  {
+    "id": "09",
+    "name": "Cecia",
+    "rarity": "Comune",
+    "image": "09_Cecia_Comune.jpeg",
+    "fallbackImage": "cards/09_Cecia_Comune.jpeg"
+  },
+  {
+    "id": "10",
+    "name": "Spesone Capodanno",
+    "rarity": "Rara",
+    "image": "10_SpesoneCapodanno_Rara.jpeg",
+    "fallbackImage": "cards/10_SpesoneCapodanno_Rara.jpeg"
+  },
+  {
+    "id": "11",
+    "name": "Post Capodanno",
+    "rarity": "Ultra rara",
+    "image": "11_PostCapodanno_UltraRara.jpeg",
+    "fallbackImage": "cards/11_PostCapodanno_UltraRara.jpeg"
+  },
+  {
+    "id": "12",
+    "name": "Ciambella di Apollo",
+    "rarity": "Comune",
+    "image": "12_CiambelladiApollo_Comune.jpeg",
+    "fallbackImage": "cards/12_CiambelladiApollo_Comune.jpeg"
+  },
+  {
+    "id": "13",
+    "name": "Lavinio Mare",
+    "rarity": "Rara",
+    "image": "13_LavinioMare_Rara.jpeg",
+    "fallbackImage": "cards/13_LavinioMare_Rara.jpeg"
+  },
+  {
+    "id": "14",
+    "name": "Clown Coca Cola",
+    "rarity": "Leggendaria",
+    "image": "14_ClownCocaCola_Leggendaria.jpeg",
+    "fallbackImage": "cards/14_ClownCocaCola_Leggendaria.jpeg"
+  },
+  {
+    "id": "15",
+    "name": "Nun Mullà",
+    "rarity": "Leggendaria",
+    "image": "15_NunMullà_Leggendaria.jpeg",
+    "fallbackImage": "cards/15_NunMullà_Leggendaria.jpeg"
+  },
+  {
+    "id": "16",
+    "name": "Aglio & Olio",
+    "rarity": "Rara",
+    "image": "16_Aglio&Olio_Rara.jpeg",
+    "fallbackImage": "cards/16_Aglio&Olio_Rara.jpeg"
+  },
+  {
+    "id": "17",
+    "name": "Diamoci un taglio",
+    "rarity": "Rara",
+    "image": "17_Diamoci_un_taglio_Rara.jpeg",
+    "fallbackImage": "cards/17_Diamoci_un_taglio_Rara.jpeg"
+  },
+  {
+    "id": "18",
+    "name": "Il Bacio",
+    "rarity": "Ultra rara",
+    "image": "18_Il_Bacio_UltraRara.jpeg",
+    "fallbackImage": "cards/18_Il_Bacio_UltraRara.jpeg"
+  },
+  {
+    "id": "19",
+    "name": "In Tasca",
+    "rarity": "Ultra rara",
+    "image": "19_In_Tasca_Ultrarara.jpeg",
+    "fallbackImage": "cards/19_In_Tasca_Ultrarara.jpeg"
+  },
+  {
+    "id": "20",
+    "name": "Pescatori",
+    "rarity": "Comune",
+    "image": "20_Pescatori_Comune.jpeg",
+    "fallbackImage": "cards/20_Pescatori_Comune.jpeg"
+  },
+  {
+    "id": "21",
+    "name": "Qualcuno che ti guardi così",
+    "rarity": "Comune",
+    "image": "21_Giostre_Comune.jpeg",
+    "fallbackImage": "cards/21_Giostre_Comune.jpeg"
+  },
+  {
+    "id": "22",
+    "name": "Montiamo?",
+    "rarity": "Comune",
+    "image": "22_Beach_Comune.jpeg",
+    "fallbackImage": "cards/22_Beach_Comune.jpeg"
+  },
+  {
+    "id": "23",
+    "name": "Il Matrimonio",
+    "rarity": "Rara",
+    "image": "23_Il_Matrimonio_Rara.jpeg",
+    "fallbackImage": "cards/23_Il_Matrimonio_Rara.jpeg"
+  },
+  {
+    "id": "24",
+    "name": "Pasquetta",
+    "rarity": "Ultra rara",
+    "image": "24_Pasquetta_Ultrarara.jpeg",
+    "fallbackImage": "cards/24_Pasquetta_Ultrarara.jpeg"
+  },
+  {
+    "id": "25",
+    "name": "Che Amarezza",
+    "rarity": "Rara",
+    "image": "25_Che_Amarezza_Rara.jpeg",
+    "fallbackImage": "cards/25_Che_Amarezza_Rara.jpeg"
+  },
+  {
+    "id": "26",
+    "name": "Serata Cinese",
+    "rarity": "Rara",
+    "image": "26_Serata_Cinese_Rara.jpeg",
+    "fallbackImage": "cards/26_Serata_Cinese_Rara.jpeg"
+  },
+  {
+    "id": "27",
+    "name": "Serata a Latina",
+    "rarity": "Rara",
+    "image": "27_Serata_a_Latina_Rara.jpeg",
+    "fallbackImage": "cards/27_Serata_a_Latina_Rara.jpeg"
+  },
+  {
+    "id": "28",
+    "name": "Mr Toni",
+    "rarity": "Leggendaria",
+    "image": "28_Mr_Toni_Leggendaria.jpeg",
+    "fallbackImage": "cards/28_Mr_Toni_Leggendaria.jpeg"
+  },
+  {
+    "id": "29",
+    "name": "Er Sosia",
+    "rarity": "Leggendaria",
+    "image": "29_Er_Sosia_Leggendaria.jpeg",
+    "fallbackImage": "cards/29_Er_Sosia_Leggendaria.jpeg"
+  },
+  {
+    "id": "30",
+    "name": "La pesca",
+    "rarity": "Comune",
+    "image": "30_La_pesca_Comune.jpeg",
+    "fallbackImage": "cards/30_La_pesca_Comune.jpeg"
+  },
+  {
+    "id": "31",
+    "name": "Serata Giochi",
+    "rarity": "Comune",
+    "image": "31_Serata_Giochi_Comune.jpeg",
+    "fallbackImage": "cards/31_Serata_Giochi_Comune.jpeg"
+  },
+  {
+    "id": "32",
+    "name": "3 2 1 Via",
+    "rarity": "Rara",
+    "image": "32_3_2_1_Via_Rara.jpeg",
+    "fallbackImage": "cards/32_3_2_1_Via_Rara.jpeg"
+  },
+  {
+    "id": "33",
+    "name": "Estate",
+    "rarity": "Rara",
+    "image": "33_Estate_Rara.jpeg",
+    "fallbackImage": "cards/33_Estate_Rara.jpeg"
+  },
+  {
+    "id": "34",
+    "name": "Pulizie Estive",
+    "rarity": "Ultra rara",
+    "image": "34_Pulizie_Estive_Ultrarara.jpeg",
+    "fallbackImage": "cards/34_Pulizie_Estive_Ultrarara.jpeg"
+  },
+  {
+    "id": "35",
+    "name": "Lacrimoni",
+    "rarity": "Comune",
+    "image": "35_Lacrimoni_Comune.jpeg",
+    "fallbackImage": "cards/35_Lacrimoni_Comune.jpeg"
+  },
+  {
+    "id": "36",
+    "name": "Ponza",
+    "rarity": "Comune",
+    "image": "36_Ponza_Comune.jpeg",
+    "fallbackImage": "cards/36_Ponza_Comune.jpeg"
+  },
+  {
+    "id": "37",
+    "name": "Cenone di Capodanno",
+    "rarity": "Comune",
+    "image": "37_Cenone_di_Capodanno_Comune.jpeg",
+    "fallbackImage": "cards/37_Cenone_di_Capodanno_Comune.jpeg"
+  },
+  {
+    "id": "38",
+    "name": "Marinaretti",
+    "rarity": "Rara",
+    "image": "38_Marinaretti_Rara.jpeg",
+    "fallbackImage": "cards/38_Marinaretti_Rara.jpeg"
+  }
+];
+const WEIGHTS = { "Comune": 70, "Rara": 22, "Ultra rara": 7, "Leggendaria": 1 };
+const RECYCLE = { "Comune": 20, "Rara": 45, "Ultra rara": 90, "Leggendaria": 200 };
+const DAY_MS = 24 * 60 * 60 * 1000;
+const STORAGE_KEY = "lavinio_tgc_state_v2";
+const OVERRIDE_KEY = "lavinio_tgc_overrides_v2";
+
+function defaultState() {
+  return { packs: 1, credits: 0, lastFreeAt: 0, owned: {}, codes: { "LAVINIO-START": 1 }, usedCodes: {} };
+}
+let state = loadState();
+let overrides = loadOverrides();
+let filterMode = "ALL";
+let pageIndex = 0;
+let isOpening = false;
+
+function loadState() {
+  try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+  catch { return defaultState(); }
+}
+function loadOverrides() {
+  try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.style.display = "none", 2200);
+}
+
+function claimDailyPackIfReady() {
+  const now = Date.now();
+  if (!state.lastFreeAt || now - state.lastFreeAt >= DAY_MS) {
+    if (state.lastFreeAt) state.packs += 1;
+    state.lastFreeAt = now; saveState();
+  }
+}
+
+function cardImageSrc(card) { return overrides[card.id] || card.image; }
+function svgFallback(card) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="48%" fill="#fff" font-size="22" text-anchor="middle" font-family="sans-serif">#${card.id}</text><text x="50%" y="58%" fill="#cbd5e1" font-size="16" text-anchor="middle" font-family="sans-serif">${card.name}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+function bindFallback(img, card) {
+  let step = 0;
+  img.onerror = () => {
+    if (step === 0 && !overrides[card.id] && card.fallbackImage) { step = 1; img.src = card.fallbackImage; }
+    else { img.onerror = null; img.src = svgFallback(card); }
+  };
+}
+
+function pickRarity() {
+  const r = Math.random() * 100;
+  let acc = 0;
+  for (const [k, w] of Object.entries(WEIGHTS)) { acc += w; if (r < acc) return k; }
+  return "Comune";
+}
+function drawCard() {
+  const rar = pickRarity();
+  const pool = CATALOG.filter(c => c.rarity === rar);
+  const src = pool.length ? pool : CATALOG;
+  return src[Math.floor(Math.random() * src.length)];
+}
+
+function openPackSequence() {
+  if (isOpening || state.packs <= 0) return;
+  isOpening = true;
+  state.packs -= 1;
+  saveState();
+  renderKpis();
+
+  const packEl = document.getElementById("pack-visual");
+  packEl.classList.remove("rip");
+  void packEl.offsetWidth;
+  packEl.classList.add("rip");
+
+  const pulls = [drawCard(), drawCard(), drawCard()];
+  pulls.forEach(c => { state.owned[c.id] = (state.owned[c.id] || 0) + 1; });
+  saveState();
+
+  const panel = document.getElementById("rip-panel");
+  const grid = document.getElementById("rip-grid");
+  grid.innerHTML = "";
+  panel.classList.add("open");
+  document.getElementById("rip-sub").textContent = "Tocca ogni carta per girarla";
+
+  let flippedCount = 0;
+  pulls.forEach((card, idx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "flip-card";
+    wrap.dataset.rarity = card.rarity;
+
+    const inner = document.createElement("div");
+    inner.className = "flip-inner";
+
+    const back = document.createElement("div");
+    back.className = "flip-face flip-back";
+    back.innerHTML = `<div class="back-surface"><div class="back-emblem">LT</div><div class="back-hint">TOCCA PER GIRARE</div></div>`;
+
+    const front = document.createElement("div");
+    front.className = "flip-face flip-front";
+    const surf = document.createElement("div");
+    surf.className = "front-surface";
+    const art = document.createElement("div");
+    art.className = "front-art";
+    const img = document.createElement("img");
+    img.src = cardImageSrc(card);
+    img.alt = card.name;
+    bindFallback(img, card);
+    art.appendChild(img);
+    const cap = document.createElement("div");
+    cap.className = "front-cap";
+    cap.innerHTML = `<span class="front-name">${card.name}</span><span class="front-rar">${card.rarity}</span>`;
+    surf.appendChild(art);
+    surf.appendChild(cap);
+    front.appendChild(surf);
+
+    inner.appendChild(back);
+    inner.appendChild(front);
+    wrap.appendChild(inner);
+
+    wrap.addEventListener("click", () => {
+      if (!wrap.classList.contains("flipped")) {
+        wrap.classList.add("flipped");
+        flippedCount++;
+        if (flippedCount === pulls.length) {
+          document.getElementById("rip-sub").textContent = "Tutte scoperte! Tocca per ingrandire";
+        }
+      } else {
+        openModal(card, state.owned[card.id] || 1);
+      }
+    });
+
+    grid.appendChild(wrap);
+    setTimeout(() => wrap.classList.add("deal"), 260 + idx * 120);
+  });
+
+  setTimeout(() => {
+    packEl.classList.remove("rip");
+    isOpening = false;
+    renderKpis();
+  }, 660);
+}
+
+document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
+document.getElementById("pack-visual").addEventListener("click", openPackSequence);
+document.getElementById("btn-flip-all").addEventListener("click", () => {
+  const cards = document.querySelectorAll("#rip-grid .flip-card");
+  cards.forEach((c, i) => setTimeout(() => c.classList.add("flipped"), i * 110));
+  document.getElementById("rip-sub").textContent = "Tutte scoperte! Tocca per ingrandire";
+});
+
+function buildSlot(card, count) {
+  const locked = count === 0;
+  const slot = document.createElement("div");
+  slot.className = "slot" + (locked ? " locked" : "");
+  const shell = document.createElement("div");
+  shell.className = "card-shell";
+  shell.dataset.rarity = card.rarity;
+  const inner = document.createElement("div");
+  inner.className = "card-inner";
+  if (locked) {
+    inner.innerHTML = `<div class="q-mark">?</div>`;
+  } else {
+    const img = document.createElement("img");
+    img.src = cardImageSrc(card); img.alt = card.name; img.loading = "lazy";
+    bindFallback(img, card);
+    inner.appendChild(img);
+    if (count > 1) {
+      const copy = document.createElement("div"); copy.className = "copy-tag"; copy.textContent = "x" + count;
+      inner.appendChild(copy);
+    }
+    const pill = document.createElement("div"); pill.className = "rarity-pill"; pill.textContent = card.rarity;
+    inner.appendChild(pill);
+  }
+  shell.appendChild(inner);
+  const idEl = document.createElement("div"); idEl.className = "slot-id"; idEl.textContent = "#" + card.id;
+  const nameEl = document.createElement("div"); nameEl.className = "slot-name"; nameEl.textContent = locked ? "Da trovare" : card.name;
+  slot.appendChild(shell); slot.appendChild(idEl); slot.appendChild(nameEl);
+  slot.addEventListener("click", () => openModal(card, count));
+  return slot;
+}
+
+function openModal(card, count) {
+  const box = document.getElementById("modal-box");
+  box.innerHTML = "";
+  const slot = buildSlot(card, Math.max(1, count));
+  box.appendChild(slot);
+  const btn = document.createElement("button");
+  btn.textContent = "Chiudi"; btn.style.width = "100%"; btn.style.marginTop = "10px";
+  btn.onclick = () => document.getElementById("modal").classList.remove("open");
+  box.appendChild(btn);
+  document.getElementById("modal").classList.add("open");
+}
+document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); });
+
+function filteredCatalog() {
+  return CATALOG.filter(c => {
+    const owned = (state.owned[c.id] || 0) > 0;
+    if (filterMode === "OWNED") return owned;
+    if (filterMode === "MISSING") return !owned;
+    return true;
+  });
+}
+
+function renderBinder() {
+  const list = filteredCatalog();
+  const perSpread = 12;
+  const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+  if (pageIndex >= totalSpreads) pageIndex = 0;
+  const start = pageIndex * perSpread;
+  const slice = list.slice(start, start + perSpread);
+  const left = slice.slice(0, 6);
+  const right = slice.slice(6, 12);
+  const pagesEl = document.getElementById("binder-pages");
+  pagesEl.innerHTML = "";
+  const makePage = (items, num) => {
+    const p = document.createElement("div"); p.className = "binder-page";
+    const g = document.createElement("div"); g.className = "page-grid";
+    items.forEach(card => g.appendChild(buildSlot(card, state.owned[card.id] || 0)));
+    p.appendChild(g);
+    const pn = document.createElement("div"); pn.className = "page-num"; pn.textContent = String(num).padStart(2, "0");
+    p.appendChild(pn);
+    return p;
+  };
+  pagesEl.appendChild(makePage(left, pageIndex * 2 + 1));
+  if (right.length || window.innerWidth >= 780) pagesEl.appendChild(makePage(right, pageIndex * 2 + 2));
+  document.getElementById("page-indicator").textContent = `Pagina ${pageIndex + 1} / ${totalSpreads}`;
+  document.getElementById("btn-prev-page").disabled = pageIndex === 0;
+  document.getElementById("btn-next-page").disabled = pageIndex >= totalSpreads - 1;
+}
+
+function renderKpis() {
+  const now = Date.now();
+  const diff = Math.max(0, DAY_MS - (now - (state.lastFreeAt || now)));
+  const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+  const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+  const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  document.getElementById("kpi-timer").textContent = `${h}:${m}:${s}`;
+  document.getElementById("kpi-packs").textContent = state.packs;
+  document.getElementById("kpi-credits").textContent = state.credits;
+  const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
+  document.getElementById("top-count").textContent = `${unique}/${CATALOG.length}`;
+  document.getElementById("btn-open-pack").disabled = isOpening || state.packs <= 0;
+  document.getElementById("btn-buy-pack").disabled = state.credits < 100;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".app-shell > section").forEach(s => s.style.display = s.id === "tab-" + tab ? "" : "none");
+  document.querySelectorAll(".top-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  if (tab === "album") renderBinder();
+  if (tab === "admin") renderCodes();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterMode = btn.dataset.filter; pageIndex = 0;
+    document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+    renderBinder();
+  });
+});
+document.getElementById("btn-prev-page").addEventListener("click", () => { if (pageIndex > 0) { pageIndex--; renderBinder(); } });
+document.getElementById("btn-next-page").addEventListener("click", () => { pageIndex++; renderBinder(); });
+window.addEventListener("resize", renderBinder);
+
+document.getElementById("btn-buy-pack").addEventListener("click", () => {
+  if (state.credits < 100) return;
+  state.credits -= 100; state.packs += 1; saveState(); renderKpis(); toast("+1 bustina");
+});
+document.getElementById("btn-recycle-dupes").addEventListener("click", () => {
+  let gained = 0, count = 0;
+  for (const c of CATALOG) {
+    const n = state.owned[c.id] || 0;
+    if (n > 1) { const extra = n - 1; count += extra; gained += extra * (RECYCLE[c.rarity] || 20); state.owned[c.id] = 1; }
+  }
+  if (!count) return toast("Nessun doppione");
+  state.credits += gained; saveState(); renderKpis(); renderBinder(); toast(`Riciclati ${count} (+${gained} cr)`);
+});
+document.getElementById("btn-redeem").addEventListener("click", () => {
+  const code = document.getElementById("code-input").value.trim().toUpperCase();
+  if (!code) return;
+  if (state.usedCodes[code]) return toast("Codice già usato");
+  const bonus = state.codes[code];
+  if (!bonus) return toast("Codice non valido");
+  state.usedCodes[code] = true; state.packs += bonus; saveState(); renderKpis(); toast(`+${bonus} bustina`);
+});
+function renderCodes() {
+  document.getElementById("codes-list").textContent = "Codici: " + Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`).join(", ");
+}
+document.getElementById("btn-create-code").addEventListener("click", () => {
+  const code = document.getElementById("new-code").value.trim().toUpperCase();
+  const packs = Math.max(1, parseInt(document.getElementById("new-code-packs").value || "1", 10));
+  if (!code) return;
+  state.codes[code] = packs; saveState(); renderCodes(); toast("Codice creato");
+});
+document.getElementById("multi-upload").addEventListener("change", async (e) => {
+  for (const f of Array.from(e.target.files || [])) {
+    const m = f.name.match(/^(\d{2})/); if (!m) continue;
+    overrides[m[1]] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+  }
+  localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides)); renderBinder(); toast("Immagini aggiornate");
+});
+document.getElementById("btn-export").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = "lavinio-tgc-save.json"; a.click();
+});
+document.getElementById("import-json").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try { state = { ...defaultState(), ...JSON.parse(await f.text()) }; saveState(); renderKpis(); renderBinder(); renderCodes(); toast("Importato"); }
+  catch { toast("JSON non valido"); }
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OVERRIDE_KEY);
+  state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto");
+});
+
+claimDailyPackIfReady();
+renderKpis();
+renderBinder();
+renderCodes();
+setInterval(renderKpis, 1000);
+</script>
+</body>
+</html>
