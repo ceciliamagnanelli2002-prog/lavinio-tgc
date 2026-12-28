@@ -221,7 +221,7 @@
   .ov-rarity-banner[data-r="Ultra rara"] { color: #e9d5ff; text-shadow: 0 0 34px rgba(168,85,247,1); }
   .ov-rarity-banner[data-r="Leggendaria"] { color: #fef08a; text-shadow: 0 0 40px rgba(245,158,11,1); }
 
-  /* Bustina + striscia sigillata + fascio luce + uscita carta */
+  /* Bustina con striscia 10% + corpo 90% combacianti, senza bordo bianco */
   .ov-pack-scene {
     --tear: 0;
     position: relative;
@@ -232,6 +232,8 @@
     align-items: center;
     user-select: none;
     touch-action: none;
+    border: none;
+    background: transparent;
     filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.78));
     transform: translate3d(0, 0, 0);
     opacity: 1;
@@ -244,147 +246,131 @@
     pointer-events: none;
   }
 
+  /* Fascio di luce largo quanto la bustina, dal bordo dello strappo */
   .ov-pack-beam {
     position: absolute;
-    left: 50%;
-    bottom: 84%;
-    width: 118%;
+    left: 0;
+    right: 0;
+    bottom: 89%;
     height: 155%;
-    transform: translate3d(-50%, 18%, 0) scaleY(0.05);
+    transform: translate3d(0, 14%, 0) scaleY(0.05);
     transform-origin: 50% 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     opacity: 0;
     background:
       linear-gradient(0deg,
-        rgba(224, 242, 254, 0.92) 0%,
-        rgba(56, 189, 248, 0.42) 38%,
+        rgba(224, 242, 254, 0.94) 0%,
+        rgba(56, 189, 248, 0.46) 36%,
         rgba(56, 189, 248, 0.08) 72%,
         transparent 100%);
-    filter: blur(10px);
+    filter: blur(8px);
     transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
     will-change: transform, opacity;
   }
   .ov-pack-scene.beam-on .ov-pack-beam {
     opacity: 1;
-    transform: translate3d(-50%, 0%, 0) scaleY(1);
+    transform: translate3d(0, 0%, 0) scaleY(1);
   }
-  .ov-pack-scene.drop-out .ov-pack-beam {
-    opacity: 0;
-  }
+  .ov-pack-scene.drop-out .ov-pack-beam { opacity: 0; }
 
-  /* Striscia sigillata in alto (fase 1 ATTESA & fase 2 STRAPPO) */
-  .ov-seal-strip {
-    position: relative;
-    z-index: 8;
-    width: 100%;
-    height: 22px;
-    flex-shrink: 0;
-    border-radius: 6px 6px 2px 2px;
-    overflow: hidden;
+  /* Striscia superiore: 10% dell'immagine della bustina */
+  .ov-pack-top-strip {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
     cursor: grab;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,0.28), rgba(0,0,0,0.45)),
-      repeating-linear-gradient(90deg, #1e293b 0 5px, #0f172a 5px 10px);
-    border: 1px solid rgba(255,255,255,0.26);
-    clip-path: polygon(0% 100%, 2.5% 0%, 5% 100%, 7.5% 0%, 10% 100%, 12.5% 0%, 15% 100%, 17.5% 0%, 20% 100%, 22.5% 0%, 25% 100%, 27.5% 0%, 30% 100%, 32.5% 0%, 35% 100%, 37.5% 0%, 40% 100%, 42.5% 0%, 45% 100%, 47.5% 0%, 50% 100%, 52.5% 0%, 55% 100%, 57.5% 0%, 60% 100%, 62.5% 0%, 65% 100%, 67.5% 0%, 70% 100%, 72.5% 0%, 75% 100%, 77.5% 0%, 80% 100%, 82.5% 0%, 85% 100%, 87.5% 0%, 90% 100%, 92.5% 0%, 95% 100%, 97.5% 0%, 100% 100%);
-    transform: translate3d(calc(var(--tear) * 18px), calc(var(--tear) * -10px), 0) rotate(calc(var(--tear) * 4deg));
+    clip-path: polygon(0% 0%, 100% 0%, 100% 9.2%, 86% 11.4%, 68% 8.6%, 50% 11.6%, 32% 8.8%, 14% 11.2%, 0% 9.4%);
+    transform-origin: 15% 10%;
+    transform: translate3d(calc(var(--tear) * 24px), calc(var(--tear) * -14px), 0) rotate(calc(var(--tear) * 6deg));
     transition: transform 0.05s linear;
     will-change: transform, opacity;
   }
-  .ov-seal-strip:active { cursor: grabbing; }
+  .ov-pack-top-strip:active { cursor: grabbing; }
+  .ov-pack-top-strip img {
+    width: 100%; height: 100%; object-fit: cover; display: block; border: none;
+  }
   .ov-seal-glint {
     position: absolute;
-    top: 0; bottom: 0;
-    width: 34%;
+    left: 0; right: 0; top: 0; height: 11.5%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ov-seal-glint::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; width: 34%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.78), transparent);
     animation: sealGlint 2.1s ease-in-out infinite;
-    pointer-events: none;
   }
   @keyframes sealGlint {
     0% { transform: translateX(-140%); }
     100% { transform: translateX(380%); }
   }
-  .ov-seal-strip.ripped {
+  .ov-pack-top-strip.ripped {
     pointer-events: none;
     transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
-    transform: translate3d(165px, 115px, 0) rotate(68deg) scale(0.92);
+    transform: translate3d(175px, 125px, 0) rotate(72deg) scale(0.92);
     opacity: 0;
   }
 
-  /* Dorso che esce DA DENTRO la bustina (fase 4 USCITA) */
+  /* Carta nascosta DENTRO il corpo, ritagliata sul bordo dell'apertura */
   .ov-pack-card-peek {
     position: absolute;
-    left: 4.5%;
-    right: 4.5%;
-    top: 14px;
-    height: 84%;
-    z-index: 3;
-    border-radius: 13px;
+    left: 4.5%; right: 4.5%; top: 9.6%; bottom: 0;
+    z-index: 4;
     overflow: hidden;
     pointer-events: none;
-    transform: translate3d(0, 72%, 0);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .ov-pack-card-peek-inner {
+    width: 100%; height: 100%;
+    border-radius: 13px;
+    overflow: hidden;
+    transform: translate3d(0, 88%, 0);
     opacity: 0;
     transition: transform 0.96s cubic-bezier(0.18, 0.92, 0.25, 1), opacity 0.25s ease;
     will-change: transform, opacity;
   }
-  .ov-pack-scene.card-rising .ov-pack-card-peek {
+  .ov-pack-scene.card-rising .ov-pack-card-peek-inner {
     opacity: 1;
-    transform: translate3d(0, -34%, 0);
+    transform: translate3d(0, -36%, 0);
   }
-  .ov-pack-scene.drop-out .ov-pack-card-peek {
-    opacity: 0;
-  }
+  .ov-pack-scene.drop-out .ov-pack-card-peek-inner { opacity: 0; }
 
-  /* Corpo frontale della bustina */
-  .ov-pack-body {
+  /* Corpo inferiore: 90% dell'immagine della bustina, visibilmente più basso e aperto in alto */
+  .ov-pack-body-lower {
     position: relative;
-    z-index: 5;
-    flex: 1;
-    width: 100%;
-    border-radius: 2px 2px 10px 10px;
-    overflow: hidden;
-    background: #0f172a;
-    border-top: 2px solid rgba(255, 255, 255, 0.22);
-    transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    z-index: 6;
+    width: 100%; height: 100%;
+    border: none;
+    clip-path: polygon(0% 10.6%, 14% 12.4%, 32% 10.0%, 50% 12.8%, 68% 9.8%, 86% 12.6%, 100% 10.4%, 100% 100%, 0% 100%);
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
   }
-  .ov-pack-scene.lip-glow .ov-pack-body {
-    border-top: 3px solid #e0f2fe;
-    box-shadow: 0 -8px 28px rgba(125, 211, 252, 0.9), inset 0 6px 18px rgba(224, 242, 254, 0.55);
+  .ov-pack-scene.lip-glow .ov-pack-body-lower {
+    transform: translate3d(0, 1.8%, 0);
+    filter: drop-shadow(0 -6px 18px rgba(125, 211, 252, 0.92));
   }
-  .ov-pack-body img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  .ov-pack-body-lower img {
+    width: 100%; height: 100%; object-fit: cover; display: block; border: none;
   }
 
   .ov-pack-hint {
     margin-top: 12px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    font-size: 0.92rem; font-weight: 800; letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.92); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     transition: opacity 0.28s ease;
   }
   .ov-pack-hint.hide { opacity: 0; }
 
-  /* 3 trattini sotto la bustina (fase 3 LUCE) */
   .ov-pack-ticks {
-    display: none;
-    gap: 7px;
-    align-items: center;
-    justify-content: center;
-    margin-top: 12px;
+    display: none; gap: 7px; align-items: center; justify-content: center; margin-top: 12px;
   }
   .ov-pack-ticks.show { display: flex; }
   .ov-pack-tick {
-    width: 24px;
-    height: 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 0 10px rgba(186, 230, 253, 0.75);
+    width: 24px; height: 5px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 10px rgba(186, 230, 253, 0.75);
   }
 
   /* Carta singola con flip 3D + dorso azzurro tema Lavinio */
@@ -396,12 +382,8 @@
     will-change: transform, opacity;
   }
   .ov-card-wrap.open { display: block; }
-  .ov-card-wrap.from-pack {
-    transform: translate3d(0, -34%, 0);
-  }
-  .ov-card-wrap.centered {
-    transform: translate3d(0, 0, 0);
-  }
+  .ov-card-wrap.from-pack { transform: translate3d(0, -34%, 0); }
+  .ov-card-wrap.centered { transform: translate3d(0, 0, 0); }
   .ov-card-inner {
     width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
     transition: transform 0.62s cubic-bezier(0.18, 0.88, 0.25, 1);
@@ -751,22 +733,25 @@
       <div class="ov-pack-scene" id="ov-pack-scene">
         <div class="ov-pack-beam"></div>
 
-        <div class="ov-seal-strip" id="ov-seal-strip" title="Trascina per strappare">
-          <div class="ov-seal-glint"></div>
-        </div>
-
         <div class="ov-pack-card-peek" id="ov-pack-card-peek">
-          <div class="ov-face ov-back" style="position:relative;width:100%;height:100%;">
-            <div class="ov-back-surf">
-              <div class="ov-back-tie"></div>
-              <div class="ov-back-logo">LAVINIO TGC</div>
-              <div class="ov-back-bar"></div>
+          <div class="ov-pack-card-peek-inner" id="ov-pack-card-peek-inner">
+            <div class="ov-face ov-back" style="position:relative;width:100%;height:100%;">
+              <div class="ov-back-surf">
+                <div class="ov-back-tie"></div>
+                <div class="ov-back-logo">LAVINIO TGC</div>
+                <div class="ov-back-bar"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="ov-pack-body" id="ov-pack-body">
-          <img id="ov-pack-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
+        <div class="ov-pack-body-lower" id="ov-pack-body-lower">
+          <img id="ov-pack-body-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
+        </div>
+
+        <div class="ov-pack-top-strip" id="ov-pack-top-strip" title="Trascina per strappare">
+          <img id="ov-pack-strip-img" src="bustina-lavinio.jpg" alt="">
+          <div class="ov-seal-glint"></div>
         </div>
 
         <div class="ov-pack-hint" id="ov-pack-hint">Strappa la striscia in alto</div>
@@ -1011,7 +996,7 @@ function openPackSequence() {
   const stage = document.getElementById("ov-stage");
   const summary = document.getElementById("ov-summary");
   const packScene = document.getElementById("ov-pack-scene");
-  const sealStrip = document.getElementById("ov-seal-strip");
+  const topStrip = document.getElementById("ov-pack-top-strip");
   const packHint = document.getElementById("ov-pack-hint");
   const packTicks = document.getElementById("ov-pack-ticks");
   const cardWrap = document.getElementById("ov-card-wrap");
@@ -1023,7 +1008,8 @@ function openPackSequence() {
   const canvas = document.getElementById("ov-particles");
 
   const mainPackSrc = document.getElementById("pack-bg-img")?.src || "bustina-lavinio.jpg";
-  document.getElementById("ov-pack-img").src = mainPackSrc;
+  document.getElementById("ov-pack-body-img").src = mainPackSrc;
+  document.getElementById("ov-pack-strip-img").src = mainPackSrc;
 
   let phase = "wait"; // "wait" | "tearing" | "cards" | "summary"
   let idx = 0;
@@ -1054,7 +1040,7 @@ function openPackSequence() {
 
   packScene.style.display = "flex";
   packScene.classList.remove("beam-on", "card-rising", "lip-glow", "drop-out");
-  sealStrip.classList.remove("ripped");
+  topStrip.classList.remove("ripped");
   packHint.classList.remove("hide");
   packTicks.classList.remove("show");
   dots.classList.remove("show");
@@ -1179,22 +1165,18 @@ function openPackSequence() {
     packHint.classList.add("hide");
     playTone("rip");
 
-    // 2. STRAPPO: la striscia si stacca, vola via ruotando e cade con particelle
-    sealStrip.classList.add("ripped");
-    spawnParticles(canvas, "#e0f2fe", 36, 0.25);
+    topStrip.classList.add("ripped");
+    spawnParticles(canvas, "#e0f2fe", 36, 0.24);
 
-    // 3. LUCE (~1s): fascio di luce verticale + 3 trattini sotto la bustina
     timers.push(setTimeout(() => {
       packScene.classList.add("beam-on");
       packTicks.classList.add("show");
     }, 260));
 
-    // 4. USCITA (~1s): il dorso scivola verso l'alto da dentro la bustina, bordo illuminato
     timers.push(setTimeout(() => {
       packScene.classList.add("lip-glow", "card-rising");
     }, 950));
 
-    // 5. La bustina cade verso il basso ed esce dallo schermo, mentre il dorso scende al centro
     timers.push(setTimeout(() => {
       packScene.classList.add("drop-out");
       packTicks.classList.remove("show");
@@ -1213,26 +1195,26 @@ function openPackSequence() {
     }
   };
 
-  sealStrip.onpointerdown = (e) => {
+  topStrip.onpointerdown = (e) => {
     if (phase !== "wait") return;
     dragging = true;
     startX = e.clientX;
-    sealStrip.setPointerCapture?.(e.pointerId);
+    topStrip.setPointerCapture?.(e.pointerId);
   };
-  sealStrip.onpointermove = (e) => {
+  topStrip.onpointermove = (e) => {
     if (!dragging || phase !== "wait") return;
-    const rect = sealStrip.getBoundingClientRect();
+    const rect = topStrip.getBoundingClientRect();
     const dx = Math.max(0, e.clientX - startX);
     setTear(dx / Math.max(70, rect.width * 0.48));
     if (tearProgress >= 0.72) startTearSequence();
   };
-  sealStrip.onpointerup = () => {
+  topStrip.onpointerup = () => {
     if (!dragging) return;
     dragging = false;
     if (tearProgress >= 0.3) startTearSequence();
     else setTear(0);
   };
-  sealStrip.onclick = () => {
+  topStrip.onclick = () => {
     if (phase === "wait" && tearProgress === 0) startTearSequence();
   };
 
