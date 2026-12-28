@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/redeem-code"
+  to = "/.netlify/functions/redeem-code"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin-create-code"
+  to = "/.netlify/functions/admin-create-code"
+  status = 200
