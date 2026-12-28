@@ -179,28 +179,7 @@
     100% { transform: translateX(100%); }
   }
 
-  /* 3 carte sbustate con 3D flip + alone rarità */
-  .rip-panel {
-    display: none;
-    background: linear-gradient(180deg, #161d2d, #0d121d);
-    color: #fff;
-    border-radius: 20px;
-    padding: 16px 12px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 16px 36px rgba(15,23,42,0.28);
-  }
-  .rip-panel.open { display: block; }
-  .rip-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-bottom: 12px; padding: 0 4px;
-  }
-  .rip-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-  }
-  @media (max-width: 420px) {
-    .rip-grid { gap: 7px; }
-  }
-
+  /* 3D flip + alone rarità */
   .flip-card {
     perspective: 900px;
     cursor: pointer;
@@ -279,22 +258,69 @@
   .flip-card[data-rarity="Rara"] .flip-front { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
   .flip-card[data-rarity="Ultra rara"] .flip-front { background: linear-gradient(135deg, #e879f9, #7e22ce); }
   .flip-card[data-rarity="Leggendaria"] .flip-front { background: linear-gradient(135deg, #fde047, #d97706); }
-  .front-surface {
-    flex: 1; border-radius: 11px; overflow: hidden; background: #0f172a;
-    display: flex; flex-direction: column;
+
+  /* Overlay sbustamento stile JapaTGC */
+  .pack-overlay {
+    position: fixed; inset: 0; z-index: 55;
+    display: none; flex-direction: column; justify-content: space-between;
+    padding: calc(14px + var(--safe-t)) 16px calc(18px + var(--safe-b));
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(220,38,38,0.22) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
+    color: #fff; overflow: hidden;
+    transition: background 0.35s ease;
   }
-  .front-art { flex: 1; position: relative; overflow: hidden; }
-  .front-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .front-cap {
-    padding: 5px 6px; background: #0f172a; color: #f8fafc;
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    font-size: 0.7rem; font-weight: 800;
+  .pack-overlay.open { display: flex; }
+  .pack-overlay[data-rays="Rara"] {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(59,130,246,0.28), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(37,99,235,0.34) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
   }
-  .front-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .front-rar {
-    font-size: 0.58rem; padding: 1px 5px; border-radius: 999px;
-    background: rgba(255,255,255,0.16); flex-shrink: 0;
+  .pack-overlay[data-rays="Ultra rara"] {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(168,85,247,0.32), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(147,51,234,0.38) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
   }
+  .pack-overlay[data-rays="Leggendaria"] {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(245,158,11,0.36), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(217,119,6,0.42) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
+  }
+  .ov-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 2; }
+  .ov-dots { display: flex; gap: 6px; align-items: center; }
+  .ov-dot { width: 18px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.25); }
+  .ov-dot.active { background: #fff; }
+  .ov-controls { display: flex; gap: 8px; }
+  .ov-btn {
+    background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 6px 12px; min-height: 34px; font-size: 0.78rem; cursor: pointer;
+  }
+  .ov-stage {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; z-index: 2; gap: 12px;
+  }
+  .ov-tear-wrap { position: relative; width: min(260px, 72vw); aspect-ratio: 3 / 4.4; }
+  .ov-tear-strip {
+    position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: 4;
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    border-radius: 12px 12px 0 0; display: grid; place-items: center; font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.45s ease;
+  }
+  .ov-tear-strip.ripped { transform: translate(120px, -130px) rotate(28deg); opacity: 0; }
+  .ov-rarity-banner {
+    font-size: clamp(1.35rem, 5vw, 2.2rem); font-weight: 950; letter-spacing: 2px;
+    text-transform: uppercase; min-height: 2.4rem; text-align: center;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.7);
+  }
+  .ov-card-slot { width: min(250px, 68vw); aspect-ratio: 3 / 4.25; }
+  .ov-card-slot .flip-card { width: 100%; height: 100%; opacity: 1; transform: none; }
+  .ov-caption { text-align: center; font-size: 1.05rem; font-weight: 850; min-height: 1.6rem; }
+  .ov-summary { display: none; width: 100%; max-width: 520px; margin: auto; text-align: center; gap: 14px; flex-direction: column; }
+  .ov-summary.open { display: flex; }
+  .ov-sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ov-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; margin-top: 6px; }
+  .ov-bar > i { display: block; height: 100%; background: #ef4444; }
 
   /* Raccoglitore Album */
   .binder-frame {
@@ -375,10 +401,6 @@
   .rarity-pill[data-rarity="Ultra rara"] { background: rgba(126,34,206,0.95); border-color: #f0abfc; }
   .rarity-pill[data-rarity="Leggendaria"] { background: linear-gradient(90deg, #b45309, #d97706); color: #fffbeb; border-color: #fde047; }
 
-  .front-rar[data-rarity="Comune"] { background: rgba(148,163,184,0.28); color: #e2e8f0; }
-  .front-rar[data-rarity="Rara"] { background: rgba(59,130,246,0.38); color: #bfdbfe; }
-  .front-rar[data-rarity="Ultra rara"] { background: rgba(168,85,247,0.42); color: #f5d0fe; }
-  .front-rar[data-rarity="Leggendaria"] { background: rgba(245,158,11,0.42); color: #fef08a; }
   .copy-tag {
     position: absolute; top: 5px; right: 5px; font-size: 0.62rem; font-weight: 900;
     padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
@@ -489,17 +511,6 @@
           </div>
         </div>
       </div>
-
-      <div class="rip-panel" id="rip-panel">
-        <div class="rip-head">
-          <div>
-            <div style="font-weight:850;font-size:0.95rem;">Carte nella bustina</div>
-            <div style="font-size:0.76rem;color:#cbd5e1;" id="rip-sub">Tocca ogni carta per girarla</div>
-          </div>
-          <button id="btn-flip-all" style="padding:7px 11px;min-height:34px;font-size:0.78rem;">Gira tutte</button>
-        </div>
-        <div class="rip-grid" id="rip-grid"></div>
-      </div>
     </section>
 
     <!-- ALBUM -->
@@ -568,6 +579,38 @@
     <button class="nav-btn" data-tab="rules"><span>🎲</span><span>Regole</span></button>
     <button class="nav-btn" data-tab="admin" style="display:none;"><span>⚙️</span><span>Admin</span></button>
   </nav>
+
+  <div class="pack-overlay" id="pack-overlay" aria-hidden="true">
+    <div class="ov-top">
+      <div class="ov-dots" id="ov-dots"></div>
+      <div class="ov-controls">
+        <button type="button" class="ov-btn" id="ov-next">Avanti →</button>
+        <button type="button" class="ov-btn" id="ov-skip">Salta</button>
+      </div>
+    </div>
+    <div class="ov-stage" id="ov-stage">
+      <div class="ov-rarity-banner" id="ov-rarity-banner">STRIZZA IN ALTO</div>
+      <div class="ov-tear-wrap" id="ov-tear-wrap">
+        <div class="ov-tear-strip" id="ov-tear-strip">STRIZZA</div>
+        <div class="ov-card-slot" id="ov-card-slot"></div>
+      </div>
+      <div class="ov-caption" id="ov-caption">Tocca la carta per girarla</div>
+    </div>
+    <div class="ov-summary" id="ov-summary">
+      <h2 style="margin:0;letter-spacing:1px;">RIEPILOGO BUSTINA</h2>
+      <div class="ov-sum-grid" id="ov-sum-grid"></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:750;">
+          <span>Album</span><span id="ov-album-txt">0/50</span>
+        </div>
+        <div class="ov-bar"><i id="ov-album-bar" style="width:0%"></i></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary" id="ov-go-album">Vai all'album</button>
+        <button type="button" id="ov-close">Chiudi</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
   <div class="toast" id="toast"></div>
@@ -698,86 +741,122 @@ function openPackSequence() {
   saveState();
   renderKpis();
 
-  const packEl = document.getElementById("pack-visual");
-  packEl.classList.remove("rip");
-  void packEl.offsetWidth;
-  packEl.classList.add("rip");
-
   const pulls = [drawCard(), drawCard(), drawCard()];
+  const prevCounts = pulls.map(c => state.owned[c.id] || 0);
   pulls.forEach(c => { state.owned[c.id] = (state.owned[c.id] || 0) + 1; });
   saveState();
 
-  const panel = document.getElementById("rip-panel");
-  const grid = document.getElementById("rip-grid");
-  grid.innerHTML = "";
-  panel.classList.add("open");
-  document.getElementById("rip-sub").textContent = "Tocca ogni carta per girarla";
+  const overlay = document.getElementById("pack-overlay");
+  const stage = document.getElementById("ov-stage");
+  const summary = document.getElementById("ov-summary");
+  const tearStrip = document.getElementById("ov-tear-strip");
+  const slotEl = document.getElementById("ov-card-slot");
+  const bannerEl = document.getElementById("ov-rarity-banner");
+  const captionEl = document.getElementById("ov-caption");
+  const dotsEl = document.getElementById("ov-dots");
 
-  let flippedCount = 0;
-  pulls.forEach((card, idx) => {
+  let idx = 0;
+  let flipped = false;
+  summary.classList.remove("open");
+  stage.style.display = "flex";
+  overlay.classList.add("open");
+  overlay.dataset.rays = "";
+  tearStrip.classList.remove("ripped");
+  tearStrip.style.display = "grid";
+
+  const renderDots = () => {
+    dotsEl.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
+  };
+
+  const showSummary = () => {
+    stage.style.display = "none";
+    overlay.dataset.rays = "";
+    summary.classList.add("open");
+    const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
+    document.getElementById("ov-album-txt").textContent = `${unique}/${CATALOG.length}`;
+    document.getElementById("ov-album-bar").style.width = `${(unique / CATALOG.length) * 100}%`;
+    const grid = document.getElementById("ov-sum-grid");
+    grid.innerHTML = "";
+    pulls.forEach((card, i) => {
+      const box = document.createElement("div");
+      const n = state.owned[card.id] || 1;
+      box.innerHTML = `<div class="card-shell" data-rarity="${card.rarity}"><div class="card-inner"><img src="${cardImageSrc(card)}" alt="${card.name}">${n > 1 ? `<div class="copy-tag">×${n}</div>` : ""}</div></div><div style="font-size:0.75rem;font-weight:800;margin-top:5px;">${card.name}${prevCounts[i] > 0 ? " (Doppione)" : ""}</div>`;
+      grid.appendChild(box);
+    });
+  };
+
+  const renderStep = () => {
+    flipped = false;
+    renderDots();
+    const card = pulls[idx];
+    overlay.dataset.rays = "";
+    bannerEl.textContent = idx === 0 ? "STRIZZA IN ALTO" : "PROSSIMA CARTA";
+    captionEl.textContent = "Tocca la carta per girarla";
+    slotEl.innerHTML = "";
+
     const wrap = document.createElement("div");
     wrap.className = "flip-card";
     wrap.dataset.rarity = card.rarity;
-
     const inner = document.createElement("div");
     inner.className = "flip-inner";
-
     const back = document.createElement("div");
     back.className = "flip-face flip-back";
     back.innerHTML = `<div class="back-surface"><div class="back-emblem">LT</div><div class="back-hint">TOCCA PER GIRARE</div></div>`;
-
     const front = document.createElement("div");
     front.className = "flip-face flip-front";
-    const surf = document.createElement("div");
-    surf.className = "front-surface";
-    const art = document.createElement("div");
-    art.className = "front-art";
     const img = document.createElement("img");
     img.src = cardImageSrc(card);
     img.alt = card.name;
+    img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:11px;";
     bindFallback(img, card);
-    art.appendChild(img);
-    const cap = document.createElement("div");
-    cap.className = "front-cap";
-    cap.innerHTML = `<span class="front-name">${card.name}</span><span class="front-rar" data-rarity="${card.rarity}">${card.rarity}</span>`;
-    surf.appendChild(art);
-    surf.appendChild(cap);
-    front.appendChild(surf);
-
+    front.appendChild(img);
     inner.appendChild(back);
     inner.appendChild(front);
     wrap.appendChild(inner);
 
     wrap.addEventListener("click", () => {
-      if (!wrap.classList.contains("flipped")) {
+      if (idx === 0 && !tearStrip.classList.contains("ripped")) {
+        tearStrip.classList.add("ripped");
+        setTimeout(() => { tearStrip.style.display = "none"; }, 450);
+      }
+      if (!flipped) {
+        flipped = true;
         wrap.classList.add("flipped");
-        flippedCount++;
-        if (flippedCount === pulls.length) {
-          document.getElementById("rip-sub").textContent = "Tutte scoperte! Tocca per ingrandire";
-        }
+        overlay.dataset.rays = card.rarity;
+        bannerEl.textContent = card.rarity.toUpperCase();
+        captionEl.textContent = `${card.name}${prevCounts[idx] > 0 ? ` · ×${state.owned[card.id]}` : " · NUOVA"}`;
       } else {
-        openModal(card, state.owned[card.id] || 1);
+        idx++;
+        if (idx < pulls.length) renderStep();
+        else showSummary();
       }
     });
+    slotEl.appendChild(wrap);
+  };
 
-    grid.appendChild(wrap);
-    setTimeout(() => wrap.classList.add("deal"), 260 + idx * 120);
-  });
-
-  setTimeout(() => {
-    packEl.classList.remove("rip");
+  document.getElementById("ov-next").onclick = () => {
+    const wrap = slotEl.querySelector(".flip-card");
+    if (!flipped && wrap) { wrap.click(); }
+    else { idx++; if (idx < pulls.length) renderStep(); else showSummary(); }
+  };
+  document.getElementById("ov-skip").onclick = showSummary;
+  document.getElementById("ov-close").onclick = () => {
+    overlay.classList.remove("open");
     isOpening = false;
     renderKpis();
-  }, 660);
+  };
+  document.getElementById("ov-go-album").onclick = () => {
+    overlay.classList.remove("open");
+    isOpening = false;
+    renderKpis();
+    switchTab("album");
+  };
+
+  renderStep();
 }
 
 document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
 document.getElementById("pack-visual").addEventListener("click", openPackSequence);
-document.getElementById("btn-flip-all").addEventListener("click", () => {
-  const cards = document.querySelectorAll("#rip-grid .flip-card");
-  cards.forEach((c, i) => setTimeout(() => c.classList.add("flipped"), i * 110));
-  document.getElementById("rip-sub").textContent = "Tutte scoperte! Tocca per ingrandire";
-});
 
 function buildSlot(card, count) {
   const locked = count === 0;
@@ -1091,3 +1170,4 @@ setInterval(renderKpis, 1000);
 </script>
 </body>
 </html>
+```[cite: 3, 4, 5]
