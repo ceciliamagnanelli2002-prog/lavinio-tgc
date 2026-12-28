@@ -448,7 +448,7 @@
     </div>
     <div class="user-pill">
       <div class="user-avatar">L</div>
-      <span id="top-count">0/38</span>
+      <span id="top-count">0/50</span>
     </div>
   </header>
 
@@ -777,7 +777,7 @@ const CATALOG = [
   {
     "id": "29",
     "name": "Er Sosia",
-    "rarity": "Leggendaria",
+    "rarity": "Ultra rara",
     "image": "29_Er_Sosia_Leggendaria.jpeg",
     "fallbackImage": "cards/29_Er_Sosia_Leggendaria.jpeg"
   },
@@ -843,6 +843,90 @@ const CATALOG = [
     "rarity": "Rara",
     "image": "38_Marinaretti_Rara.jpeg",
     "fallbackImage": "cards/38_Marinaretti_Rara.jpeg"
+  },
+  {
+    "id": "39",
+    "name": "Ceciaco e Cioce della Pace",
+    "rarity": "Leggendaria",
+    "image": "39_Ceciaco_e_Cioce_della_Pace_Leggendaria.jpeg",
+    "fallbackImage": "cards/39_Ceciaco_e_Cioce_della_Pace_Leggendaria.jpeg"
+  },
+  {
+    "id": "40",
+    "name": "Pandalino",
+    "rarity": "Rara",
+    "image": "40_Pandalino_Rara.jpeg",
+    "fallbackImage": "cards/40_Pandalino_Rara.jpeg"
+  },
+  {
+    "id": "41",
+    "name": "I pelati",
+    "rarity": "Rara",
+    "image": "41_I_pelati_Rara.jpeg",
+    "fallbackImage": "cards/41_I_pelati_Rara.jpeg"
+  },
+  {
+    "id": "42",
+    "name": "Rassegnazione",
+    "rarity": "Comune",
+    "image": "42_Rassegnazione_Comune.jpeg",
+    "fallbackImage": "cards/42_Rassegnazione_Comune.jpeg"
+  },
+  {
+    "id": "43",
+    "name": "WTF",
+    "rarity": "Ultra rara",
+    "image": "43_WTF_Ultrarara.jpeg",
+    "fallbackImage": "cards/43_WTF_Ultrarara.jpeg"
+  },
+  {
+    "id": "44",
+    "name": "Genio incompreso",
+    "rarity": "Comune",
+    "image": "44_Genio_incompreso_Comune.jpeg",
+    "fallbackImage": "cards/44_Genio_incompreso_Comune.jpeg"
+  },
+  {
+    "id": "45",
+    "name": "Addio al celibato",
+    "rarity": "Rara",
+    "image": "45_Addio_al_celibato_Rara.jpeg",
+    "fallbackImage": "cards/45_Addio_al_celibato_Rara.jpeg"
+  },
+  {
+    "id": "46",
+    "name": "Addio al nubilato",
+    "rarity": "Rara",
+    "image": "46_Addio_al_nubilato_Rara.jpeg",
+    "fallbackImage": "cards/46_Addio_al_nubilato_Rara.jpeg"
+  },
+  {
+    "id": "47",
+    "name": "Euforia",
+    "rarity": "Comune",
+    "image": "47_Euforia_Comune.jpeg",
+    "fallbackImage": "cards/47_Euforia_Comune.jpeg"
+  },
+  {
+    "id": "48",
+    "name": "Carta 48",
+    "rarity": "Comune",
+    "image": "48_Carta_48_Comune.jpeg",
+    "fallbackImage": "cards/48_Carta_48_Comune.jpeg"
+  },
+  {
+    "id": "49",
+    "name": "Carta 49",
+    "rarity": "Comune",
+    "image": "49_Carta_49_Comune.jpeg",
+    "fallbackImage": "cards/49_Carta_49_Comune.jpeg"
+  },
+  {
+    "id": "50",
+    "name": "Carta 50",
+    "rarity": "Comune",
+    "image": "50_Carta_50_Comune.jpeg",
+    "fallbackImage": "cards/50_Carta_50_Comune.jpeg"
   }
 ];
 const WEIGHTS = { "Comune": 68, "Rara": 20, "Ultra rara": 9, "Leggendaria": 3 };
@@ -1158,156 +1242,4 @@ async function switchTab(tab) {
       tab = "home";
     }
   }
-  document.querySelectorAll(".app-shell > section").forEach(s => s.style.display = s.id === "tab-" + tab ? "" : "none");
-  document.querySelectorAll(".top-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  if (tab === "album") renderBinder();
-  if (tab === "admin") renderCodes();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterMode = btn.dataset.filter; pageIndex = 0;
-    document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn));
-    renderBinder();
-  });
-});
-document.getElementById("btn-prev-page").addEventListener("click", () => { if (pageIndex > 0) { pageIndex--; renderBinder(); } });
-document.getElementById("btn-next-page").addEventListener("click", () => { pageIndex++; renderBinder(); });
-window.addEventListener("resize", renderBinder);
-
-document.getElementById("btn-buy-pack").addEventListener("click", () => {
-  if (state.credits < 100) return;
-  state.credits -= 100; state.packs += 1; saveState(); renderKpis(); toast("+1 bustina");
-});
-document.getElementById("btn-recycle-dupes").addEventListener("click", () => {
-  let gained = 0, count = 0;
-  for (const c of CATALOG) {
-    const n = state.owned[c.id] || 0;
-    if (n > 1) { const extra = n - 1; count += extra; gained += extra * (RECYCLE[c.rarity] || 20); state.owned[c.id] = 1; }
-  }
-  if (!count) return toast("Nessun doppione");
-  state.credits += gained; saveState(); renderKpis(); renderBinder(); toast(`Riciclati ${count} (+${gained} cr)`);
-});
-const CLIENT_ID_KEY = "lavinio_tgc_client_id_v1";
-const ADMIN_PIN_SESSION_KEY = "lavinio_tgc_admin_pin_raw";
-function getClientId() {
-  let id = localStorage.getItem(CLIENT_ID_KEY);
-  if (!id) {
-    id = (crypto.randomUUID ? crypto.randomUUID() : ("cid_" + Math.random().toString(36).slice(2) + Date.now()));
-    localStorage.setItem(CLIENT_ID_KEY, id);
-  }
-  return id;
-}
-
-document.getElementById("btn-redeem").addEventListener("click", async () => {
-  const input = document.getElementById("code-input");
-  const code = input.value.trim().toUpperCase();
-  if (!code) return;
-  if (state.usedCodes[code]) return toast("Codice già usato");
-  const btn = document.getElementById("btn-redeem");
-  btn.disabled = true;
-  try {
-    const res = await fetch("/api/redeem-code", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, client_id: getClientId() })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-      return toast(data.message || "Codice non valido");
-    }
-    const bonus = Number(data.packs || 1);
-    state.usedCodes[code] = true;
-    state.packs += bonus;
-    saveState();
-    renderKpis();
-    input.value = "";
-    toast(`+${bonus} bustina`);
-  } catch {
-    toast("Errore di rete");
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-function renderCodes() {
-  const localCodes = Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`);
-  document.getElementById("codes-list").textContent = "I codici creati qui vengono salvati su Supabase. Locali: " + (localCodes.join(", ") || "nessuno");
-}
-
-document.getElementById("btn-create-code").addEventListener("click", async () => {
-  const codeEl = document.getElementById("new-code");
-  const code = codeEl.value.trim().toUpperCase();
-  const packs = Math.max(1, parseInt(document.getElementById("new-code-packs").value || "1", 10));
-  const maxUses = Math.max(1, parseInt(document.getElementById("new-code-uses").value || "20", 10));
-  if (!code) return;
-  const pin = sessionStorage.getItem(ADMIN_PIN_SESSION_KEY) || window.prompt("Conferma PIN Admin per creare il codice:") || "";
-  if (!pin) return;
-  const btn = document.getElementById("btn-create-code");
-  btn.disabled = true;
-  try {
-    const res = await fetch("/api/admin-create-code", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pin: pin.trim(), code, packs, max_uses: maxUses })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-      return toast(data.message || "Errore creazione codice");
-    }
-    sessionStorage.setItem(ADMIN_PIN_SESSION_KEY, pin.trim());
-    state.codes[code] = packs;
-    saveState();
-    codeEl.value = "";
-    renderCodes();
-    toast(`Codice ${code} creato (+${packs}, max ${maxUses})`);
-  } catch {
-    toast("Errore di rete");
-  } finally {
-    btn.disabled = false;
-  }
-});
-document.getElementById("multi-upload").addEventListener("change", async (e) => {
-  for (const f of Array.from(e.target.files || [])) {
-    const m = f.name.match(/^(\d{2})/); if (!m) continue;
-    overrides[m[1]] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
-  }
-  localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides)); renderBinder(); toast("Immagini aggiornate");
-});
-document.getElementById("btn-export").addEventListener("click", () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-  a.download = "lavinio-tgc-save.json"; a.click();
-});
-document.getElementById("import-json").addEventListener("change", async (e) => {
-  const f = e.target.files?.[0]; if (!f) return;
-  try { state = { ...defaultState(), ...JSON.parse(await f.text()) }; saveState(); renderKpis(); renderBinder(); renderCodes(); toast("Importato"); }
-  catch { toast("JSON non valido"); }
-});
-document.getElementById("btn-reset").addEventListener("click", () => {
-  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OVERRIDE_KEY);
-  state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto");
-});
-
-const packImg = document.getElementById("pack-bg-img");
-if (packImg) {
-  const candidates = ["bustina-lavinio.jpg", "bustina-lavinio.jpeg", "bustina-lavinio.png", "cards/bustina-lavinio.jpg", "ee87f07d.jpeg"];
-  let ci = 0;
-  packImg.onerror = () => {
-    ci++;
-    if (ci < candidates.length) packImg.src = candidates[ci];
-    else packImg.style.display = "none";
-  };
-}
-applyAdminVisibility();
-claimDailyPackIfReady();
-renderKpis();
-renderBinder();
-renderCodes();
-setInterval(renderKpis, 1000);
-</script>
-</body>
-</html>
+  document.querySelectorAll(".app-shell > section").forEach(s => s.style.display =
