@@ -542,10 +542,11 @@
     <!-- ADMIN -->
     <section id="tab-admin" style="display:none;">
       <div class="sheet">
-        <h3 style="margin:0 0 8px;">Codici bustina</h3>
+        <h3 style="margin:0 0 8px;">Codici bustina (condivisi su Supabase)</h3>
         <div class="code-row">
           <input id="new-code" placeholder="Es. CENA-SABATO">
-          <input id="new-code-packs" type="number" value="1" min="1" max="10" style="max-width:74px;">
+          <input id="new-code-packs" type="number" value="1" min="1" max="50" title="Bustine" style="max-width:74px;">
+          <input id="new-code-uses" type="number" value="20" min="1" max="500" title="Max utilizzi" style="max-width:84px;">
           <button class="primary" id="btn-create-code">Crea</button>
         </div>
         <div id="codes-list" style="margin-top:8px;color:var(--muted);font-size:0.84rem;"></div>
@@ -1137,6 +1138,7 @@ async function ensureAdminUnlocked() {
   const hash = await sha256Hex(pin.trim());
   if (hash === ADMIN_PIN_HASH) {
     sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    sessionStorage.setItem("lavinio_tgc_admin_pin_raw", pin.trim());
     return true;
   }
   toast("PIN non valido");
@@ -1189,22 +1191,84 @@ document.getElementById("btn-recycle-dupes").addEventListener("click", () => {
   if (!count) return toast("Nessun doppione");
   state.credits += gained; saveState(); renderKpis(); renderBinder(); toast(`Riciclati ${count} (+${gained} cr)`);
 });
-document.getElementById("btn-redeem").addEventListener("click", () => {
-  const code = document.getElementById("code-input").value.trim().toUpperCase();
+const CLIENT_ID_KEY = "lavinio_tgc_client_id_v1";
+const ADMIN_PIN_SESSION_KEY = "lavinio_tgc_admin_pin_raw";
+function getClientId() {
+  let id = localStorage.getItem(CLIENT_ID_KEY);
+  if (!id) {
+    id = (crypto.randomUUID ? crypto.randomUUID() : ("cid_" + Math.random().toString(36).slice(2) + Date.now()));
+    localStorage.setItem(CLIENT_ID_KEY, id);
+  }
+  return id;
+}
+
+document.getElementById("btn-redeem").addEventListener("click", async () => {
+  const input = document.getElementById("code-input");
+  const code = input.value.trim().toUpperCase();
   if (!code) return;
   if (state.usedCodes[code]) return toast("Codice già usato");
-  const bonus = state.codes[code];
-  if (!bonus) return toast("Codice non valido");
-  state.usedCodes[code] = true; state.packs += bonus; saveState(); renderKpis(); toast(`+${bonus} bustina`);
+  const btn = document.getElementById("btn-redeem");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/redeem-code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code, client_id: getClientId() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return toast(data.message || "Codice non valido");
+    }
+    const bonus = Number(data.packs || 1);
+    state.usedCodes[code] = true;
+    state.packs += bonus;
+    saveState();
+    renderKpis();
+    input.value = "";
+    toast(`+${bonus} bustina`);
+  } catch {
+    toast("Errore di rete");
+  } finally {
+    btn.disabled = false;
+  }
 });
+
 function renderCodes() {
-  document.getElementById("codes-list").textContent = "Codici: " + Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`).join(", ");
+  const localCodes = Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`);
+  document.getElementById("codes-list").textContent = "I codici creati qui vengono salvati su Supabase. Locali: " + (localCodes.join(", ") || "nessuno");
 }
-document.getElementById("btn-create-code").addEventListener("click", () => {
-  const code = document.getElementById("new-code").value.trim().toUpperCase();
+
+document.getElementById("btn-create-code").addEventListener("click", async () => {
+  const codeEl = document.getElementById("new-code");
+  const code = codeEl.value.trim().toUpperCase();
   const packs = Math.max(1, parseInt(document.getElementById("new-code-packs").value || "1", 10));
+  const maxUses = Math.max(1, parseInt(document.getElementById("new-code-uses").value || "20", 10));
   if (!code) return;
-  state.codes[code] = packs; saveState(); renderCodes(); toast("Codice creato");
+  const pin = sessionStorage.getItem(ADMIN_PIN_SESSION_KEY) || window.prompt("Conferma PIN Admin per creare il codice:") || "";
+  if (!pin) return;
+  const btn = document.getElementById("btn-create-code");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/admin-create-code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: pin.trim(), code, packs, max_uses: maxUses })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return toast(data.message || "Errore creazione codice");
+    }
+    sessionStorage.setItem(ADMIN_PIN_SESSION_KEY, pin.trim());
+    state.codes[code] = packs;
+    saveState();
+    codeEl.value = "";
+    renderCodes();
+    toast(`Codice ${code} creato (+${packs}, max ${maxUses})`);
+  } catch {
+    toast("Errore di rete");
+  } finally {
+    btn.disabled = false;
+  }
 });
 document.getElementById("multi-upload").addEventListener("change", async (e) => {
   for (const f of Array.from(e.target.files || [])) {
