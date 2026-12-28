@@ -103,7 +103,7 @@
   }
   .pack-visual {
     width: 100%; height: 100%; border-radius: 18px;
-    background: #0f172a url("bustina-lavinio.jpg") center / cover no-repeat;
+    background: linear-gradient(150deg, #1d4ed8, #0f172a 58%, #d97706 170%);
     border: 3px solid #fff;
     box-shadow: 0 16px 32px rgba(15,23,42,0.28);
     color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
@@ -111,12 +111,16 @@
     position: relative; overflow: hidden; cursor: pointer;
     transition: transform 0.25s ease, opacity 0.35s ease;
   }
-  .pack-visual::after {
-    content: ""; position: inset 0; inset: 0;
-    background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.72) 100%);
-    pointer-events: none;
+  .pack-bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block; z-index: 0;
   }
-  .pack-visual > * { position: relative; z-index: 1; }
+  .pack-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.05) 0%, rgba(15,23,42,0.68) 100%);
+    pointer-events: none; z-index: 1;
+  }
+  .pack-visual > * { position: relative; z-index: 2; }
   .pack-visual.rip {
     animation: packRip 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     pointer-events: none;
@@ -426,6 +430,7 @@
       <div class="sheet pack-hero">
         <div class="pack-stage">
           <div class="pack-visual" id="pack-visual" title="Tocca per aprire">
+            <img class="pack-bg-img" id="pack-bg-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
             <div class="pack-shimmer"></div>
             <div style="font-size:0.64rem;font-weight:800;letter-spacing:1px;opacity:0.95;text-shadow:0 2px 6px rgba(0,0,0,0.8);">BUSTA X3</div>
             <div style="font-size:0.74rem;font-weight:700;opacity:0.92;text-shadow:0 2px 6px rgba(0,0,0,0.8);">Serie 1 · 38 carte</div>
@@ -1176,6 +1181,16 @@ document.getElementById("btn-reset").addEventListener("click", () => {
   state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto");
 });
 
+const packImg = document.getElementById("pack-bg-img");
+if (packImg) {
+  const candidates = ["bustina-lavinio.jpg", "bustina-lavinio.jpeg", "bustina-lavinio.png", "cards/bustina-lavinio.jpg", "ee87f07d.jpeg"];
+  let ci = 0;
+  packImg.onerror = () => {
+    ci++;
+    if (ci < candidates.length) packImg.src = candidates[ci];
+    else packImg.style.display = "none";
+  };
+}
 applyAdminVisibility();
 claimDailyPackIfReady();
 renderKpis();
