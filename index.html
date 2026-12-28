@@ -148,8 +148,8 @@
     flex-direction: column; justify-content: space-between;
     padding: calc(14px + var(--safe-t)) 16px calc(20px + var(--safe-b));
     background: #dbeeff; color: #0f172a; overflow: hidden;
-    --ray-a: rgba(125, 211, 252, 0.85); /* azzurro mare */
-    --ray-b: rgba(246, 232, 200, 0.92); /* color sabbia */
+    --ray-a: rgba(125, 211, 252, 0.85);
+    --ray-b: rgba(246, 232, 200, 0.92);
     --glow: rgba(56, 189, 248, 0.65);
   }
   .pack-overlay.open { display: flex; }
@@ -248,7 +248,6 @@
     pointer-events: none;
   }
 
-  /* Fascio di luce largo quanto la bustina, dal bordo dello strappo */
   .ov-pack-beam {
     position: absolute;
     left: 0;
@@ -276,7 +275,6 @@
   }
   .ov-pack-scene.drop-out .ov-pack-beam { opacity: 0; }
 
-  /* Striscia superiore: 10% dell'immagine della bustina */
   .ov-pack-top-strip {
     position: absolute;
     inset: 0;
@@ -316,7 +314,6 @@
     opacity: 0;
   }
 
-  /* Carta nascosta DENTRO il corpo, ritagliata sul bordo dell'apertura */
   .ov-pack-card-peek {
     position: absolute;
     left: 4.5%; right: 4.5%; top: 9.6%; bottom: 0;
@@ -340,7 +337,6 @@
   }
   .ov-pack-scene.drop-out .ov-pack-card-peek-inner { opacity: 0; }
 
-  /* Corpo inferiore: 90% dell'immagine della bustina */
   .ov-pack-body-lower {
     position: relative;
     z-index: 6;
@@ -502,12 +498,12 @@
     }
   }
 
-  /* Riquadro dedicato per ogni figurina + etichetta nome leggibile */
+  /* Riquadro dedicato per ogni figurina + targhetta colorata per rarità */
   .slot {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
+    gap: 6px;
     cursor: pointer;
     background: #ffffff;
     border: 1.5px solid rgba(15, 23, 42, 0.12);
@@ -570,17 +566,40 @@
     padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
   }
 
-  /* Targhetta sotto la carta */
+  /* Targhetta sotto la carta: testo nero leggibile + accento pastello/bordo per rarità */
   .slot-plate {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1px;
-    padding: 6px 4px 3px;
+    padding: 5px 6px 4px;
+    border-radius: 9px;
+    border-top: 3px solid #94a3b8;
+    background: #f1f5f9;
     text-align: center;
   }
+  .slot-plate[data-rarity="Comune"] {
+    border-top-color: #64748b;
+    background: #f1f5f9;
+  }
+  .slot-plate[data-rarity="Rara"] {
+    border-top-color: #2563eb;
+    background: #eff6ff;
+  }
+  .slot-plate[data-rarity="Ultra rara"] {
+    border-top-color: #9333ea;
+    background: #faf5ff;
+  }
+  .slot-plate[data-rarity="Leggendaria"] {
+    border-top-color: #d97706;
+    background: #fffbeb;
+  }
+  .slot.locked .slot-plate {
+    border-top-color: rgba(100, 116, 139, 0.35);
+    background: rgba(255, 255, 255, 0.55);
+  }
   .slot-id {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     color: #64748b;
     font-weight: 850;
     letter-spacing: 0.5px;
@@ -1072,7 +1091,7 @@ function openPackSequence() {
   document.getElementById("ov-pack-body-img").src = mainPackSrc;
   document.getElementById("ov-pack-strip-img").src = mainPackSrc;
 
-  let phase = "wait"; // "wait" | "tearing" | "cards" | "summary"
+  let phase = "wait";
   let idx = 0;
   let flipped = false;
   let dragging = false;
@@ -1336,6 +1355,7 @@ function buildSlot(card, count) {
 
   const plate = document.createElement("div");
   plate.className = "slot-plate";
+  if (!locked) plate.dataset.rarity = card.rarity;
   const idEl = document.createElement("div"); idEl.className = "slot-id"; idEl.textContent = "#" + String(card.id).padStart(3, "0");
   const nameEl = document.createElement("div"); nameEl.className = "slot-name"; nameEl.textContent = locked ? "Da trovare" : card.name;
   plate.appendChild(idEl);
