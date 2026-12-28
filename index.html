@@ -103,18 +103,20 @@
   }
   .pack-visual {
     width: 100%; height: 100%; border-radius: 18px;
-    background: linear-gradient(150deg, #1d4ed8, #0f172a 58%, #d97706 170%);
+    background: #0f172a url("bustina-lavinio.jpg") center / cover no-repeat;
     border: 3px solid #fff;
     box-shadow: 0 16px 32px rgba(15,23,42,0.28);
-    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+    padding: 12px 8px;
     position: relative; overflow: hidden; cursor: pointer;
     transition: transform 0.25s ease, opacity 0.35s ease;
   }
-  .pack-visual::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 22px;
-    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 8px, transparent 8px 16px);
-    border-bottom: 1px dashed rgba(255,255,255,0.55);
+  .pack-visual::after {
+    content: ""; position: inset 0; inset: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.72) 100%);
+    pointer-events: none;
   }
+  .pack-visual > * { position: relative; z-index: 1; }
   .pack-visual.rip {
     animation: packRip 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     pointer-events: none;
@@ -425,9 +427,8 @@
         <div class="pack-stage">
           <div class="pack-visual" id="pack-visual" title="Tocca per aprire">
             <div class="pack-shimmer"></div>
-            <div style="font-size:0.65rem;font-weight:800;letter-spacing:1px;opacity:0.9;margin-top:8px;">BUSTA X3</div>
-            <div style="font-size:1.2rem;font-weight:900;">LAVINIO</div>
-            <div style="font-size:0.74rem;opacity:0.88;">Serie 1 · 38 carte</div>
+            <div style="font-size:0.64rem;font-weight:800;letter-spacing:1px;opacity:0.95;text-shadow:0 2px 6px rgba(0,0,0,0.8);">BUSTA X3</div>
+            <div style="font-size:0.74rem;font-weight:700;opacity:0.92;text-shadow:0 2px 6px rgba(0,0,0,0.8);">Serie 1 · 38 carte</div>
           </div>
         </div>
         <h2 style="margin:0 0 4px;font-size:1.12rem;">Apri una bustina</h2>
