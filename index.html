@@ -142,21 +142,21 @@
   }
   @keyframes shimmer { 0%, 65% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  /* Overlay sbustamento */
+  /* Overlay sbustamento - Tema chiaro azzurro & sabbia */
   .pack-overlay {
     position: fixed; inset: 0; z-index: 65; display: none;
     flex-direction: column; justify-content: space-between;
     padding: calc(14px + var(--safe-t)) 16px calc(20px + var(--safe-b));
-    background: #080a0f; color: #fff; overflow: hidden;
-    --ray-a: rgba(185, 28, 28, 0.44);
-    --ray-b: rgba(10, 12, 18, 0.94);
-    --glow: rgba(239, 68, 68, 0.55);
+    background: #dbeeff; color: #0f172a; overflow: hidden;
+    --ray-a: rgba(125, 211, 252, 0.85); /* azzurro mare */
+    --ray-b: rgba(246, 232, 200, 0.92); /* color sabbia */
+    --glow: rgba(56, 189, 248, 0.65);
   }
   .pack-overlay.open { display: flex; }
-  .pack-overlay[data-rays="Comune"] { --ray-a: rgba(148, 163, 184, 0.34); --glow: rgba(148, 163, 184, 0.5); }
-  .pack-overlay[data-rays="Rara"] { --ray-a: rgba(37, 99, 235, 0.52); --glow: rgba(59, 130, 246, 0.72); }
-  .pack-overlay[data-rays="Ultra rara"] { --ray-a: rgba(147, 51, 234, 0.62); --glow: rgba(192, 132, 252, 0.85); }
-  .pack-overlay[data-rays="Leggendaria"] { --ray-a: rgba(217, 119, 6, 0.68); --glow: rgba(253, 224, 71, 0.95); }
+  .pack-overlay[data-rays="Comune"] { --ray-a: rgba(186, 230, 253, 0.88); --ray-b: rgba(246, 236, 210, 0.94); --glow: rgba(148, 163, 184, 0.55); }
+  .pack-overlay[data-rays="Rara"] { --ray-a: rgba(96, 165, 250, 0.85); --ray-b: rgba(224, 242, 254, 0.94); --glow: rgba(59, 130, 246, 0.72); }
+  .pack-overlay[data-rays="Ultra rara"] { --ray-a: rgba(192, 132, 252, 0.78); --ray-b: rgba(245, 232, 255, 0.94); --glow: rgba(168, 85, 247, 0.82); }
+  .pack-overlay[data-rays="Leggendaria"] { --ray-a: rgba(251, 191, 36, 0.85); --ray-b: rgba(254, 243, 199, 0.96); --glow: rgba(245, 158, 11, 0.92); }
 
   .ov-rays {
     position: absolute; inset: -65vmax; pointer-events: none; z-index: 0;
@@ -169,7 +169,7 @@
 
   .ov-vignette {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
-    background: radial-gradient(circle at 50% 50%, transparent 22%, rgba(4, 6, 10, 0.88) 84%);
+    background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(14, 116, 144, 0.22) 88%);
   }
   .ov-flash {
     position: absolute; inset: 0; pointer-events: none; z-index: 12; opacity: 0;
@@ -188,11 +188,11 @@
   }
   .ov-dots { display: none; gap: 6px; align-items: center; margin: 0 auto; }
   .ov-dots.show { display: flex; }
-  .ov-dot { width: 22px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.24); transition: all 0.25s ease; }
-  .ov-dot.active { width: 32px; background: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.75); }
+  .ov-dot { width: 22px; height: 5px; border-radius: 999px; background: rgba(15,23,42,0.22); transition: all 0.25s ease; }
+  .ov-dot.active { width: 32px; background: #0369a1; box-shadow: 0 0 12px rgba(3,105,161,0.5); }
   .ov-controls { position: absolute; right: 0; display: flex; gap: 8px; }
   .ov-icon-btn {
-    background: rgba(15, 23, 42, 0.65); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(15, 23, 42, 0.72); color: #fff; border: 1px solid rgba(255,255,255,0.28);
     border-radius: 999px; width: 36px; height: 36px; min-height: 36px; padding: 0;
     display: grid; place-items: center; font-size: 0.9rem; cursor: pointer;
   }
@@ -215,11 +215,13 @@
     text-transform: uppercase; min-height: 3rem; text-align: center;
     opacity: 0; transform: translateY(8px) scale(0.92);
     transition: opacity 0.16s ease, transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+    color: #0f172a;
+    text-shadow: 0 2px 12px rgba(255,255,255,0.85);
   }
   .ov-rarity-banner.show { opacity: 1; transform: translateY(0) scale(1); }
-  .ov-rarity-banner[data-r="Rara"] { color: #93c5fd; text-shadow: 0 0 28px rgba(59,130,246,0.95); }
-  .ov-rarity-banner[data-r="Ultra rara"] { color: #e9d5ff; text-shadow: 0 0 34px rgba(168,85,247,1); }
-  .ov-rarity-banner[data-r="Leggendaria"] { color: #fef08a; text-shadow: 0 0 40px rgba(245,158,11,1); }
+  .ov-rarity-banner[data-r="Rara"] { color: #1d4ed8; text-shadow: 0 0 24px rgba(59,130,246,0.55); }
+  .ov-rarity-banner[data-r="Ultra rara"] { color: #7e22ce; text-shadow: 0 0 28px rgba(168,85,247,0.65); }
+  .ov-rarity-banner[data-r="Leggendaria"] { color: #b45309; text-shadow: 0 0 32px rgba(245,158,11,0.75); }
 
   /* Bustina con striscia 10% + corpo 90% combacianti, senza bordo bianco */
   .ov-pack-scene {
@@ -234,7 +236,7 @@
     touch-action: none;
     border: none;
     background: transparent;
-    filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.78));
+    filter: drop-shadow(0 20px 36px rgba(15, 23, 42, 0.35));
     transform: translate3d(0, 0, 0);
     opacity: 1;
     transition: transform 0.72s cubic-bezier(0.32, 0, 0.67, 1), opacity 0.55s ease;
@@ -260,9 +262,9 @@
     opacity: 0;
     background:
       linear-gradient(0deg,
-        rgba(224, 242, 254, 0.94) 0%,
-        rgba(56, 189, 248, 0.46) 36%,
-        rgba(56, 189, 248, 0.08) 72%,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(56, 189, 248, 0.55) 36%,
+        rgba(56, 189, 248, 0.12) 72%,
         transparent 100%);
     filter: blur(8px);
     transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
@@ -338,7 +340,7 @@
   }
   .ov-pack-scene.drop-out .ov-pack-card-peek-inner { opacity: 0; }
 
-  /* Corpo inferiore: 90% dell'immagine della bustina, visibilmente più basso e aperto in alto */
+  /* Corpo inferiore: 90% dell'immagine della bustina */
   .ov-pack-body-lower {
     position: relative;
     z-index: 6;
@@ -358,8 +360,12 @@
 
   .ov-pack-hint {
     margin-top: 12px;
-    font-size: 0.92rem; font-weight: 800; letter-spacing: 0.4px;
-    color: rgba(255, 255, 255, 0.92); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    font-size: 0.92rem; font-weight: 850; letter-spacing: 0.4px;
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     transition: opacity 0.28s ease;
   }
   .ov-pack-hint.hide { opacity: 0; }
@@ -370,7 +376,7 @@
   .ov-pack-ticks.show { display: flex; }
   .ov-pack-tick {
     width: 24px; height: 5px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 10px rgba(186, 230, 253, 0.75);
+    background: #0284c7; box-shadow: 0 0 10px rgba(2, 132, 199, 0.55);
   }
 
   /* Carta singola con flip 3D + dorso azzurro tema Lavinio */
@@ -433,26 +439,31 @@
   .ov-caption {
     min-height: 2.2rem; display: flex; align-items: center; justify-content: center; gap: 8px;
     font-size: clamp(1rem, 3.8vw, 1.35rem); font-weight: 900; text-align: center;
-    text-shadow: 0 4px 18px rgba(0,0,0,0.85);
+    color: #0f172a;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.85);
   }
   .ov-dup-pill {
     font-size: 0.82rem; font-weight: 900; padding: 2px 9px; border-radius: 999px;
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.34);
+    background: rgba(15,23,42,0.84); color: #fff; border: 1px solid rgba(255,255,255,0.34);
   }
 
   /* Riepilogo finale */
   .ov-summary {
     display: none; position: relative; z-index: 6; width: 100%; max-width: 540px; margin: auto;
     flex-direction: column; gap: 16px; text-align: center;
+    background: rgba(255,255,255,0.82); backdrop-filter: blur(12px);
+    padding: 20px 18px; border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.16);
+    border: 1px solid rgba(255,255,255,0.8);
   }
   .ov-summary.open { display: flex; }
-  .ov-sum-title { font-size: clamp(1.5rem, 5.5vw, 2.3rem); font-weight: 950; letter-spacing: 2px; margin: 0; }
+  .ov-sum-title { font-size: clamp(1.4rem, 5vw, 2.1rem); font-weight: 950; letter-spacing: 1.5px; margin: 0; color: #0f172a; }
   .ov-sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .ov-sum-card { display: flex; flex-direction: column; gap: 6px; }
-  .ov-sum-meta { font-size: 0.8rem; font-weight: 850; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .ov-sum-meta { font-size: 0.8rem; font-weight: 850; display: flex; align-items: center; justify-content: center; gap: 5px; color: #0f172a; }
   .ov-prog-row { text-align: left; }
-  .ov-prog-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 5px; }
-  .ov-prog-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .ov-prog-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 5px; color: #0f172a; }
+  .ov-prog-track { height: 8px; border-radius: 999px; background: rgba(15,23,42,0.14); overflow: hidden; }
   .ov-prog-fill { height: 100%; border-radius: 999px; background: #0284c7; transition: width 0.5s ease; }
   .ov-prog-fill.gold { background: #f59e0b; }
   .ov-go-album {
@@ -491,20 +502,42 @@
     }
   }
 
-  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  /* Riquadro dedicato per ogni figurina + etichetta nome leggibile */
+  .slot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1.5px solid rgba(15, 23, 42, 0.12);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .slot:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+  }
+  .slot.locked {
+    background: #f1ede4;
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
   .card-shell {
-    width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; padding: 3px;
+    width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; padding: 3px;
     background: linear-gradient(135deg, #94a3b8, #475569); position: relative; overflow: hidden;
-    box-shadow: 0 5px 12px rgba(15,23,42,0.16);
+    box-shadow: 0 3px 8px rgba(15,23,42,0.14);
   }
   .card-shell[data-rarity="Rara"] { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
   .card-shell[data-rarity="Ultra rara"] { background: linear-gradient(135deg, #e879f9, #7e22ce); }
   .card-shell[data-rarity="Leggendaria"] { background: linear-gradient(135deg, #fde047, #d97706); }
-  .card-inner { width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #1e2430; position: relative; }
+  .card-inner { width: 100%; height: 100%; border-radius: 7px; overflow: hidden; background: #1e2430; position: relative; }
   .card-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .slot.locked .card-shell { background: var(--slot-border); box-shadow: none; }
   .slot.locked .card-inner { background: linear-gradient(160deg, #3b4252, #262b36); display: grid; place-items: center; }
-  .q-mark { font-size: 1.5rem; font-weight: 900; color: rgba(255,255,255,0.28); }
+  .q-mark { font-size: 1.65rem; font-weight: 900; color: rgba(255,255,255,0.34); }
   .album-rarity-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
   .rarity-stat-pill {
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
@@ -523,7 +556,7 @@
   .rarity-stat-pill[data-rarity="Leggendaria"] .rarity-dot { background: #d97706; }
 
   .rarity-pill {
-    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
     font-size: 0.62rem; font-weight: 850; padding: 2px 9px; border-radius: 999px;
     color: #fff; background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.42);
     white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
@@ -536,9 +569,37 @@
     position: absolute; top: 5px; right: 5px; font-size: 0.62rem; font-weight: 900;
     padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
   }
-  .slot-id { font-size: 0.64rem; color: var(--muted); font-weight: 700; line-height: 1; }
-  .slot-name { font-size: 0.72rem; font-weight: 750; color: var(--ink); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .slot.locked .slot-name { color: var(--muted); font-weight: 600; }
+
+  /* Targhetta sotto la carta */
+  .slot-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 4px 3px;
+    text-align: center;
+  }
+  .slot-id {
+    font-size: 0.64rem;
+    color: #64748b;
+    font-weight: 850;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .slot-name {
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: -0.1px;
+    color: #0f172a;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+  .slot.locked .slot-name { color: #64748b; font-weight: 700; }
 
   .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
   button {
@@ -1272,9 +1333,16 @@ function buildSlot(card, count) {
     inner.appendChild(pill);
   }
   shell.appendChild(inner);
-  const idEl = document.createElement("div"); idEl.className = "slot-id"; idEl.textContent = "#" + card.id;
+
+  const plate = document.createElement("div");
+  plate.className = "slot-plate";
+  const idEl = document.createElement("div"); idEl.className = "slot-id"; idEl.textContent = "#" + String(card.id).padStart(3, "0");
   const nameEl = document.createElement("div"); nameEl.className = "slot-name"; nameEl.textContent = locked ? "Da trovare" : card.name;
-  slot.appendChild(shell); slot.appendChild(idEl); slot.appendChild(nameEl);
+  plate.appendChild(idEl);
+  plate.appendChild(nameEl);
+
+  slot.appendChild(shell);
+  slot.appendChild(plate);
   slot.addEventListener("click", () => openModal(card, count));
   return slot;
 }
