@@ -175,10 +175,10 @@
     position: absolute; inset: 0; pointer-events: none; z-index: 12; opacity: 0;
     background: radial-gradient(circle at 50% 50%, #fff 0%, var(--glow) 45%, transparent 78%);
   }
-  .ov-flash.fire { animation: revealFlash 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .ov-flash.fire { animation: revealFlash 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   @keyframes revealFlash {
-    0% { opacity: 0.95; transform: scale(0.92); }
-    100% { opacity: 0; transform: scale(1.22); }
+    0% { opacity: 0.92; transform: scale(0.94); }
+    100% { opacity: 0; transform: scale(1.18); }
   }
   .ov-particles { position: absolute; inset: 0; pointer-events: none; z-index: 11; }
 
@@ -200,110 +200,96 @@
     position: relative; z-index: 5; flex: 1;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   }
-  .ov-stage.shake { animation: stageShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  .ov-stage.shake { animation: stageShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
   @keyframes stageShake {
     0%, 100% { transform: translate3d(0, 0, 0); }
-    18% { transform: translate3d(-10px, 6px, 0); }
-    38% { transform: translate3d(10px, -7px, 0); }
-    62% { transform: translate3d(-7px, -4px, 0); }
-    82% { transform: translate3d(6px, 4px, 0); }
+    18% { transform: translate3d(-9px, 5px, 0); }
+    38% { transform: translate3d(9px, -6px, 0); }
+    62% { transform: translate3d(-6px, -4px, 0); }
+    82% { transform: translate3d(5px, 3px, 0); }
   }
 
   .ov-rarity-banner {
     font-size: clamp(1.55rem, 6vw, 2.55rem); font-weight: 950; letter-spacing: 3.5px;
     text-transform: uppercase; min-height: 3rem; text-align: center;
-    opacity: 0; transform: translateY(10px) scale(0.9);
-    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    opacity: 0; transform: translateY(8px) scale(0.92);
+    transition: opacity 0.16s ease, transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
   }
   .ov-rarity-banner.show { opacity: 1; transform: translateY(0) scale(1); }
   .ov-rarity-banner[data-r="Rara"] { color: #93c5fd; text-shadow: 0 0 28px rgba(59,130,246,0.95); }
   .ov-rarity-banner[data-r="Ultra rara"] { color: #e9d5ff; text-shadow: 0 0 34px rgba(168,85,247,1); }
   .ov-rarity-banner[data-r="Leggendaria"] { color: #fef08a; text-shadow: 0 0 40px rgba(245,158,11,1); }
 
-  /* Bustina intera con strappo diretto sulla parte superiore */
+  /* Bustina intera con strappo progressivo guidato dal puntatore */
   .ov-pack-box {
+    --tear: 0;
     position: relative; width: min(246px, 68vw); aspect-ratio: 3 / 4.55;
-    filter: drop-shadow(0 24px 42px rgba(0,0,0,0.75));
-    user-select: none; touch-action: none; cursor: pointer;
-    display: flex; flex-direction: column;
+    border-radius: 14px; overflow: visible;
+    filter: drop-shadow(0 24px 42px rgba(0,0,0,0.78));
+    user-select: none; touch-action: none; cursor: grab;
   }
-  .ov-pack-top-half {
-    position: relative; width: 100%; height: 25%; flex-shrink: 0; z-index: 4;
-    display: flex; flex-direction: column;
-    transform-origin: 18% 100%;
-    transition: transform 0.52s cubic-bezier(0.2, 0.9, 0.28, 1), opacity 0.42s ease;
+  .ov-pack-box:active { cursor: grabbing; }
+  .ov-pack-whole {
+    width: 100%; height: 100%; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.22); background: #0f172a;
+    position: relative;
   }
-  .ov-pack-top-half.ripped {
-    transform: translate(115px, -135px) rotate(26deg);
-    opacity: 0;
+  .ov-pack-whole img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ov-pack-cap {
+    position: absolute; left: 0; right: 0; top: 0; height: 22%;
+    border-radius: 14px 14px 0 0; overflow: hidden; pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 85% 96%, 68% 74%, 50% 98%, 32% 76%, 15% 95%, 0 80%);
+    transform-origin: 12% 100%;
+    transform: translate3d(calc(var(--tear) * 28px), calc(var(--tear) * -18px), 0) rotate(calc(var(--tear) * 7deg));
+    opacity: calc(0.25 + var(--tear) * 0.75);
+    transition: transform 0.06s linear, opacity 0.08s linear;
   }
-  .ov-pack-bottom-half {
-    position: relative; width: 100%; flex: 1; z-index: 2;
-    display: flex; flex-direction: column;
-    transition: transform 0.36s ease;
-  }
-  .ov-pack-crimp {
-    height: 14px; width: 100%; flex-shrink: 0;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,0.28), rgba(0,0,0,0.45)),
-      repeating-linear-gradient(90deg, #334155 0 5px, #0f172a 5px 10px);
-  }
-  .ov-pack-crimp.top {
-    clip-path: polygon(0% 100%, 2.5% 0%, 5% 100%, 7.5% 0%, 10% 100%, 12.5% 0%, 15% 100%, 17.5% 0%, 20% 100%, 22.5% 0%, 25% 100%, 27.5% 0%, 30% 100%, 32.5% 0%, 35% 100%, 37.5% 0%, 40% 100%, 42.5% 0%, 45% 100%, 47.5% 0%, 50% 100%, 52.5% 0%, 55% 100%, 57.5% 0%, 60% 100%, 62.5% 0%, 65% 100%, 67.5% 0%, 70% 100%, 72.5% 0%, 75% 100%, 77.5% 0%, 80% 100%, 82.5% 0%, 85% 100%, 87.5% 0%, 90% 100%, 92.5% 0%, 95% 100%, 97.5% 0%, 100% 100%);
-  }
-  .ov-pack-crimp.bottom {
-    clip-path: polygon(0% 0%, 2.5% 100%, 5% 0%, 7.5% 100%, 10% 0%, 12.5% 100%, 15% 0%, 17.5% 100%, 20% 0%, 22.5% 100%, 25% 0%, 27.5% 100%, 30% 0%, 32.5% 100%, 35% 0%, 37.5% 100%, 40% 0%, 42.5% 100%, 45% 0%, 47.5% 100%, 50% 0%, 52.5% 100%, 55% 0%, 57.5% 100%, 60% 0%, 62.5% 100%, 65% 0%, 67.5% 100%, 70% 0%, 72.5% 100%, 75% 0%, 77.5% 100%, 80% 0%, 82.5% 100%, 85% 0%, 87.5% 100%, 90% 0%, 92.5% 100%, 95% 0%, 97.5% 100%, 100% 0%);
-  }
-  .ov-pack-slice {
-    flex: 1; position: relative; overflow: hidden; background: #0f172a;
-    border-left: 2px solid rgba(255,255,255,0.22); border-right: 2px solid rgba(255,255,255,0.22);
-  }
-  .ov-pack-top-half .ov-pack-slice {
-    clip-path: polygon(0% 0%, 100% 0%, 100% 82%, 86% 100%, 72% 80%, 56% 100%, 40% 82%, 24% 100%, 10% 84%, 0% 98%);
-  }
-  .ov-pack-bottom-half .ov-pack-slice {
-    clip-path: polygon(0% 0%, 10% 14%, 24% 0%, 40% 18%, 56% 0%, 72% 20%, 86% 0%, 100% 18%, 100% 100%, 0% 100%);
-  }
-  .ov-pack-slice img {
-    position: absolute; left: 0; width: 100%; height: 400%;
+  .ov-pack-cap img {
+    position: absolute; left: 0; top: 0; width: 100%; height: 454.5%;
     object-fit: cover; display: block;
   }
-  .ov-pack-top-half .ov-pack-slice img { top: 0; }
-  .ov-pack-bottom-half .ov-pack-slice img { top: -33.33%; }
-  .ov-tear-seam {
-    position: absolute; left: 0; right: 0; top: 24.4%; height: 10px; z-index: 5; pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.85), transparent);
-    clip-path: polygon(0% 50%, 10% 15%, 24% 85%, 40% 25%, 56% 90%, 72% 20%, 86% 85%, 100% 35%, 100% 70%, 86% 100%, 72% 55%, 56% 100%, 40% 60%, 24% 100%, 10% 50%, 0% 85%);
-    opacity: 0; transition: opacity 0.2s ease;
+
+  .ov-pack-cutline {
+    position: absolute; left: 0; right: 0; top: 19.8%; height: 8px; z-index: 5; pointer-events: none;
+    clip-path: polygon(0 55%, 15% 15%, 32% 80%, 50% 10%, 68% 85%, 85% 20%, 100% 60%, 100% 95%, 85% 55%, 68% 100%, 50% 45%, 32% 100%, 15% 50%, 0 90%);
+    background: linear-gradient(90deg,
+      #ffffff 0%,
+      #7dd3fc calc(var(--tear) * 100%),
+      rgba(255,255,255,0.14) calc(var(--tear) * 100% + 1%),
+      rgba(255,255,255,0.14) 100%);
+    box-shadow: 0 0 14px rgba(125, 211, 252, 0.85);
+    opacity: calc(0.35 + var(--tear) * 0.65);
   }
-  .ov-pack-box.tearing .ov-tear-seam { opacity: 1; }
-  .ov-pack-glow {
-    position: absolute; left: 8%; right: 8%; top: 18%; height: 22%; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 50%, rgba(125,211,252,0.9), rgba(2,132,199,0.25) 60%, transparent 80%);
-    opacity: 0; transition: opacity 0.25s ease;
+
+  .ov-pack-box.ripping .ov-pack-cap {
+    transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.28, 1), opacity 0.32s ease;
+    transform: translate3d(135px, -135px, 0) rotate(28deg);
+    opacity: 0;
   }
-  .ov-pack-box.tearing .ov-pack-glow { opacity: 1; }
-  .ov-pack-box.revealing { animation: packBurst 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .ov-pack-box.ripping .ov-pack-whole {
+    animation: packBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  }
   @keyframes packBurst {
     0% { transform: scale(1); filter: brightness(1); }
-    45% { transform: scale(1.12); filter: brightness(2.05); }
-    100% { transform: scale(0.84) translateY(-28px); opacity: 0; }
+    45% { transform: scale(1.08); filter: brightness(1.85); }
+    100% { transform: scale(0.84) translateY(-22px); opacity: 0; }
   }
 
   /* Carta singola con flip 3D + dorso azzurro tema Lavinio */
   .ov-card-wrap {
     display: none; width: min(264px, 72vw); aspect-ratio: 3 / 4.25;
     perspective: 1100px; cursor: pointer;
-    animation: cardEnter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation: cardEnter 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both;
   }
   .ov-card-wrap.open { display: block; }
   @keyframes cardEnter {
-    0% { opacity: 0; transform: scale(0.76) translateY(24px); }
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ov-card-inner {
     width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
-    transition: transform 0.68s cubic-bezier(0.18, 0.88, 0.25, 1);
+    transition: transform 0.58s cubic-bezier(0.18, 0.88, 0.25, 1);
   }
   .ov-card-wrap.flipped .ov-card-inner { transform: rotateY(180deg); }
   .ov-face {
@@ -345,7 +331,7 @@
   .ov-card-wrap[data-rarity="Rara"] .ov-front { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
   .ov-card-wrap[data-rarity="Ultra rara"] .ov-front { background: linear-gradient(135deg, #e879f9, #7e22ce); }
   .ov-card-wrap[data-rarity="Leggendaria"] .ov-front { background: linear-gradient(135deg, #fde047, #d97706); }
-  .ov-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
+  .ov-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; background: #1e293b; }
 
   .ov-caption {
     min-height: 2.2rem; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -648,19 +634,12 @@
       <div class="ov-rarity-banner" id="ov-rarity-banner"></div>
 
       <div class="ov-pack-box" id="ov-pack-box">
-        <div class="ov-pack-glow"></div>
-        <div class="ov-pack-top-half" id="ov-pack-top-half">
-          <div class="ov-pack-crimp top"></div>
-          <div class="ov-pack-slice">
-            <img id="ov-pack-img-top" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
-          </div>
+        <div class="ov-pack-whole" id="ov-pack-whole">
+          <img id="ov-pack-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
         </div>
-        <div class="ov-tear-seam"></div>
-        <div class="ov-pack-bottom-half" id="ov-pack-bottom-half">
-          <div class="ov-pack-slice">
-            <img id="ov-pack-img-bottom" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
-          </div>
-          <div class="ov-pack-crimp bottom"></div>
+        <div class="ov-pack-cutline"></div>
+        <div class="ov-pack-cap" id="ov-pack-cap">
+          <img id="ov-pack-cap-img" src="bustina-lavinio.jpg" alt="">
         </div>
       </div>
 
@@ -674,7 +653,7 @@
             </div>
           </div>
           <div class="ov-face ov-front">
-            <img id="ov-front-img" src="" alt="">
+            <img id="ov-front-img" src="" alt="" decoding="sync">
           </div>
         </div>
       </div>
@@ -886,12 +865,17 @@ function openPackSequence() {
   pulls.forEach(c => { state.owned[c.id] = (state.owned[c.id] || 0) + 1; });
   saveState();
 
+  const preloadedImgs = pulls.map(card => {
+    const img = new Image();
+    img.src = cardImageSrc(card);
+    bindFallback(img, card);
+    return img;
+  });
+
   const overlay = document.getElementById("pack-overlay");
   const stage = document.getElementById("ov-stage");
   const summary = document.getElementById("ov-summary");
   const packBox = document.getElementById("ov-pack-box");
-  const packTopHalf = document.getElementById("ov-pack-top-half");
-  const packBottomHalf = document.getElementById("ov-pack-bottom-half");
   const cardWrap = document.getElementById("ov-card-wrap");
   const frontImg = document.getElementById("ov-front-img");
   const banner = document.getElementById("ov-rarity-banner");
@@ -901,26 +885,32 @@ function openPackSequence() {
   const canvas = document.getElementById("ov-particles");
 
   const mainPackSrc = document.getElementById("pack-bg-img")?.src || "bustina-lavinio.jpg";
-  document.getElementById("ov-pack-img-top").src = mainPackSrc;
-  document.getElementById("ov-pack-img-bottom").src = mainPackSrc;
+  document.getElementById("ov-pack-img").src = mainPackSrc;
+  document.getElementById("ov-pack-cap-img").src = mainPackSrc;
 
   let phase = "pack"; // "pack" | "tearing" | "cards" | "summary"
   let idx = 0;
   let flipped = false;
-  let dragStartX = null;
+  let dragging = false;
+  let startX = 0;
+  let tearProgress = 0;
+
+  const setTear = (p) => {
+    tearProgress = Math.max(0, Math.min(1, p));
+    packBox.style.setProperty("--tear", tearProgress.toFixed(3));
+  };
+  setTear(0);
 
   summary.classList.remove("open");
   stage.style.display = "flex";
   overlay.dataset.rays = "";
   overlay.classList.add("open");
-  packBox.style.display = "flex";
-  packBox.classList.remove("revealing", "tearing");
-  packTopHalf.classList.remove("ripped");
-  packTopHalf.style.transform = "";
-  packBottomHalf.style.transform = "";
+  packBox.style.display = "block";
+  packBox.classList.remove("ripping");
   cardWrap.classList.remove("open", "flipped");
   banner.classList.remove("show");
   banner.textContent = "";
+  delete banner.dataset.r;
   caption.textContent = "";
   dots.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === 0 ? "active" : ""}"></span>`).join("");
 
@@ -953,7 +943,7 @@ function openPackSequence() {
 
     const grid = document.getElementById("ov-sum-grid");
     grid.innerHTML = "";
-    pulls.forEach((card) => {
+    pulls.forEach((card, i) => {
       const n = state.owned[card.id] || 1;
       const item = document.createElement("div");
       item.className = "ov-sum-card";
@@ -962,9 +952,9 @@ function openPackSequence() {
       shell.dataset.rarity = card.rarity;
       const inner = document.createElement("div");
       inner.className = "card-inner";
-      const img = document.createElement("img");
-      img.src = cardImageSrc(card); img.alt = card.name;
-      bindFallback(img, card);
+      const img = preloadedImgs[i];
+      img.decoding = "sync";
+      img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
       inner.appendChild(img);
       shell.appendChild(inner);
       const meta = document.createElement("div");
@@ -981,8 +971,8 @@ function openPackSequence() {
     const card = pulls[idx];
     overlay.dataset.rays = "";
     banner.classList.remove("show");
-    banner.dataset.r = card.rarity;
-    banner.textContent = card.rarity.toUpperCase();
+    banner.textContent = "";
+    delete banner.dataset.r;
     caption.textContent = "";
     dots.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
 
@@ -998,21 +988,16 @@ function openPackSequence() {
   const tearPack = () => {
     if (phase !== "pack") return;
     phase = "tearing";
+    setTear(1);
     playTone("rip");
-    packBox.classList.add("tearing");
-    packTopHalf.style.transform = "";
-    packBottomHalf.style.transform = "translateY(8px)";
-    requestAnimationFrame(() => {
-      packTopHalf.classList.add("ripped");
-    });
+    packBox.classList.add("ripping");
     spawnParticles(canvas, "#bae6fd", 34);
     setTimeout(() => {
-      packBox.classList.add("revealing");
-      setTimeout(() => {
-        packBox.style.display = "none";
-        renderCard();
-      }, 360);
-    }, 280);
+      packBox.style.display = "none";
+      packBox.classList.remove("ripping");
+      setTear(0);
+      renderCard();
+    }, 480);
   };
 
   const flipOrNext = () => {
@@ -1023,6 +1008,8 @@ function openPackSequence() {
       flipped = true;
       cardWrap.classList.add("flipped");
       overlay.dataset.rays = card.rarity;
+      banner.dataset.r = card.rarity;
+      banner.textContent = card.rarity.toUpperCase();
       banner.classList.add("show");
       triggerFlash(card.rarity);
       if (card.rarity === "Ultra rara" || card.rarity === "Leggendaria") {
@@ -1040,16 +1027,30 @@ function openPackSequence() {
     }
   };
 
-  packBox.onpointerdown = (e) => { dragStartX = e.clientX; packBox.setPointerCapture?.(e.pointerId); };
+  packBox.onpointerdown = (e) => {
+    if (phase !== "pack") return;
+    dragging = true;
+    startX = e.clientX;
+    packBox.setPointerCapture?.(e.pointerId);
+  };
   packBox.onpointermove = (e) => {
-    if (dragStartX === null || phase !== "pack") return;
-    const dx = Math.max(0, e.clientX - dragStartX);
-    packBox.classList.add("tearing");
-    packTopHalf.style.transform = `translate(${dx * 0.65}px, ${-dx * 0.35}px) rotate(${dx * 0.16}deg)`;
-    if (dx > 56) { dragStartX = null; tearPack(); }
+    if (!dragging || phase !== "pack") return;
+    const rect = packBox.getBoundingClientRect();
+    const dx = Math.max(0, e.clientX - startX);
+    setTear(dx / Math.max(90, rect.width * 0.55));
+    if (tearProgress >= 0.85) {
+      dragging = false;
+      tearPack();
+    }
   };
   packBox.onpointerup = () => {
-    if (dragStartX !== null) { dragStartX = null; tearPack(); }
+    if (!dragging) return;
+    dragging = false;
+    if (tearProgress >= 0.35) tearPack();
+    else setTear(0);
+  };
+  packBox.onclick = () => {
+    if (phase === "pack" && tearProgress === 0) tearPack();
   };
   cardWrap.onclick = flipOrNext;
   document.getElementById("ov-next").onclick = () => {
