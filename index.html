@@ -158,16 +158,6 @@
       linear-gradient(90deg, rgba(0,0,0,0.34) 0%, rgba(255,255,255,0.12) 14%, rgba(0,0,0,0.08) 50%, rgba(255,255,255,0.14) 86%, rgba(0,0,0,0.36) 100%),
       linear-gradient(180deg, rgba(15,23,42,0.04) 55%, rgba(15,23,42,0.78) 100%);
   }
-  .pack-visual.rip {
-    animation: packRip 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    pointer-events: none;
-  }
-  @keyframes packRip {
-    0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
-    35% { transform: scale(1.08) rotate(-3deg); filter: brightness(1.45); }
-    70% { transform: scale(1.16) translateY(-18px); opacity: 0.55; filter: brightness(2.2); }
-    100% { transform: scale(0.75) translateY(-48px); opacity: 0; }
-  }
   .pack-shimmer {
     position: absolute; inset: -40%;
     background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.38) 50%, transparent 65%);
@@ -212,22 +202,22 @@
     display: flex; flex-direction: column;
   }
   .flip-back {
-    background: linear-gradient(145deg, #334155, #1e293b);
+    background: linear-gradient(145deg, #273041, #151b26);
   }
   .flip-card[data-rarity="Comune"] .flip-back {
-    box-shadow: 0 0 14px rgba(148, 163, 184, 0.45);
+    box-shadow: 0 0 18px rgba(148, 163, 184, 0.45);
     border: 1.5px solid rgba(203, 213, 225, 0.65);
   }
   .flip-card[data-rarity="Rara"] .flip-back {
-    box-shadow: 0 0 22px rgba(59, 130, 246, 0.82), 0 0 42px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.82), 0 0 54px rgba(37, 99, 235, 0.42);
     border: 1.5px solid #60a5fa;
   }
   .flip-card[data-rarity="Ultra rara"] .flip-back {
-    box-shadow: 0 0 26px rgba(168, 85, 247, 0.9), 0 0 48px rgba(147, 51, 234, 0.45);
+    box-shadow: 0 0 34px rgba(168, 85, 247, 0.92), 0 0 64px rgba(147, 51, 234, 0.52);
     border: 1.5px solid #e879f9;
   }
   .flip-card[data-rarity="Leggendaria"] .flip-back {
-    box-shadow: 0 0 30px rgba(245, 158, 11, 0.98), 0 0 58px rgba(251, 191, 36, 0.6);
+    box-shadow: 0 0 42px rgba(245, 158, 11, 0.98), 0 0 76px rgba(251, 191, 36, 0.65);
     border: 1.5px solid #fde047;
     animation: auraPulse 1.4s ease-in-out infinite alternate;
   }
@@ -236,20 +226,34 @@
     to { filter: brightness(1.24); }
   }
   .back-surface {
-    flex: 1; border-radius: 11px;
+    flex: 1; border-radius: 11px; position: relative; overflow: hidden;
     background:
-      radial-gradient(circle at 50% 45%, rgba(255,255,255,0.16), transparent 62%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 8px, transparent 8px 16px),
-      #0f172a;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    padding: 8px; text-align: center;
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,0.12), transparent 64%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 8px, transparent 8px 16px),
+      #0c111b;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 16px 12px 14px; text-align: center;
   }
-  .back-emblem {
-    width: 42px; height: 42px; border-radius: 999px;
-    display: grid; place-items: center; font-weight: 900; font-size: 0.9rem;
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28);
+  .back-band {
+    position: absolute; top: 0; bottom: 0; width: 22%;
+    background: rgba(148, 163, 184, 0.22);
+    border-left: 1px solid rgba(255,255,255,0.16);
+    border-right: 1px solid rgba(255,255,255,0.16);
   }
-  .back-hint { font-size: 0.66rem; color: #cbd5e1; font-weight: 700; letter-spacing: 0.4px; }
+  .flip-card[data-rarity="Rara"] .back-band { background: linear-gradient(180deg, rgba(59,130,246,0.45), rgba(29,78,216,0.22)); }
+  .flip-card[data-rarity="Ultra rara"] .back-band { background: linear-gradient(180deg, rgba(168,85,247,0.5), rgba(126,34,206,0.25)); }
+  .flip-card[data-rarity="Leggendaria"] .back-band { background: linear-gradient(180deg, rgba(251,191,36,0.55), rgba(217,119,6,0.25)); }
+  .back-logo {
+    position: relative; z-index: 2; margin-top: auto; margin-bottom: auto;
+    font-weight: 950; font-size: 1.05rem; letter-spacing: 1.8px;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(12, 17, 27, 0.85); border: 1px solid rgba(255,255,255,0.24);
+  }
+  .back-hint { position: relative; z-index: 2; font-size: 0.68rem; color: #cbd5e1; font-weight: 750; letter-spacing: 0.6px; }
+  .back-barcode {
+    position: relative; z-index: 2; width: 72%; height: 10px; opacity: 0.55;
+    background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 8px);
+  }
 
   .flip-front {
     transform: rotateY(180deg);
@@ -273,18 +277,18 @@
   .pack-overlay.open { display: flex; }
   .pack-overlay[data-rays="Rara"] {
     background:
-      radial-gradient(circle at 50% 45%, rgba(59,130,246,0.28), rgba(5,8,15,0.96) 72%),
-      repeating-conic-gradient(from 0deg at 50% 48%, rgba(37,99,235,0.34) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
+      radial-gradient(circle at 50% 45%, rgba(59,130,246,0.32), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(37,99,235,0.38) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
   }
   .pack-overlay[data-rays="Ultra rara"] {
     background:
-      radial-gradient(circle at 50% 45%, rgba(168,85,247,0.32), rgba(5,8,15,0.96) 72%),
-      repeating-conic-gradient(from 0deg at 50% 48%, rgba(147,51,234,0.38) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
+      radial-gradient(circle at 50% 45%, rgba(168,85,247,0.36), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(147,51,234,0.44) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
   }
   .pack-overlay[data-rays="Leggendaria"] {
     background:
-      radial-gradient(circle at 50% 45%, rgba(245,158,11,0.36), rgba(5,8,15,0.96) 72%),
-      repeating-conic-gradient(from 0deg at 50% 48%, rgba(217,119,6,0.42) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
+      radial-gradient(circle at 50% 45%, rgba(245,158,11,0.42), rgba(5,8,15,0.96) 72%),
+      repeating-conic-gradient(from 0deg at 50% 48%, rgba(217,119,6,0.48) 0deg 8deg, rgba(10,14,24,0.92) 8deg 16deg);
   }
   .ov-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 2; }
   .ov-dots { display: flex; gap: 6px; align-items: center; }
@@ -299,23 +303,37 @@
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; z-index: 2; gap: 12px;
   }
-  .ov-tear-wrap { position: relative; width: min(260px, 72vw); aspect-ratio: 3 / 4.4; }
-  .ov-tear-strip {
-    position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: 4;
-    background: linear-gradient(135deg, #ef4444, #991b1b);
-    border-radius: 12px 12px 0 0; display: grid; place-items: center; font-weight: 900; letter-spacing: 1px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.45s ease;
-  }
-  .ov-tear-strip.ripped { transform: translate(120px, -130px) rotate(28deg); opacity: 0; }
   .ov-rarity-banner {
     font-size: clamp(1.35rem, 5vw, 2.2rem); font-weight: 950; letter-spacing: 2px;
     text-transform: uppercase; min-height: 2.4rem; text-align: center;
     text-shadow: 0 6px 24px rgba(0,0,0,0.7);
   }
-  .ov-card-slot { width: min(250px, 68vw); aspect-ratio: 3 / 4.25; }
+  .ov-pack-wrap {
+    position: relative; width: min(230px, 64vw); aspect-ratio: 3 / 4.55;
+    cursor: pointer; filter: drop-shadow(0 18px 32px rgba(0,0,0,0.55));
+  }
+  .ov-pack-img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block;
+  }
+  .ov-tear-strip {
+    position: absolute; left: 0; right: 0; top: 0; height: 22%; z-index: 4;
+    background: linear-gradient(135deg, rgba(239,68,68,0.92), rgba(153,27,27,0.92));
+    border-radius: 12px 12px 0 0; border-bottom: 2px dashed rgba(255,255,255,0.75);
+    display: grid; place-items: center; font-weight: 900; letter-spacing: 1.5px;
+    transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.45s ease;
+  }
+  .ov-tear-strip.ripped { transform: translate(120px, -130px) rotate(28deg); opacity: 0; }
+  .ov-card-slot { width: min(250px, 68vw); aspect-ratio: 3 / 4.25; display: none; }
+  .ov-card-slot.open { display: block; }
   .ov-card-slot .flip-card { width: 100%; height: 100%; opacity: 1; transform: none; }
-  .ov-caption { text-align: center; font-size: 1.05rem; font-weight: 850; min-height: 1.6rem; }
+  .ov-caption {
+    text-align: center; font-size: 1.02rem; font-weight: 850; min-height: 1.6rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .ov-badge-n {
+    font-size: 0.75rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+  }
   .ov-summary { display: none; width: 100%; max-width: 520px; margin: auto; text-align: center; gap: 14px; flex-direction: column; }
   .ov-summary.open { display: flex; }
   .ov-sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -590,14 +608,15 @@
     </div>
     <div class="ov-stage" id="ov-stage">
       <div class="ov-rarity-banner" id="ov-rarity-banner">STRIZZA IN ALTO</div>
-      <div class="ov-tear-wrap" id="ov-tear-wrap">
+      <div class="ov-pack-wrap" id="ov-pack-wrap">
         <div class="ov-tear-strip" id="ov-tear-strip">STRIZZA</div>
-        <div class="ov-card-slot" id="ov-card-slot"></div>
+        <img class="ov-pack-img" id="ov-pack-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
       </div>
-      <div class="ov-caption" id="ov-caption">Tocca la carta per girarla</div>
+      <div class="ov-card-slot" id="ov-card-slot"></div>
+      <div class="ov-caption" id="ov-caption">Tocca la bustina per strapparla</div>
     </div>
     <div class="ov-summary" id="ov-summary">
-      <h2 style="margin:0;letter-spacing:1px;">RIEPILOGO BUSTINA</h2>
+      <h2 id="ov-sum-title" style="margin:0;letter-spacing:1px;">RIEPILOGO BUSTINA</h2>
       <div class="ov-sum-grid" id="ov-sum-grid"></div>
       <div>
         <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:750;">
@@ -749,48 +768,65 @@ function openPackSequence() {
   const overlay = document.getElementById("pack-overlay");
   const stage = document.getElementById("ov-stage");
   const summary = document.getElementById("ov-summary");
+  const sumTitle = document.getElementById("ov-sum-title");
+  const packWrap = document.getElementById("ov-pack-wrap");
+  const packImgOv = document.getElementById("ov-pack-img");
   const tearStrip = document.getElementById("ov-tear-strip");
   const slotEl = document.getElementById("ov-card-slot");
   const bannerEl = document.getElementById("ov-rarity-banner");
   const captionEl = document.getElementById("ov-caption");
   const dotsEl = document.getElementById("ov-dots");
 
+  const mainPackSrc = document.getElementById("pack-bg-img")?.src || "bustina-lavinio.jpg";
+  packImgOv.src = mainPackSrc;
+
+  let phase = "pack"; // "pack" | "cards"
   let idx = 0;
   let flipped = false;
+
   summary.classList.remove("open");
   stage.style.display = "flex";
   overlay.classList.add("open");
   overlay.dataset.rays = "";
+  packWrap.style.display = "block";
+  slotEl.classList.remove("open");
   tearStrip.classList.remove("ripped");
   tearStrip.style.display = "grid";
-
-  const renderDots = () => {
-    dotsEl.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
-  };
+  bannerEl.textContent = "STRIZZA IN ALTO";
+  captionEl.textContent = "Tocca la bustina per strapparla";
+  dotsEl.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === 0 ? "active" : ""}"></span>`).join("");
 
   const showSummary = () => {
     stage.style.display = "none";
     overlay.dataset.rays = "";
     summary.classList.add("open");
+    const newCount = prevCounts.filter(n => n === 0).length;
+    if (newCount === 0) sumTitle.textContent = "SOLO DOPPIONI";
+    else if (newCount === pulls.length) sumTitle.textContent = "NUOVE CARTE!";
+    else sumTitle.textContent = "RIEPILOGO BUSTINA";
+
     const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
     document.getElementById("ov-album-txt").textContent = `${unique}/${CATALOG.length}`;
     document.getElementById("ov-album-bar").style.width = `${(unique / CATALOG.length) * 100}%`;
     const grid = document.getElementById("ov-sum-grid");
     grid.innerHTML = "";
-    pulls.forEach((card, i) => {
+    pulls.forEach((card) => {
       const box = document.createElement("div");
       const n = state.owned[card.id] || 1;
-      box.innerHTML = `<div class="card-shell" data-rarity="${card.rarity}"><div class="card-inner"><img src="${cardImageSrc(card)}" alt="${card.name}">${n > 1 ? `<div class="copy-tag">×${n}</div>` : ""}</div></div><div style="font-size:0.75rem;font-weight:800;margin-top:5px;">${card.name}${prevCounts[i] > 0 ? " (Doppione)" : ""}</div>`;
+      box.innerHTML = `<div class="card-shell" data-rarity="${card.rarity}"><div class="card-inner"><img src="${cardImageSrc(card)}" alt="${card.name}">${n > 1 ? `<div class="copy-tag">×${n}</div>` : ""}</div></div><div style="font-size:0.75rem;font-weight:800;margin-top:5px;">${card.name}</div>`;
       grid.appendChild(box);
     });
   };
 
-  const renderStep = () => {
+  const renderCardStep = () => {
+    phase = "cards";
     flipped = false;
-    renderDots();
+    packWrap.style.display = "none";
+    slotEl.classList.add("open");
+    dotsEl.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
     const card = pulls[idx];
     overlay.dataset.rays = "";
-    bannerEl.textContent = idx === 0 ? "STRIZZA IN ALTO" : "PROSSIMA CARTA";
+    bannerEl.textContent = `CARTA ${idx + 1} / ${pulls.length}`;
     captionEl.textContent = "Tocca la carta per girarla";
     slotEl.innerHTML = "";
 
@@ -801,7 +837,7 @@ function openPackSequence() {
     inner.className = "flip-inner";
     const back = document.createElement("div");
     back.className = "flip-face flip-back";
-    back.innerHTML = `<div class="back-surface"><div class="back-emblem">LT</div><div class="back-hint">TOCCA PER GIRARE</div></div>`;
+    back.innerHTML = `<div class="back-surface"><div class="back-band"></div><div class="back-logo">LAVINIO TGC</div><div class="back-hint">TOCCA PER GIRARE</div><div class="back-barcode"></div></div>`;
     const front = document.createElement("div");
     front.className = "flip-face flip-front";
     const img = document.createElement("img");
@@ -815,29 +851,34 @@ function openPackSequence() {
     wrap.appendChild(inner);
 
     wrap.addEventListener("click", () => {
-      if (idx === 0 && !tearStrip.classList.contains("ripped")) {
-        tearStrip.classList.add("ripped");
-        setTimeout(() => { tearStrip.style.display = "none"; }, 450);
-      }
       if (!flipped) {
         flipped = true;
         wrap.classList.add("flipped");
         overlay.dataset.rays = card.rarity;
         bannerEl.textContent = card.rarity.toUpperCase();
-        captionEl.textContent = `${card.name}${prevCounts[idx] > 0 ? ` · ×${state.owned[card.id]}` : " · NUOVA"}`;
+        const totalOwned = state.owned[card.id] || 1;
+        captionEl.innerHTML = `<span>${card.name}</span><span class="ov-badge-n">×${totalOwned}</span>`;
       } else {
         idx++;
-        if (idx < pulls.length) renderStep();
+        if (idx < pulls.length) renderCardStep();
         else showSummary();
       }
     });
     slotEl.appendChild(wrap);
   };
 
+  const tearPack = () => {
+    if (phase !== "pack") return;
+    tearStrip.classList.add("ripped");
+    setTimeout(renderCardStep, 460);
+  };
+
+  packWrap.onclick = tearPack;
   document.getElementById("ov-next").onclick = () => {
+    if (phase === "pack") { tearPack(); return; }
     const wrap = slotEl.querySelector(".flip-card");
     if (!flipped && wrap) { wrap.click(); }
-    else { idx++; if (idx < pulls.length) renderStep(); else showSummary(); }
+    else { idx++; if (idx < pulls.length) renderCardStep(); else showSummary(); }
   };
   document.getElementById("ov-skip").onclick = showSummary;
   document.getElementById("ov-close").onclick = () => {
@@ -851,8 +892,6 @@ function openPackSequence() {
     renderKpis();
     switchTab("album");
   };
-
-  renderStep();
 }
 
 document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
@@ -1170,4 +1209,3 @@ setInterval(renderKpis, 1000);
 </script>
 </body>
 </html>
-```[cite: 3, 4, 5]
