@@ -42,16 +42,16 @@
     overflow-x: hidden;
   }
 
-  /* Nascondi badge / barra Netlify (fallback CSS + JS) */
-  [data-netlify-badge],
-  .netlify-badge,
-  .netlify-badge-container,
-  a[href*="netlify.com/utm_campaign=badge"],
-  a[href*="app.netlify.com"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+  /* Posiziona il badge Netlify sopra la barra di navigazione in basso */
+  .nl-wrap {
+    position: fixed !important;
+    bottom: calc(var(--nav-h, 58px) + var(--safe-b, 0px) + 8px) !important;
+    z-index: 50 !important;
+  }
+  @media (min-width: 760px) {
+    .nl-wrap {
+      bottom: 16px !important;
+    }
   }
 
   /* Top bar */
@@ -84,7 +84,7 @@
 
   .app-shell {
     width: 100%; max-width: 440px; margin: 0 auto;
-    padding: 10px 10px calc(var(--nav-h) + var(--safe-b) + 18px);
+    padding: 10px 10px calc(var(--nav-h) + var(--safe-b) + 64px);
   }
   @media (min-width: 920px) { .app-shell { max-width: 1040px; padding-bottom: 32px; } }
 
@@ -753,7 +753,7 @@ document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("cli
 document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(btn => btn.addEventListener("click", () => { filterMode = btn.dataset.filter; pageIndex = 0; document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn)); renderBinder(); }));
 document.getElementById("btn-prev-page").onclick = () => { if (pageIndex > 0) { pageIndex--; renderBinder(); } };
 document.getElementById("btn-next-page").onclick = () => { pageIndex++; renderBinder(); };
-addEventListener("resize", renderBinder);
+addEventListener("resize", () => { renderBinder(); pinNetlifyBadgeAboveNav(); });
 
 document.getElementById("btn-buy-pack").onclick = () => { if (state.credits < 100) return; state.credits -= 100; state.packs += 1; saveState(); renderKpis(); toast("+1 bustina"); };
 document.getElementById("btn-recycle-dupes").onclick = () => {
@@ -789,19 +789,22 @@ document.getElementById("btn-export").onclick = () => { const a = document.creat
 document.getElementById("import-json").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; try { state = { ...defaultState(), ...JSON.parse(await f.text()) }; saveState(); renderKpis(); renderBinder(); renderCodes(); toast("Importato"); } catch { toast("JSON non valido"); } };
 document.getElementById("btn-reset").onclick = () => { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OVERRIDE_KEY); state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto"); };
 
-// Prova a nascondere eventuali elementi badge iniettati da Netlify
-function hideNetlifyBadge() {
-  document.querySelectorAll("a, div, button").forEach(el => {
-    if (el.closest(".app-shell, .topbar, .bottom-nav, .pack-overlay, .secret-overlay, .modal")) return;
-    const txt = (el.textContent || "").toLowerCase();
-    const href = (el.getAttribute("href") || "").toLowerCase();
-    if (txt.includes("powered by netlify") || href.includes("netlify.com")) {
-      el.style.setProperty("display", "none", "important");
-    }
-  });
+// Posiziona l'etichetta Netlify (.nl-wrap) sopra la bottom-nav su mobile
+function pinNetlifyBadgeAboveNav() {
+  const wrap = document.querySelector(".nl-wrap");
+  if (!wrap) return;
+  wrap.style.setProperty("position", "fixed", "important");
+  wrap.style.setProperty(
+    "bottom",
+    window.innerWidth < 760
+      ? "calc(var(--nav-h, 58px) + var(--safe-b, 0px) + 8px)"
+      : "16px",
+    "important"
+  );
+  wrap.style.setProperty("z-index", "50", "important");
 }
-hideNetlifyBadge();
-new MutationObserver(hideNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+pinNetlifyBadgeAboveNav();
+new MutationObserver(pinNetlifyBadgeAboveNav).observe(document.documentElement, { childList: true, subtree: true });
 
 document.querySelectorAll('[data-tab="admin"]').forEach(el => el.style.display = IS_ADMIN_LINK ? "" : "none");
 claimDailyPackIfReady(); renderKpis(); renderBinder(); renderCodes(); setInterval(renderKpis, 1000);
