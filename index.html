@@ -23,15 +23,16 @@
     --rara: #3b82f6;
     --ultrarara: #a855f7;
     --leggendaria: #f59e0b;
-    --nav-h: 66px;
+    --nav-h: 58px;
     --safe-b: env(safe-area-inset-bottom, 0px);
     --safe-t: env(safe-area-inset-top, 0px);
   }
-- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0;
     padding: 0;
     min-height: 100dvh;
+    font-size: 13px;
     background:
       radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px),
       linear-gradient(180deg, #f3f7fc 0%, #e7eff9 100%);
@@ -41,95 +42,110 @@
     overflow-x: hidden;
   }
 
+  /* Nascondi badge / barra Netlify (fallback CSS + JS) */
+  [data-netlify-badge],
+  .netlify-badge,
+  .netlify-badge-container,
+  a[href*="netlify.com/utm_campaign=badge"],
+  a[href*="app.netlify.com"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* Top bar */
   .topbar {
     position: sticky; top: 0; z-index: 30;
-    padding: calc(10px + var(--safe-t)) 14px 10px;
+    padding: calc(7px + var(--safe-t)) 12px 7px;
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .brand { display: flex; align-items: baseline; gap: 5px; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.3px; }
-  .brand span { font-size: 0.68rem; font-weight: 800; color: var(--muted); letter-spacing: 0.8px; }
+  .brand { display: flex; align-items: baseline; gap: 5px; font-weight: 900; font-size: 1rem; letter-spacing: -0.3px; }
+  .brand span { font-size: 0.62rem; font-weight: 800; color: var(--muted); letter-spacing: 0.8px; }
   .top-tabs { display: none; gap: 4px; align-items: center; }
   @media (min-width: 760px) { .top-tabs { display: flex; } }
   .top-tab {
     background: transparent; border: none; color: var(--muted);
-    font-weight: 700; font-size: 0.9rem; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    font-weight: 700; font-size: 0.86rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
   }
   .top-tab.active { background: var(--accent-soft); color: var(--accent); }
   .user-pill {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 6px;
     background: #f1f5f9; border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 0.82rem; font-weight: 700;
+    border-radius: 999px; padding: 3px 9px 3px 3px; font-size: 0.76rem; font-weight: 750;
   }
   .user-avatar {
-    width: 26px; height: 26px; border-radius: 999px;
-    background: #c2410c; color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 800;
+    width: 22px; height: 22px; border-radius: 999px;
+    background: #c2410c; color: #fff; display: grid; place-items: center; font-size: 0.72rem; font-weight: 800;
   }
 
   .app-shell {
-    width: 100%; max-width: 560px; margin: 0 auto;
-    padding: 12px 12px calc(var(--nav-h) + var(--safe-b) + 22px);
+    width: 100%; max-width: 440px; margin: 0 auto;
+    padding: 10px 10px calc(var(--nav-h) + var(--safe-b) + 18px);
   }
-  @media (min-width: 920px) { .app-shell { max-width: 1080px; } }
+  @media (min-width: 920px) { .app-shell { max-width: 1040px; padding-bottom: 32px; } }
 
-  .subbar {
+  .kpi-strip {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    font-size: 0.72rem; font-weight: 750; color: var(--ink); margin-bottom: 10px;
+  }
+  .kpi-chip {
+    background: rgba(255,255,255,0.88); border: 1px solid rgba(15,23,42,0.08);
+    border-radius: 999px; padding: 4px 9px; font-variant-numeric: tabular-nums;
+  }
+
+  .album-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .sub-tabs {
-    display: flex; gap: 6px; background: rgba(255,255,255,0.72);
-    padding: 4px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.08);
+    display: flex; gap: 4px; background: rgba(255,255,255,0.75);
+    padding: 3px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.08);
   }
   .sub-tab {
     background: transparent; border: none; color: var(--muted);
-    font-weight: 750; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; min-height: 32px;
+    font-weight: 750; font-size: 0.74rem; padding: 5px 10px; border-radius: 999px; cursor: pointer; min-height: 28px;
   }
   .sub-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
-  .kpi-strip { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 750; color: var(--ink); }
-  .kpi-chip {
-    background: rgba(255,255,255,0.85); border: 1px solid rgba(15,23,42,0.08);
-    border-radius: 999px; padding: 5px 10px; font-variant-numeric: tabular-nums;
-  }
 
   /* Bustina home */
   .sheet {
     background: rgba(255,255,255,0.94); border: 1px solid rgba(15,23,42,0.09);
-    border-radius: 20px; padding: 16px; box-shadow: 0 10px 26px rgba(15,23,42,0.08); margin-bottom: 12px;
+    border-radius: 16px; padding: 13px; box-shadow: 0 10px 26px rgba(15,23,42,0.08); margin-bottom: 10px;
   }
-  .pack-hero { text-align: center; padding: 4px 0 2px; }
-  .pack-stage { position: relative; width: 174px; margin: 0 auto 14px; perspective: 900px; }
+  .pack-hero { text-align: center; padding: 2px 0 6px; }
+  .pack-stage { position: relative; width: 146px; margin: 0 auto 12px; perspective: 900px; }
   .pack-count-badge {
-    position: absolute; top: -8px; right: -12px; z-index: 10;
-    background: #0284c7; color: #fff; font-weight: 900; font-size: 0.92rem; line-height: 1;
-    padding: 7px 12px; border-radius: 999px; border: 2.5px solid #fff;
+    position: absolute; top: -7px; right: -10px; z-index: 10;
+    background: #0284c7; color: #fff; font-weight: 900; font-size: 0.8rem; line-height: 1;
+    padding: 5px 9px; border-radius: 999px; border: 2px solid #fff;
     box-shadow: 0 6px 16px rgba(2, 132, 199, 0.38); font-variant-numeric: tabular-nums; pointer-events: none;
   }
   .pack-visual {
-    width: 100%; aspect-ratio: 3 / 4.55; background: #0f172a; color: #fff;
+    width: 100%; aspect-ratio: 3 / 4.55; background: transparent; color: #fff;
     position: relative; cursor: pointer; display: flex; flex-direction: column;
-    filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.28));
+    filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.24));
     transition: transform 0.22s ease, opacity 0.35s ease;
   }
-  .pack-visual:hover { transform: translateY(-3px) scale(1.015); }
+  .pack-visual:hover { transform: translateY(-2px) scale(1.015); }
   .pack-crimp {
-    height: 15px; width: 100%; flex-shrink: 0;
+    height: 12px; width: 100%; flex-shrink: 0;
     background:
       linear-gradient(180deg, rgba(255,255,255,0.22), rgba(0,0,0,0.45)),
       repeating-linear-gradient(90deg, #1e293b 0 5px, #0f172a 5px 10px);
-    border-left: 1.5px solid rgba(255,255,255,0.25); border-right: 1.5px solid rgba(255,255,255,0.25);
   }
   .pack-crimp.top {
-    border-radius: 6px 6px 0 0;
+    border-radius: 5px 5px 0 0;
     clip-path: polygon(0% 100%, 2.5% 0%, 5% 100%, 7.5% 0%, 10% 100%, 12.5% 0%, 15% 100%, 17.5% 0%, 20% 100%, 22.5% 0%, 25% 100%, 27.5% 0%, 30% 100%, 32.5% 0%, 35% 100%, 37.5% 0%, 40% 100%, 42.5% 0%, 45% 100%, 47.5% 0%, 50% 100%, 52.5% 0%, 55% 100%, 57.5% 0%, 60% 100%, 62.5% 0%, 65% 100%, 67.5% 0%, 70% 100%, 72.5% 0%, 75% 100%, 77.5% 0%, 80% 100%, 82.5% 0%, 85% 100%, 87.5% 0%, 90% 100%, 92.5% 0%, 95% 100%, 97.5% 0%, 100% 100%);
   }
   .pack-crimp.bottom {
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 5px 5px;
     clip-path: polygon(0% 0%, 2.5% 100%, 5% 0%, 7.5% 100%, 10% 0%, 12.5% 100%, 15% 0%, 17.5% 100%, 20% 0%, 22.5% 100%, 25% 0%, 27.5% 100%, 30% 0%, 32.5% 100%, 35% 0%, 37.5% 100%, 40% 0%, 42.5% 100%, 45% 0%, 47.5% 100%, 50% 0%, 52.5% 100%, 55% 0%, 57.5% 100%, 60% 0%, 62.5% 100%, 65% 0%, 67.5% 100%, 70% 0%, 72.5% 100%, 75% 0%, 77.5% 100%, 80% 0%, 82.5% 100%, 85% 0%, 87.5% 100%, 90% 0%, 92.5% 100%, 95% 0%, 97.5% 100%, 100% 0%);
   }
-  .pack-body { flex: 1; position: relative; overflow: hidden; background: #0f172a; display: flex; flex-direction: column; justify-content: flex-end; }
+  .pack-body { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
   .pack-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
   .pack-foil {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -142,7 +158,7 @@
   }
   @keyframes shimmer { 0%, 65% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  /* Overlay sbustamento - Tema chiaro azzurro & sabbia */
+  /* Overlay sbustamento */
   .pack-overlay {
     position: fixed; inset: 0; z-index: 65; display: none;
     flex-direction: column; justify-content: space-between;
@@ -153,577 +169,199 @@
     --glow: rgba(56, 189, 248, 0.65);
   }
   .pack-overlay.open { display: flex; }
-  .pack-overlay[data-rays="Comune"] { --ray-a: rgba(186, 230, 253, 0.88); --ray-b: rgba(246, 236, 210, 0.94); --glow: rgba(148, 163, 184, 0.55); }
-  .pack-overlay[data-rays="Rara"] { --ray-a: rgba(96, 165, 250, 0.85); --ray-b: rgba(224, 242, 254, 0.94); --glow: rgba(59, 130, 246, 0.72); }
-  .pack-overlay[data-rays="Ultra rara"] { --ray-a: rgba(192, 132, 252, 0.78); --ray-b: rgba(245, 232, 255, 0.94); --glow: rgba(168, 85, 247, 0.82); }
-  .pack-overlay[data-rays="Leggendaria"] { --ray-a: rgba(251, 191, 36, 0.85); --ray-b: rgba(254, 243, 199, 0.96); --glow: rgba(245, 158, 11, 0.92); }
-
   .ov-rays {
     position: absolute; inset: -65vmax; pointer-events: none; z-index: 0;
     background: repeating-conic-gradient(from 0deg at 50% 50%, var(--ray-a) 0deg 8deg, var(--ray-b) 8deg 16deg);
     animation: raysSpin 22s linear infinite;
-    transition: background 0.35s ease;
   }
-  .pack-overlay[data-rays="Leggendaria"] .ov-rays { animation-duration: 9s; }
   @keyframes raysSpin { to { transform: rotate(360deg); } }
-
-  .ov-vignette {
-    position: absolute; inset: 0; pointer-events: none; z-index: 1;
-    background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(14, 116, 144, 0.22) 88%);
-  }
-  .ov-flash {
-    position: absolute; inset: 0; pointer-events: none; z-index: 12; opacity: 0;
-    background: radial-gradient(circle at 50% 50%, #fff 0%, var(--glow) 45%, transparent 78%);
-  }
-  .ov-flash.fire { animation: revealFlash 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  @keyframes revealFlash {
-    0% { opacity: 0.92; transform: scale(0.94); }
-    100% { opacity: 0; transform: scale(1.18); }
-  }
+  .ov-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(14, 116, 144, 0.22) 88%); }
+  .ov-flash { position: absolute; inset: 0; pointer-events: none; z-index: 12; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, var(--glow) 45%, transparent 78%); }
   .ov-particles { position: absolute; inset: 0; pointer-events: none; z-index: 13; }
-
-  .ov-top {
-    position: relative; z-index: 14;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
+  .ov-top { position: relative; z-index: 14; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .ov-dots { display: none; gap: 6px; align-items: center; margin: 0 auto; }
   .ov-dots.show { display: flex; }
-  .ov-dot { width: 22px; height: 5px; border-radius: 999px; background: rgba(15,23,42,0.22); transition: all 0.25s ease; }
-  .ov-dot.active { width: 32px; background: #0369a1; box-shadow: 0 0 12px rgba(3,105,161,0.5); }
+  .ov-dot { width: 22px; height: 5px; border-radius: 999px; background: rgba(15,23,42,0.22); }
+  .ov-dot.active { width: 32px; background: #0369a1; }
   .ov-controls { position: absolute; right: 0; display: flex; gap: 8px; }
   .ov-icon-btn {
     background: rgba(15, 23, 42, 0.72); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-    border-radius: 999px; width: 36px; height: 36px; min-height: 36px; padding: 0;
-    display: grid; place-items: center; font-size: 0.9rem; cursor: pointer;
+    border-radius: 999px; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer;
   }
-
-  .ov-stage {
-    position: relative; z-index: 5; flex: 1;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  }
-  .ov-stage.shake { animation: stageShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-  @keyframes stageShake {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    18% { transform: translate3d(-9px, 5px, 0); }
-    38% { transform: translate3d(9px, -6px, 0); }
-    62% { transform: translate3d(-6px, -4px, 0); }
-    82% { transform: translate3d(5px, 3px, 0); }
-  }
-
+  .ov-stage { position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
   .ov-rarity-banner {
-    font-size: clamp(1.55rem, 6vw, 2.55rem); font-weight: 950; letter-spacing: 3.5px;
-    text-transform: uppercase; min-height: 3rem; text-align: center;
-    opacity: 0; transform: translateY(8px) scale(0.92);
-    transition: opacity 0.16s ease, transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
-    color: #0f172a;
-    text-shadow: 0 2px 12px rgba(255,255,255,0.85);
+    font-size: clamp(1.3rem, 5vw, 2.1rem); font-weight: 950; letter-spacing: 3px; text-transform: uppercase;
+    min-height: 2.4rem; text-align: center; opacity: 0; transition: opacity 0.2s ease;
   }
-  .ov-rarity-banner.show { opacity: 1; transform: translateY(0) scale(1); }
-  .ov-rarity-banner[data-r="Rara"] { color: #1d4ed8; text-shadow: 0 0 24px rgba(59,130,246,0.55); }
-  .ov-rarity-banner[data-r="Ultra rara"] { color: #7e22ce; text-shadow: 0 0 28px rgba(168,85,247,0.65); }
-  .ov-rarity-banner[data-r="Leggendaria"] { color: #b45309; text-shadow: 0 0 32px rgba(245,158,11,0.75); }
-
-  /* Bustina con striscia 10% + corpo 90% combacianti, senza bordo bianco */
+  .ov-rarity-banner.show { opacity: 1; }
   .ov-pack-scene {
-    --tear: 0;
-    position: relative;
-    width: min(246px, 68vw);
-    aspect-ratio: 3 / 4.55;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    user-select: none;
-    touch-action: none;
-    border: none;
-    background: transparent;
+    --tear: 0; position: relative; width: min(220px, 62vw); aspect-ratio: 3 / 4.55;
+    display: flex; flex-direction: column; align-items: center; user-select: none; touch-action: none;
     filter: drop-shadow(0 20px 36px rgba(15, 23, 42, 0.35));
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
     transition: transform 0.72s cubic-bezier(0.32, 0, 0.67, 1), opacity 0.55s ease;
-    will-change: transform, opacity;
   }
-  .ov-pack-scene.drop-out {
-    transform: translate3d(0, 118vh, 0) rotate(2.5deg);
-    opacity: 0;
-    pointer-events: none;
-  }
-
+  .ov-pack-scene.drop-out { transform: translate3d(0, 118vh, 0) rotate(2.5deg); opacity: 0; pointer-events: none; }
   .ov-pack-beam {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 89%;
-    height: 155%;
-    transform: translate3d(0, 14%, 0) scaleY(0.05);
-    transform-origin: 50% 100%;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    background:
-      linear-gradient(0deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(56, 189, 248, 0.55) 36%,
-        rgba(56, 189, 248, 0.12) 72%,
-        transparent 100%);
-    filter: blur(8px);
-    transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
-    will-change: transform, opacity;
+    position: absolute; left: 0; right: 0; bottom: 89%; height: 155%;
+    transform: translate3d(0, 14%, 0) scaleY(0.05); transform-origin: 50% 100%; pointer-events: none; z-index: 2; opacity: 0;
+    background: linear-gradient(0deg, rgba(255,255,255,0.96) 0%, rgba(56,189,248,0.55) 36%, transparent 100%);
+    filter: blur(8px); transition: transform 0.92s ease, opacity 0.65s ease;
   }
-  .ov-pack-scene.beam-on .ov-pack-beam {
-    opacity: 1;
-    transform: translate3d(0, 0%, 0) scaleY(1);
-  }
-  .ov-pack-scene.drop-out .ov-pack-beam { opacity: 0; }
-
   .ov-pack-top-strip {
-    position: absolute;
-    inset: 0;
-    z-index: 9;
-    cursor: grab;
+    position: absolute; inset: 0; z-index: 9; cursor: grab;
     clip-path: polygon(0% 0%, 100% 0%, 100% 9.2%, 86% 11.4%, 68% 8.6%, 50% 11.6%, 32% 8.8%, 14% 11.2%, 0% 9.4%);
-    transform-origin: 15% 10%;
-    transform: translate3d(calc(var(--tear) * 24px), calc(var(--tear) * -14px), 0) rotate(calc(var(--tear) * 6deg));
-    transition: transform 0.05s linear;
-    will-change: transform, opacity;
   }
-  .ov-pack-top-strip:active { cursor: grabbing; }
-  .ov-pack-top-strip img {
-    width: 100%; height: 100%; object-fit: cover; display: block; border: none;
-  }
-  .ov-seal-glint {
-    position: absolute;
-    left: 0; right: 0; top: 0; height: 11.5%;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .ov-seal-glint::after {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0; width: 34%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.78), transparent);
-    animation: sealGlint 2.1s ease-in-out infinite;
-  }
-  @keyframes sealGlint {
-    0% { transform: translateX(-140%); }
-    100% { transform: translateX(380%); }
-  }
-  .ov-pack-top-strip.ripped {
-    pointer-events: none;
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
-    transform: translate3d(175px, 125px, 0) rotate(72deg) scale(0.92);
-    opacity: 0;
-  }
-
-  .ov-pack-card-peek {
-    position: absolute;
-    left: 4.5%; right: 4.5%; top: 9.6%; bottom: 0;
-    z-index: 4;
-    overflow: hidden;
-    pointer-events: none;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-  }
-  .ov-pack-card-peek-inner {
-    width: 100%; height: 100%;
-    border-radius: 13px;
-    overflow: hidden;
-    transform: translate3d(0, 88%, 0);
-    opacity: 0;
-    transition: transform 0.96s cubic-bezier(0.18, 0.92, 0.25, 1), opacity 0.25s ease;
-    will-change: transform, opacity;
-  }
-  .ov-pack-scene.card-rising .ov-pack-card-peek-inner {
-    opacity: 1;
-    transform: translate3d(0, -36%, 0);
-  }
-  .ov-pack-scene.drop-out .ov-pack-card-peek-inner { opacity: 0; }
-
+  .ov-pack-top-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ov-pack-top-strip.ripped { pointer-events: none; transition: transform 0.68s ease, opacity 0.62s ease; transform: translate3d(175px, 125px, 0) rotate(72deg); opacity: 0; }
+  .ov-pack-card-peek { position: absolute; left: 4.5%; right: 4.5%; top: 9.6%; bottom: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+  .ov-pack-card-peek-inner { width: 100%; height: 100%; border-radius: 13px; overflow: hidden; transform: translate3d(0, 88%, 0); opacity: 0; }
   .ov-pack-body-lower {
-    position: relative;
-    z-index: 6;
-    width: 100%; height: 100%;
-    border: none;
+    position: relative; z-index: 6; width: 100%; height: 100%;
     clip-path: polygon(0% 10.6%, 14% 12.4%, 32% 10.0%, 50% 12.8%, 68% 9.8%, 86% 12.6%, 100% 10.4%, 100% 100%, 0% 100%);
-    transform: translate3d(0, 0, 0);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
   }
-  .ov-pack-scene.lip-glow .ov-pack-body-lower {
-    transform: translate3d(0, 1.8%, 0);
-    filter: drop-shadow(0 -6px 18px rgba(125, 211, 252, 0.92));
-  }
-  .ov-pack-body-lower img {
-    width: 100%; height: 100%; object-fit: cover; display: block; border: none;
-  }
-
+  .ov-pack-body-lower img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ov-pack-hint {
-    margin-top: 12px;
-    font-size: 0.92rem; font-weight: 850; letter-spacing: 0.4px;
-    color: #0f172a;
-    background: rgba(255, 255, 255, 0.78);
-    padding: 6px 14px;
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-    transition: opacity 0.28s ease;
+    margin-top: 10px; font-size: 0.82rem; font-weight: 850; color: #0f172a;
+    background: rgba(255,255,255,0.82); padding: 5px 12px; border-radius: 999px;
   }
-  .ov-pack-hint.hide { opacity: 0; }
-
-  .ov-pack-ticks {
-    display: none; gap: 7px; align-items: center; justify-content: center; margin-top: 12px;
-  }
-  .ov-pack-ticks.show { display: flex; }
-  .ov-pack-tick {
-    width: 24px; height: 5px; border-radius: 999px;
-    background: #0284c7; box-shadow: 0 0 10px rgba(2, 132, 199, 0.55);
-  }
-
-  /* Carta singola con flip 3D + dorso azzurro tema Lavinio */
-  .ov-card-wrap {
-    display: none; width: min(264px, 72vw); aspect-ratio: 3 / 4.25;
-    perspective: 1100px; cursor: pointer;
-    transform: translate3d(0, 0, 0);
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    will-change: transform, opacity;
-  }
+  .ov-pack-ticks { display: none; gap: 7px; justify-content: center; margin-top: 10px; }
+  .ov-card-wrap { display: none; width: min(240px, 68vw); aspect-ratio: 3 / 4.25; perspective: 1100px; cursor: pointer; }
   .ov-card-wrap.open { display: block; }
-  .ov-card-wrap.from-pack { transform: translate3d(0, -34%, 0); }
-  .ov-card-wrap.centered { transform: translate3d(0, 0, 0); }
-  .ov-card-inner {
-    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
-    transition: transform 0.62s cubic-bezier(0.18, 0.88, 0.25, 1);
-  }
+  .ov-card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.62s cubic-bezier(0.18, 0.88, 0.25, 1); }
   .ov-card-wrap.flipped .ov-card-inner { transform: rotateY(180deg); }
-  .ov-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 16px; padding: 3.5px;
-  }
+  .ov-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; padding: 3.5px; }
   .ov-back { background: linear-gradient(155deg, #7dd3fc, #0369a1); }
-  .ov-card-wrap[data-rarity="Comune"] .ov-back { box-shadow: 0 0 24px rgba(56,189,248,0.55); border: 1.5px solid #bae6fd; }
-  .ov-card-wrap[data-rarity="Rara"] .ov-back { box-shadow: 0 0 34px rgba(59,130,246,0.85), 0 0 64px rgba(37,99,235,0.45); border: 1.5px solid #60a5fa; }
-  .ov-card-wrap[data-rarity="Ultra rara"] .ov-back { box-shadow: 0 0 40px rgba(168,85,247,0.95), 0 0 76px rgba(147,51,234,0.55); border: 1.5px solid #e879f9; }
-  .ov-card-wrap[data-rarity="Leggendaria"] .ov-back { box-shadow: 0 0 48px rgba(245,158,11,1), 0 0 92px rgba(251,191,36,0.72); border: 1.5px solid #fde047; }
-
-  .ov-back-surf {
-    width: 100%; height: 100%; border-radius: 13px; position: relative; overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(186,230,253,0.28), transparent 64%),
-      linear-gradient(180deg, #0c4a6e 0%, #0369a1 52%, #082f49 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 14px;
-  }
-  .ov-back-tie {
-    position: absolute; top: 0; bottom: 0; width: 24%;
-    background: linear-gradient(180deg, rgba(224,242,254,0.52), rgba(125,211,252,0.24));
-    border-left: 1px solid rgba(255,255,255,0.34); border-right: 1px solid rgba(255,255,255,0.34);
-  }
-  .ov-card-wrap[data-rarity="Rara"] .ov-back-tie { background: linear-gradient(180deg, rgba(96,165,250,0.72), rgba(29,78,216,0.42)); }
-  .ov-card-wrap[data-rarity="Ultra rara"] .ov-back-tie { background: linear-gradient(180deg, rgba(192,132,252,0.76), rgba(107,33,168,0.45)); }
-  .ov-card-wrap[data-rarity="Leggendaria"] .ov-back-tie { background: linear-gradient(180deg, rgba(253,224,71,0.82), rgba(180,83,9,0.48)); }
-  .ov-back-logo {
-    position: relative; z-index: 2; margin: auto; font-weight: 950; font-size: 1.12rem; letter-spacing: 2px;
-    padding: 10px 14px; border-radius: 10px; background: rgba(8,47,73,0.86);
-    border: 1px solid rgba(224,242,254,0.48); color: #f0f9ff;
-  }
-  .ov-back-bar {
-    position: relative; z-index: 2; width: 74%; height: 11px; opacity: 0.72;
-    background: repeating-linear-gradient(90deg, #e0f2fe 0 2px, transparent 2px 4px, #e0f2fe 4px 5px, transparent 5px 8px);
-  }
-
-  .ov-front { transform: rotateY(180deg); background: linear-gradient(135deg, #94a3b8, #475569); }
-  .ov-card-wrap[data-rarity="Rara"] .ov-front { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
-  .ov-card-wrap[data-rarity="Ultra rara"] .ov-front { background: linear-gradient(135deg, #e879f9, #7e22ce); }
-  .ov-card-wrap[data-rarity="Leggendaria"] .ov-front { background: linear-gradient(135deg, #fde047, #d97706); }
-  .ov-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; background: #1e293b; }
-
-  .ov-caption {
-    min-height: 2.2rem; display: flex; align-items: center; justify-content: center; gap: 8px;
-    font-size: clamp(1rem, 3.8vw, 1.35rem); font-weight: 900; text-align: center;
-    color: #0f172a;
-    text-shadow: 0 2px 10px rgba(255,255,255,0.85);
-  }
-  .ov-dup-pill {
-    font-size: 0.82rem; font-weight: 900; padding: 2px 9px; border-radius: 999px;
-    background: rgba(15,23,42,0.84); color: #fff; border: 1px solid rgba(255,255,255,0.34);
-  }
-
-  /* Riepilogo finale */
+  .ov-back-surf { width: 100%; height: 100%; border-radius: 13px; background: linear-gradient(180deg, #0c4a6e, #082f49); display: grid; place-items: center; color: #f0f9ff; font-weight: 950; }
+  .ov-front { transform: rotateY(180deg); background: linear-gradient(135deg, #fde047, #d97706); }
+  .ov-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
+  .ov-caption { min-height: 2rem; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.05rem; font-weight: 900; }
+  .ov-dup-pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(15,23,42,0.84); color: #fff; }
   .ov-summary {
-    display: none; position: relative; z-index: 6; width: 100%; max-width: 540px; margin: auto;
-    flex-direction: column; gap: 16px; text-align: center;
-    background: rgba(255,255,255,0.82); backdrop-filter: blur(12px);
-    padding: 20px 18px; border-radius: 22px;
-    box-shadow: 0 18px 40px rgba(15,23,42,0.16);
-    border: 1px solid rgba(255,255,255,0.8);
+    display: none; position: relative; z-index: 6; width: 100%; max-width: 500px; margin: auto;
+    flex-direction: column; gap: 12px; text-align: center; background: rgba(255,255,255,0.88);
+    padding: 16px; border-radius: 20px;
   }
   .ov-summary.open { display: flex; }
-  .ov-sum-title { font-size: clamp(1.4rem, 5vw, 2.1rem); font-weight: 950; letter-spacing: 1.5px; margin: 0; color: #0f172a; }
-  .ov-sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .ov-sum-card { display: flex; flex-direction: column; gap: 6px; }
-  .ov-sum-meta { font-size: 0.8rem; font-weight: 850; display: flex; align-items: center; justify-content: center; gap: 5px; color: #0f172a; }
-  .ov-prog-row { text-align: left; }
-  .ov-prog-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 5px; color: #0f172a; }
-  .ov-prog-track { height: 8px; border-radius: 999px; background: rgba(15,23,42,0.14); overflow: hidden; }
-  .ov-prog-fill { height: 100%; border-radius: 999px; background: #0284c7; transition: width 0.5s ease; }
+  .ov-sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ov-prog-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; margin-bottom: 4px; }
+  .ov-prog-track { height: 7px; border-radius: 999px; background: rgba(15,23,42,0.14); overflow: hidden; }
+  .ov-prog-fill { height: 100%; background: #0284c7; }
   .ov-prog-fill.gold { background: #f59e0b; }
-  .ov-go-album {
-    width: 100%; background: #0284c7; color: #fff; border: none; border-radius: 14px;
-    padding: 13px 16px; font-size: 1rem; font-weight: 900; cursor: pointer;
-    box-shadow: 0 10px 26px rgba(2,132,199,0.42);
-  }
+  .ov-go-album { width: 100%; background: #0284c7; color: #fff; border: none; border-radius: 12px; padding: 11px; font-weight: 900; cursor: pointer; }
 
-  /* Raccoglitore Album */
+  /* Album */
   .binder-frame {
     background: linear-gradient(145deg, #332c27, var(--binder-outer));
-    border-radius: 22px; padding: 10px;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255,255,255,0.14);
-    position: relative;
+    border-radius: 16px; padding: 7px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
   }
   .binder-pages { display: grid; grid-template-columns: 1fr; gap: 6px; position: relative; }
   @media (min-width: 780px) { .binder-pages { grid-template-columns: 1fr 1fr; gap: 14px; } }
-  .binder-page {
-    background: var(--page-bg); border-radius: 14px; padding: 12px 10px 10px;
-    box-shadow: inset 0 0 0 1px rgba(15,23,42,0.08), 0 4px 12px var(--page-shadow);
-  }
-  .page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  @media (min-width: 460px) { .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } }
-  .page-num { text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-top: 8px; }
-  .binder-rings { display: none; }
-  @media (min-width: 780px) {
-    .binder-rings {
-      display: flex; flex-direction: column; justify-content: space-evenly;
-      position: absolute; left: 50%; top: 18px; bottom: 18px; transform: translateX(-50%);
-      z-index: 5; pointer-events: none;
-    }
-    .binder-ring {
-      width: 24px; height: 12px; border-radius: 999px;
-      background: linear-gradient(180deg, #e2e8f0, #64748b 65%, #334155);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.45);
-    }
-  }
+  .binder-page { background: var(--page-bg); border-radius: 11px; padding: 9px 7px; }
+  .page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (min-width: 460px) { .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+  .page-num { text-align: center; font-size: 0.68rem; font-weight: 800; color: var(--muted); margin-top: 6px; }
 
-  /* Riquadro dedicato per ogni figurina + targhetta colorata per rarità */
   .slot {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    cursor: pointer;
-    background: #ffffff;
-    border: 1.5px solid rgba(15, 23, 42, 0.12);
-    border-radius: 14px;
-    padding: 6px;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    min-width: 0; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+    background: #fff; border: 1.5px solid rgba(15, 23, 42, 0.12); border-radius: 11px; padding: 4px;
   }
-  .slot:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
-  }
-  .slot.locked {
-    background: #f1ede4;
-    border-color: rgba(15, 23, 42, 0.1);
-    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
-  }
-  .card-shell {
-    width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; padding: 3px;
-    background: linear-gradient(135deg, #94a3b8, #475569); position: relative; overflow: hidden;
-    box-shadow: 0 3px 8px rgba(15,23,42,0.14);
-  }
+  .slot.locked { background: #f1ede4; }
+  .card-shell { width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; padding: 2.5px; background: linear-gradient(135deg, #94a3b8, #475569); position: relative; overflow: hidden; }
   .card-shell[data-rarity="Rara"] { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
   .card-shell[data-rarity="Ultra rara"] { background: linear-gradient(135deg, #e879f9, #7e22ce); }
   .card-shell[data-rarity="Leggendaria"] { background: linear-gradient(135deg, #fde047, #d97706); }
-  .card-inner { width: 100%; height: 100%; border-radius: 7px; overflow: hidden; background: #1e2430; position: relative; }
+  .card-inner { width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #1e2430; position: relative; }
   .card-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slot.locked .card-shell { background: var(--slot-border); box-shadow: none; }
-  .slot.locked .card-inner { background: linear-gradient(160deg, #3b4252, #262b36); display: grid; place-items: center; }
-  .q-mark { font-size: 1.65rem; font-weight: 900; color: rgba(255,255,255,0.34); }
-  .album-rarity-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .slot.locked .card-inner { background: #333a47; display: grid; place-items: center; }
+  .q-mark { font-size: 1.3rem; font-weight: 900; color: rgba(255,255,255,0.35); }
+
+  .album-rarity-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+  @media (min-width: 640px) { .album-rarity-bar { display: flex; flex-wrap: wrap; } }
   .rarity-stat-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-    font-size: 0.78rem; font-weight: 800; background: rgba(255,255,255,0.88);
-    border: 1.5px solid rgba(15,23,42,0.12); cursor: pointer; font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 4px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 800; background: #fff; border: 1.5px solid rgba(15,23,42,0.12); cursor: pointer;
   }
   .rarity-stat-pill.active { box-shadow: 0 0 0 2px var(--accent); }
-  .rarity-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
-  .rarity-stat-pill[data-rarity="Comune"] { color: #334155; border-color: rgba(100,116,139,0.45); background: #f1f5f9; }
+  .rarity-dot { width: 7px; height: 7px; border-radius: 999px; }
   .rarity-stat-pill[data-rarity="Comune"] .rarity-dot { background: #64748b; }
-  .rarity-stat-pill[data-rarity="Rara"] { color: #1d4ed8; border-color: rgba(59,130,246,0.55); background: #eff6ff; }
   .rarity-stat-pill[data-rarity="Rara"] .rarity-dot { background: #2563eb; }
-  .rarity-stat-pill[data-rarity="Ultra rara"] { color: #7e22ce; border-color: rgba(168,85,247,0.6); background: #faf5ff; }
   .rarity-stat-pill[data-rarity="Ultra rara"] .rarity-dot { background: #9333ea; }
-  .rarity-stat-pill[data-rarity="Leggendaria"] { color: #b45309; border-color: rgba(245,158,11,0.7); background: #fffbeb; }
   .rarity-stat-pill[data-rarity="Leggendaria"] .rarity-dot { background: #d97706; }
 
   .rarity-pill {
-    position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-    font-size: 0.62rem; font-weight: 850; padding: 2px 9px; border-radius: 999px;
-    color: #fff; background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.42);
-    white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+    font-size: 0.56rem; font-weight: 850; padding: 2px 6px; border-radius: 999px;
+    color: #fff; background: rgba(15,23,42,0.84); white-space: nowrap;
   }
-  .rarity-pill[data-rarity="Comune"] { background: rgba(51,65,85,0.92); border-color: #cbd5e1; }
-  .rarity-pill[data-rarity="Rara"] { background: rgba(29,78,216,0.94); border-color: #93c5fd; }
-  .rarity-pill[data-rarity="Ultra rara"] { background: rgba(126,34,206,0.95); border-color: #f0abfc; }
-  .rarity-pill[data-rarity="Leggendaria"] { background: linear-gradient(90deg, #b45309, #d97706); color: #fffbeb; border-color: #fde047; }
-  .copy-tag {
-    position: absolute; top: 5px; right: 5px; font-size: 0.62rem; font-weight: 900;
-    padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff;
-  }
+  .copy-tag { position: absolute; top: 4px; right: 4px; font-size: 0.56rem; font-weight: 900; padding: 2px 5px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #fff; }
+  .slot-plate { padding: 3px 4px; border-radius: 7px; border-top: 3px solid #94a3b8; background: #f1f5f9; text-align: center; }
+  .slot-plate[data-rarity="Rara"] { border-top-color: #2563eb; background: #eff6ff; }
+  .slot-plate[data-rarity="Ultra rara"] { border-top-color: #9333ea; background: #faf5ff; }
+  .slot-plate[data-rarity="Leggendaria"] { border-top-color: #d97706; background: #fffbeb; }
+  .slot-id { font-size: 0.56rem; color: #64748b; font-weight: 850; }
+  .slot-name { font-size: 0.7rem; font-weight: 850; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* Targhetta sotto la carta: testo nero leggibile + accento pastello/bordo per rarità */
-  .slot-plate {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    padding: 5px 6px 4px;
-    border-radius: 9px;
-    border-top: 3px solid #94a3b8;
-    background: #f1f5f9;
-    text-align: center;
-  }
-  .slot-plate[data-rarity="Comune"] {
-    border-top-color: #64748b;
-    background: #f1f5f9;
-  }
-  .slot-plate[data-rarity="Rara"] {
-    border-top-color: #2563eb;
-    background: #eff6ff;
-  }
-  .slot-plate[data-rarity="Ultra rara"] {
-    border-top-color: #9333ea;
-    background: #faf5ff;
-  }
-  .slot-plate[data-rarity="Leggendaria"] {
-    border-top-color: #d97706;
-    background: #fffbeb;
-  }
-  .slot.locked .slot-plate {
-    border-top-color: rgba(100, 116, 139, 0.35);
-    background: rgba(255, 255, 255, 0.55);
-  }
-  .slot-id {
-    font-size: 0.62rem;
-    color: #64748b;
-    font-weight: 850;
-    letter-spacing: 0.5px;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-  }
-  .slot-name {
-    font-size: 0.78rem;
-    font-weight: 850;
-    letter-spacing: -0.1px;
-    color: #0f172a;
-    text-align: center;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    line-height: 1.25;
-  }
-  .slot.locked .slot-name { color: #64748b; font-weight: 700; }
-
-  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
   button {
     background: #fff; color: var(--ink); border: 1px solid rgba(15,23,42,0.14);
-    border-radius: 12px; padding: 10px 14px; font-weight: 750; font-size: 0.88rem; cursor: pointer; min-height: 42px;
+    border-radius: 10px; padding: 8px 11px; font-weight: 750; font-size: 0.82rem; cursor: pointer; min-height: 36px;
   }
-  button.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25); }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; }
   button:disabled { opacity: 0.42; cursor: not-allowed; }
-  .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .btn-row { display: flex; flex-direction: column; gap: 7px; margin-top: 7px; }
   @media (min-width: 520px) { .btn-row { flex-direction: row; justify-content: center; } }
-  .code-row { display: flex; gap: 8px; margin-top: 10px; }
+  .code-row { display: flex; gap: 6px; margin-top: 7px; }
+  .admin-code-grid { display: grid; grid-template-columns: 1fr 66px 74px auto; gap: 6px; }
+  @media (max-width: 520px) {
+    .admin-code-grid { grid-template-columns: 1fr 1fr; }
+    .admin-code-grid .admin-code-input { grid-column: 1 / -1; }
+    .admin-code-grid button { grid-column: 1 / -1; }
+  }
   input {
     flex: 1; min-width: 0; background: #f8fafc; color: var(--ink);
-    border: 1px solid rgba(15,23,42,0.16); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; min-height: 42px;
+    border: 1px solid rgba(15,23,42,0.16); border-radius: 10px; padding: 8px 10px; font-size: 0.84rem; min-height: 36px;
   }
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid rgba(15,23,42,0.08); font-size: 0.86rem; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid rgba(15,23,42,0.08); font-size: 0.82rem; }
 
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     height: calc(var(--nav-h) + var(--safe-b)); padding-bottom: var(--safe-b);
-    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
     border-top: 1px solid rgba(15,23,42,0.09); display: grid; grid-template-columns: repeat(4, 1fr);
   }
   @media (min-width: 760px) { .bottom-nav { display: none; } }
   .nav-btn {
-    background: transparent; border: none; border-radius: 0; min-height: unset; padding: 6px 4px;
+    background: transparent; border: none; border-radius: 0; min-height: unset; padding: 5px 2px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    color: var(--muted); font-size: 0.72rem; font-weight: 750;
+    color: var(--muted); font-size: 0.66rem; font-weight: 750;
   }
   .nav-btn.active { color: var(--accent); }
 
-  .modal {
-    position: fixed; inset: 0; z-index: 75; background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px;
-  }
+  .modal { position: fixed; inset: 0; z-index: 75; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 18px; }
   .modal.open { display: flex; }
-  .modal-box { width: 100%; max-width: 330px; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 12px); transform: translateX(-50%);
-    z-index: 80; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
-    font-size: 0.85rem; font-weight: 750; display: none; white-space: nowrap;
-  }
-  @media (min-width: 760px) { .toast { bottom: 18px; } }
+  .modal-box { width: 100%; max-width: 300px; }
+  .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 12px); transform: translateX(-50%); z-index: 80; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 750; display: none; white-space: nowrap; }
 
   /* Carta finale segreta dorata (#051 Er Socio) */
   .secret-overlay {
-    position: fixed; inset: 0; z-index: 78; display: none;
-    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    position: fixed; inset: 0; z-index: 78; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
     padding: calc(18px + var(--safe-t)) 18px calc(24px + var(--safe-b));
-    background: radial-gradient(circle at 50% 45%, #fef08a 0%, #f59e0b 38%, #1e1b18 100%);
-    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #fef08a 0%, #f59e0b 38%, #1e1b18 100%); overflow: hidden;
   }
   .secret-overlay.open { display: flex; }
-  .secret-rays {
-    position: absolute; inset: -70vmax; pointer-events: none;
-    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(254,240,138,0.55) 0deg 7deg, rgba(217,119,6,0.18) 7deg 14deg);
-    animation: raysSpin 8s linear infinite;
-  }
-  .secret-badge {
-    position: relative; z-index: 2;
-    font-size: clamp(1rem, 4vw, 1.4rem); font-weight: 950; letter-spacing: 3px;
-    text-transform: uppercase; color: #fef9c3; text-shadow: 0 4px 20px rgba(0,0,0,0.65);
-    animation: secretPulse 1.4s ease-in-out infinite alternate;
-  }
-  @keyframes secretPulse {
-    from { transform: scale(0.97); }
-    to { transform: scale(1.04); }
-  }
-  .secret-card-wrap {
-    position: relative; z-index: 2;
-    width: min(272px, 74vw); aspect-ratio: 3 / 4.25;
-    perspective: 1200px; cursor: pointer;
-    transform: scale(0.35) translateY(60px); opacity: 0;
-    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
-  }
+  .secret-rays { position: absolute; inset: -70vmax; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(254,240,138,0.55) 0deg 7deg, rgba(217,119,6,0.18) 7deg 14deg); animation: raysSpin 8s linear infinite; }
+  .secret-badge { position: relative; z-index: 2; font-size: clamp(0.92rem, 3.6vw, 1.25rem); font-weight: 950; letter-spacing: 2.5px; text-transform: uppercase; color: #fef9c3; }
+  .secret-card-wrap { position: relative; z-index: 2; width: min(248px, 70vw); aspect-ratio: 3 / 4.25; perspective: 1200px; cursor: pointer; transform: scale(0.35) translateY(60px); opacity: 0; transition: transform 0.85s ease, opacity 0.45s ease; }
   .secret-overlay.show .secret-card-wrap { transform: scale(1) translateY(0); opacity: 1; }
-  .secret-card-inner {
-    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
-    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1);
-  }
+  .secret-card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.8s ease; }
   .secret-card-wrap.flipped .secret-card-inner { transform: rotateY(180deg); }
-  .secret-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 18px; padding: 4px;
-    background: linear-gradient(135deg, #fef9c3, #f59e0b, #fffbeb, #b45309);
-    box-shadow: 0 0 45px rgba(254, 240, 138, 0.95), 0 0 95px rgba(245, 158, 11, 0.75);
-  }
-  .secret-back {
-    width: 100%; height: 100%; border-radius: 14px;
-    display: grid; place-items: center;
-    background: linear-gradient(160deg, #451a03, #92400e, #451a03);
-    color: #fde68a; font-weight: 950; letter-spacing: 2px;
-  }
+  .secret-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 4px; background: linear-gradient(135deg, #fef9c3, #f59e0b, #fffbeb, #b45309); }
+  .secret-back { width: 100%; height: 100%; border-radius: 14px; display: grid; place-items: center; background: #451a03; color: #fde68a; font-weight: 950; }
   .secret-front { transform: rotateY(180deg); }
   .secret-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
-  .secret-cta {
-    position: relative; z-index: 2;
-    background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
-    color: #0f172a; border: none; border-radius: 14px;
-    padding: 13px 22px; font-weight: 950; font-size: 1rem; cursor: pointer;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-  }
+  .secret-cta { position: relative; z-index: 2; background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b); color: #0f172a; border: none; border-radius: 14px; padding: 12px 20px; font-weight: 950; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -742,37 +380,30 @@
   </header>
 
   <div class="app-shell">
-    <div class="subbar">
-      <div class="sub-tabs" id="album-filter-tabs">
-        <button class="sub-tab active" data-filter="ALL">Tutte</button>
-        <button class="sub-tab" data-filter="OWNED">Trovate</button>
-        <button class="sub-tab" data-filter="MISSING">Mancanti</button>
-      </div>
-      <div class="kpi-strip">
-        <div class="kpi-chip">Bustine: <span id="kpi-packs">0</span></div>
-        <div class="kpi-chip">Crediti: <span id="kpi-credits">0</span></div>
-        <div class="kpi-chip">Gratis: <span id="kpi-timer">--:--:--</span></div>
-      </div>
+    <div class="kpi-strip">
+      <div class="kpi-chip">Bustine: <span id="kpi-packs">0</span></div>
+      <div class="kpi-chip">Crediti: <span id="kpi-credits">0</span></div>
+      <div class="kpi-chip">Gratis: <span id="kpi-timer">--:--:--</span></div>
     </div>
 
     <!-- HOME / BUSTINE -->
     <section id="tab-home">
-      <div class="pack-hero" style="background:none;border:none;box-shadow:none;padding:12px 0 16px;">
-        <div class="pack-stage" style="width:190px;margin:0 auto 18px;">
+      <div class="pack-hero">
+        <div class="pack-stage">
           <div class="pack-count-badge" id="pack-count-badge">×0</div>
-          <div class="pack-visual" id="pack-visual" title="Tocca per aprire" style="background:transparent;">
+          <div class="pack-visual" id="pack-visual" title="Tocca per aprire">
             <div class="pack-crimp top" aria-hidden="true"></div>
-            <div class="pack-body" style="background:transparent;border:none;">
-              <img class="pack-bg-img" id="pack-bg-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC" style="transform:scale(1.14);">
+            <div class="pack-body">
+              <img class="pack-bg-img" id="pack-bg-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
               <div class="pack-foil"></div>
               <div class="pack-shimmer"></div>
             </div>
             <div class="pack-crimp bottom" aria-hidden="true"></div>
           </div>
         </div>
-        <div style="max-width:440px;margin:0 auto;">
-          <button class="primary" id="btn-open-pack" style="width:100%;background:#0284c7;box-shadow:0 8px 20px rgba(2,132,199,0.28);font-size:1rem;padding:12px 16px;">Apri</button>
-          <div class="btn-row" style="margin-top:10px;">
+        <div style="max-width:400px;margin:0 auto;">
+          <button class="primary" id="btn-open-pack" style="width:100%;background:#0284c7;">Apri</button>
+          <div class="btn-row">
             <button id="btn-buy-pack" style="flex:1;">Compra (100 cr)</button>
             <button id="btn-recycle-dupes" style="flex:1;">Ricicla doppioni</button>
           </div>
@@ -786,18 +417,21 @@
 
     <!-- ALBUM -->
     <section id="tab-album" style="display:none;">
-      <div class="album-rarity-bar" id="album-rarity-bar" aria-label="Riepilogo rarità album"></div>
-      <div class="binder-frame">
-        <div class="binder-rings" aria-hidden="true">
-          <div class="binder-ring"></div><div class="binder-ring"></div>
-          <div class="binder-ring"></div><div class="binder-ring"></div>
+      <div class="album-toolbar">
+        <div class="sub-tabs" id="album-filter-tabs">
+          <button class="sub-tab active" data-filter="ALL">Tutte</button>
+          <button class="sub-tab" data-filter="OWNED">Trovate</button>
+          <button class="sub-tab" data-filter="MISSING">Mancanti</button>
         </div>
+      </div>
+      <div class="album-rarity-bar" id="album-rarity-bar"></div>
+      <div class="binder-frame">
         <div class="binder-pages" id="binder-pages"></div>
       </div>
       <div class="pager">
-        <button id="btn-prev-page">← Precedente</button>
+        <button id="btn-prev-page">← Prec</button>
         <div class="kpi-chip" id="page-indicator">Pagina 1 / 1</div>
-        <button id="btn-next-page">Successiva →</button>
+        <button id="btn-next-page">Succ →</button>
       </div>
     </section>
 
@@ -821,13 +455,13 @@
     <section id="tab-admin" style="display:none;">
       <div class="sheet">
         <h3 style="margin:0 0 8px;">Codici bustina (condivisi su Supabase)</h3>
-        <div class="code-row">
-          <input id="new-code" placeholder="Es. CENA-SABATO">
-          <input id="new-code-packs" type="number" value="1" min="1" max="50" title="Bustine" style="max-width:74px;">
-          <input id="new-code-uses" type="number" value="20" min="1" max="500" title="Max utilizzi" style="max-width:84px;">
+        <div class="admin-code-grid">
+          <input class="admin-code-input" id="new-code" placeholder="Es. CENA-SABATO">
+          <input id="new-code-packs" type="number" value="1" min="1" max="50" title="Bustine">
+          <input id="new-code-uses" type="number" value="20" min="1" max="500" title="Max utilizzi">
           <button class="primary" id="btn-create-code">Crea</button>
         </div>
-        <div id="codes-list" style="margin-top:8px;color:var(--muted);font-size:0.84rem;"></div>
+        <div id="codes-list" style="margin-top:8px;color:var(--muted);font-size:0.78rem;"></div>
       </div>
       <div class="sheet">
         <h3 style="margin:0 0 8px;">Backup &amp; Immagini locali</h3>
@@ -835,11 +469,11 @@
           <button id="btn-export">Esporta JSON</button>
           <label style="flex:1;">
             <input type="file" id="import-json" accept="application/json" style="display:none;">
-            <div style="display:grid;place-items:center;min-height:42px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,0.14);font-weight:750;cursor:pointer;">Importa JSON</div>
+            <div style="display:grid;place-items:center;min-height:36px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,0.14);font-weight:750;cursor:pointer;">Importa JSON</div>
           </label>
           <button id="btn-reset">Reset</button>
         </div>
-        <div style="margin-top:10px;"><input type="file" id="multi-upload" accept="image/*" multiple></div>
+        <div style="margin-top:8px;"><input type="file" id="multi-upload" accept="image/*" multiple></div>
       </div>
     </section>
   </div>
@@ -853,102 +487,42 @@
 
   <!-- OVERLAY SBUSTAMENTO -->
   <div class="pack-overlay" id="pack-overlay" aria-hidden="true">
-    <div class="ov-rays"></div>
-    <div class="ov-vignette"></div>
-    <canvas class="ov-particles" id="ov-particles"></canvas>
-    <div class="ov-flash" id="ov-flash"></div>
-
+    <div class="ov-rays"></div><div class="ov-vignette"></div><canvas class="ov-particles" id="ov-particles"></canvas><div class="ov-flash" id="ov-flash"></div>
     <div class="ov-top">
       <div class="ov-dots" id="ov-dots"></div>
       <div class="ov-controls">
-        <button type="button" class="ov-icon-btn" id="ov-sound" title="Audio">🔊</button>
-        <button type="button" class="ov-icon-btn" id="ov-next" title="Avanti">⏭</button>
-        <button type="button" class="ov-icon-btn" id="ov-close" title="Chiudi">✕</button>
+        <button type="button" class="ov-icon-btn" id="ov-sound">🔊</button>
+        <button type="button" class="ov-icon-btn" id="ov-next">⏭</button>
+        <button type="button" class="ov-icon-btn" id="ov-close">✕</button>
       </div>
     </div>
-
     <div class="ov-stage" id="ov-stage">
       <div class="ov-rarity-banner" id="ov-rarity-banner"></div>
-
       <div class="ov-pack-scene" id="ov-pack-scene">
         <div class="ov-pack-beam"></div>
-
-        <div class="ov-pack-card-peek" id="ov-pack-card-peek">
-          <div class="ov-pack-card-peek-inner" id="ov-pack-card-peek-inner">
-            <div class="ov-face ov-back" style="position:relative;width:100%;height:100%;">
-              <div class="ov-back-surf">
-                <div class="ov-back-tie"></div>
-                <div class="ov-back-logo">LAVINIO TGC</div>
-                <div class="ov-back-bar"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ov-pack-body-lower" id="ov-pack-body-lower">
-          <img id="ov-pack-body-img" src="bustina-lavinio.jpg" alt="Bustina Lavinio TGC">
-        </div>
-
-        <div class="ov-pack-top-strip" id="ov-pack-top-strip" title="Trascina per strappare">
-          <img id="ov-pack-strip-img" src="bustina-lavinio.jpg" alt="">
-          <div class="ov-seal-glint"></div>
-        </div>
-
+        <div class="ov-pack-card-peek" id="ov-pack-card-peek"><div class="ov-pack-card-peek-inner" id="ov-pack-card-peek-inner"><div class="ov-face ov-back" style="position:relative;width:100%;height:100%;"><div class="ov-back-surf">LAVINIO TGC</div></div></div></div>
+        <div class="ov-pack-body-lower" id="ov-pack-body-lower"><img id="ov-pack-body-img" src="bustina-lavinio.jpg" alt=""></div>
+        <div class="ov-pack-top-strip" id="ov-pack-top-strip"><img id="ov-pack-strip-img" src="bustina-lavinio.jpg" alt=""></div>
         <div class="ov-pack-hint" id="ov-pack-hint">Strappa la striscia in alto</div>
-
-        <div class="ov-pack-ticks" id="ov-pack-ticks" aria-hidden="true">
-          <span class="ov-pack-tick"></span>
-          <span class="ov-pack-tick"></span>
-          <span class="ov-pack-tick"></span>
-        </div>
+        <div class="ov-pack-ticks" id="ov-pack-ticks"><span class="ov-pack-tick"></span><span class="ov-pack-tick"></span><span class="ov-pack-tick"></span></div>
       </div>
-
-      <div class="ov-card-wrap" id="ov-card-wrap">
-        <div class="ov-card-inner" id="ov-card-inner">
-          <div class="ov-face ov-back">
-            <div class="ov-back-surf">
-              <div class="ov-back-tie"></div>
-              <div class="ov-back-logo">LAVINIO TGC</div>
-              <div class="ov-back-bar"></div>
-            </div>
-          </div>
-          <div class="ov-face ov-front">
-            <img id="ov-front-img" src="" alt="" decoding="sync">
-          </div>
-        </div>
-      </div>
-
+      <div class="ov-card-wrap" id="ov-card-wrap"><div class="ov-card-inner" id="ov-card-inner"><div class="ov-face ov-back"><div class="ov-back-surf">LAVINIO TGC</div></div><div class="ov-face ov-front"><img id="ov-front-img" src="" alt=""></div></div></div>
       <div class="ov-caption" id="ov-caption"></div>
     </div>
-
     <div class="ov-summary" id="ov-summary">
       <h2 class="ov-sum-title" id="ov-sum-title">RIEPILOGO BUSTINA</h2>
       <div class="ov-sum-grid" id="ov-sum-grid"></div>
-      <div class="ov-prog-row">
-        <div class="ov-prog-head"><span>Album</span><span id="ov-prog-album-txt">0/50</span></div>
-        <div class="ov-prog-track"><div class="ov-prog-fill" id="ov-prog-album-bar" style="width:0%"></div></div>
-      </div>
-      <div class="ov-prog-row">
-        <div class="ov-prog-head"><span>Leggendarie</span><span id="ov-prog-leg-txt">0/0</span></div>
-        <div class="ov-prog-track"><div class="ov-prog-fill gold" id="ov-prog-leg-bar" style="width:0%"></div></div>
-      </div>
+      <div><div class="ov-prog-head"><span>Album</span><span id="ov-prog-album-txt">0/50</span></div><div class="ov-prog-track"><div class="ov-prog-fill" id="ov-prog-album-bar" style="width:0%"></div></div></div>
+      <div><div class="ov-prog-head"><span>Leggendarie</span><span id="ov-prog-leg-txt">0/0</span></div><div class="ov-prog-track"><div class="ov-prog-fill gold" id="ov-prog-leg-bar" style="width:0%"></div></div></div>
       <button type="button" class="ov-go-album" id="ov-go-album">Vai all'album</button>
     </div>
   </div>
 
   <!-- OVERLAY CARTA FINALE SEGRETA -->
   <div class="secret-overlay" id="secret-overlay" aria-hidden="true">
-    <div class="secret-rays"></div>
-    <canvas class="ov-particles" id="secret-particles"></canvas>
+    <div class="secret-rays"></div><canvas class="ov-particles" id="secret-particles"></canvas>
     <div class="secret-badge">Collezione completata · Er Socio</div>
-    <div class="secret-card-wrap" id="secret-card-wrap">
-      <div class="secret-card-inner">
-        <div class="secret-face secret-back">LAVINIO ★ 051</div>
-        <div class="secret-face secret-front">
-          <img id="secret-card-img" src="" alt="Er Socio">
-        </div>
-      </div>
-    </div>
+    <div class="secret-card-wrap" id="secret-card-wrap"><div class="secret-card-inner"><div class="secret-face secret-back">LAVINIO ★ 051</div><div class="secret-face secret-front"><img id="secret-card-img" src="" alt="Er Socio"></div></div></div>
     <button type="button" class="secret-cta" id="secret-claim-btn">Aggiungi all'album</button>
   </div>
 
@@ -1008,778 +582,229 @@ const CATALOG = [
   { "id": "49", "name": "Ultima heets", "rarity": "Comune", "image": "49_Ultima_heets_Comune.jpeg", "fallbackImage": "cards/49_Carta_49_Comune.jpeg" },
   { "id": "50", "name": "Dolciarolo", "rarity": "Comune", "image": "50_Dolciarolo_Comune.jpeg", "fallbackImage": "cards/50_Carta_50_Comune.jpeg" }
 ];
-const SECRET_CARD = {
-  id: "51",
-  name: "Er Socio",
-  rarity: "Leggendaria",
-  image: "51_Er_Socio.jpeg",
-  fallbackImage: "cards/51_Er_Socio.jpeg"
-};
+const SECRET_CARD = { id: "51", name: "Er Socio", rarity: "Leggendaria", image: "51_Er_Socio.jpeg", fallbackImage: "cards/51_Er_Socio.jpeg" };
 const WEIGHTS = { "Comune": 68, "Rara": 20, "Ultra rara": 9, "Leggendaria": 3 };
 const RECYCLE = { "Comune": 15, "Rara": 35, "Ultra rara": 70, "Leggendaria": 150 };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const STORAGE_KEY = "lavinio_tgc_state_v2";
 const OVERRIDE_KEY = "lavinio_tgc_overrides_v2";
 
-function defaultState() {
-  return { packs: 1, credits: 0, lastFreeAt: 0, owned: {}, codes: { "LAVINIO-START": 1 }, usedCodes: {} };
-}
-let state = loadState();
-let overrides = loadOverrides();
-let filterMode = "ALL";
-let rarityFilter = "ALL";
-let pageIndex = 0;
-let isOpening = false;
-let soundEnabled = true;
-
-function loadState() {
-  try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
-  catch { return defaultState(); }
-}
-function loadOverrides() {
-  try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
-  catch { return {}; }
-}
+function defaultState() { return { packs: 1, credits: 0, lastFreeAt: 0, owned: {}, codes: { "LAVINIO-START": 1 }, usedCodes: {} }; }
+let state = loadState(), overrides = loadOverrides(), filterMode = "ALL", rarityFilter = "ALL", pageIndex = 0, isOpening = false, soundEnabled = true;
+function loadState() { try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { return defaultState(); } }
+function loadOverrides() { try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); } catch { return {}; } }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg; el.style.display = "block";
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.style.display = "none", 2200);
-}
-
-function claimDailyPackIfReady() {
-  const now = Date.now();
-  if (!state.lastFreeAt || now - state.lastFreeAt >= DAY_MS) {
-    if (state.lastFreeAt) state.packs += 1;
-    state.lastFreeAt = now; saveState();
-  }
-}
-
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 2200); }
+function claimDailyPackIfReady() { const now = Date.now(); if (!state.lastFreeAt || now - state.lastFreeAt >= DAY_MS) { if (state.lastFreeAt) state.packs += 1; state.lastFreeAt = now; saveState(); } }
 function cardImageSrc(card) { return overrides[card.id] || card.image; }
-function svgFallback(card) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="48%" fill="#fff" font-size="22" text-anchor="middle" font-family="sans-serif">#${card.id}</text><text x="50%" y="58%" fill="#cbd5e1" font-size="16" text-anchor="middle" font-family="sans-serif">${card.name}</text></svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-function bindFallback(img, card) {
-  let step = 0;
-  img.onerror = () => {
-    if (step === 0 && !overrides[card.id] && card.fallbackImage) { step = 1; img.src = card.fallbackImage; }
-    else { img.onerror = null; img.src = svgFallback(card); }
-  };
-}
-
-function isBaseCollectionComplete() {
-  return CATALOG.every(c => (state.owned[c.id] || 0) > 0);
-}
-function isSecretUnlocked() {
-  return isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0;
-}
-
-function pickRarity() {
-  const r = Math.random() * 100;
-  let acc = 0;
-  for (const [k, w] of Object.entries(WEIGHTS)) { acc += w; if (r < acc) return k; }
-  return "Comune";
-}
-function drawCard() {
-  const rar = pickRarity();
-  const pool = CATALOG.filter(c => c.rarity === rar);
-  const src = pool.length ? pool : CATALOG;
-  return src[Math.floor(Math.random() * src.length)];
-}
-
+function svgFallback(card) { return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="50%" fill="#fff" font-size="20" text-anchor="middle">#${card.id}</text></svg>`); }
+function bindFallback(img, card) { let s = 0; img.onerror = () => { if (s === 0 && !overrides[card.id] && card.fallbackImage) { s = 1; img.src = card.fallbackImage; } else { img.onerror = null; img.src = svgFallback(card); } }; }
+function isBaseCollectionComplete() { return CATALOG.every(c => (state.owned[c.id] || 0) > 0); }
+function isSecretUnlocked() { return isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0; }
+function pickRarity() { const r = Math.random() * 100; let acc = 0; for (const [k, w] of Object.entries(WEIGHTS)) { acc += w; if (r < acc) return k; } return "Comune"; }
+function drawCard() { const rar = pickRarity(); const pool = CATALOG.filter(c => c.rarity === rar); return (pool.length ? pool : CATALOG)[Math.floor(Math.random() * (pool.length ? pool.length : CATALOG.length))]; }
 function playTone(type) {
   if (!soundEnabled) return;
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.connect(gain); gain.connect(ctx.destination);
-    if (type === "rip") {
-      osc.type = "sawtooth"; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(520, now + 0.16);
-      gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now); osc.stop(now + 0.23);
-    } else if (type === "flip") {
-      osc.type = "triangle"; osc.frequency.setValueAtTime(320, now); osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
-      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.start(now); osc.stop(now + 0.15);
-    } else if (type === "rare") {
-      osc.type = "sine"; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(784, now + 0.08); osc.frequency.setValueAtTime(1046, now + 0.16);
-      gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-      osc.start(now); osc.stop(now + 0.5);
-    }
+    osc.frequency.setValueAtTime(type === "rare" ? 784 : 440, now);
+    gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.start(now); osc.stop(now + 0.26);
   } catch {}
 }
-
-function spawnParticles(canvas, color, count, originY = 0.26) {
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width = canvas.clientWidth || window.innerWidth;
-  const h = canvas.height = canvas.clientHeight || window.innerHeight;
-  const cx = w / 2, cy = h * originY;
-  const list = Array.from({ length: count }, () => {
-    const ang = Math.random() * Math.PI * 2;
-    const spd = 2.2 + Math.random() * 7.8;
-    return { x: cx + (Math.random() - 0.5) * 140, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 3.2, r: 2 + Math.random() * 4.2, a: 1 };
-  });
-  let raf;
+function spawnParticles(canvas, color, count, originY = 0.4) {
+  const ctx = canvas.getContext("2d"), w = canvas.width = canvas.clientWidth || innerWidth, h = canvas.height = canvas.clientHeight || innerHeight;
+  const list = Array.from({ length: count }, () => ({ x: w / 2 + (Math.random() - 0.5) * 120, y: h * originY, vx: (Math.random() - 0.5) * 10, vy: -2 - Math.random() * 6, r: 2 + Math.random() * 4, a: 1 }));
   const step = () => {
-    ctx.clearRect(0, 0, w, h);
-    let alive = false;
-    for (const p of list) {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.a -= 0.022;
-      if (p.a > 0) {
-        alive = true;
-        ctx.globalAlpha = p.a;
-        ctx.fillStyle = color;
-        ctx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
-      }
-    }
-    if (alive) raf = requestAnimationFrame(step);
-    else { cancelAnimationFrame(raf); ctx.clearRect(0, 0, w, h); }
+    ctx.clearRect(0, 0, w, h); let alive = false;
+    for (const p of list) { p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.a -= 0.025; if (p.a > 0) { alive = true; ctx.globalAlpha = p.a; ctx.fillStyle = color; ctx.fillRect(p.x, p.y, p.r, p.r); } }
+    if (alive) requestAnimationFrame(step);
   };
   step();
 }
-
 function maybeTriggerSecretReveal() {
-  if (!isBaseCollectionComplete()) return false;
-  if ((state.owned[SECRET_CARD.id] || 0) > 0) return false;
-
-  const ov = document.getElementById("secret-overlay");
-  const wrap = document.getElementById("secret-card-wrap");
-  const img = document.getElementById("secret-card-img");
-  const canvas = document.getElementById("secret-particles");
-  const btn = document.getElementById("secret-claim-btn");
-
-  wrap.classList.remove("flipped");
-  ov.classList.remove("show");
-  img.src = cardImageSrc(SECRET_CARD);
-  bindFallback(img, SECRET_CARD);
-  ov.classList.add("open");
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      ov.classList.add("show");
-      spawnParticles(canvas, "#fef08a", 85, 0.45);
-      playTone("rare");
-    });
-  });
-
-  const flipTimer = setTimeout(() => {
-    wrap.classList.add("flipped");
-    spawnParticles(canvas, "#fde047", 65, 0.5);
-  }, 750);
-
+  if (!isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0) return false;
+  const ov = document.getElementById("secret-overlay"), wrap = document.getElementById("secret-card-wrap"), img = document.getElementById("secret-card-img"), btn = document.getElementById("secret-claim-btn");
+  wrap.classList.remove("flipped"); ov.classList.remove("show"); img.src = cardImageSrc(SECRET_CARD); bindFallback(img, SECRET_CARD); ov.classList.add("open");
+  requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add("show"); spawnParticles(document.getElementById("secret-particles"), "#fef08a", 80, 0.45); playTone("rare"); }));
+  const t = setTimeout(() => wrap.classList.add("flipped"), 750);
   wrap.onclick = () => wrap.classList.toggle("flipped");
-  btn.onclick = () => {
-    clearTimeout(flipTimer);
-    state.owned[SECRET_CARD.id] = Math.max(1, state.owned[SECRET_CARD.id] || 0);
-    saveState();
-    ov.classList.remove("show", "open");
-    renderKpis();
-    switchTab("album");
-    toast("Er Socio aggiunto all'album!");
-  };
+  btn.onclick = () => { clearTimeout(t); state.owned[SECRET_CARD.id] = 1; saveState(); ov.classList.remove("show", "open"); renderKpis(); switchTab("album"); toast("Er Socio aggiunto all'album!"); };
   return true;
 }
-
 function openPackSequence() {
   if (isOpening || state.packs <= 0) return;
-  isOpening = true;
-  state.packs -= 1;
-  saveState();
-  renderKpis();
-
+  isOpening = true; state.packs -= 1; saveState(); renderKpis();
   const pulls = [drawCard(), drawCard(), drawCard()];
-  const prevCounts = pulls.map(c => state.owned[c.id] || 0);
-  pulls.forEach(c => { state.owned[c.id] = (state.owned[c.id] || 0) + 1; });
-  saveState();
-
-  const preloadedImgs = pulls.map(card => {
-    const img = new Image();
-    img.src = cardImageSrc(card);
-    bindFallback(img, card);
-    return img;
-  });
-
-  const overlay = document.getElementById("pack-overlay");
-  const stage = document.getElementById("ov-stage");
-  const summary = document.getElementById("ov-summary");
-  const packScene = document.getElementById("ov-pack-scene");
-  const topStrip = document.getElementById("ov-pack-top-strip");
-  const packHint = document.getElementById("ov-pack-hint");
-  const packTicks = document.getElementById("ov-pack-ticks");
-  const cardWrap = document.getElementById("ov-card-wrap");
-  const cardInner = document.getElementById("ov-card-inner");
-  const frontImg = document.getElementById("ov-front-img");
-  const banner = document.getElementById("ov-rarity-banner");
-  const caption = document.getElementById("ov-caption");
-  const dots = document.getElementById("ov-dots");
-  const flash = document.getElementById("ov-flash");
-  const canvas = document.getElementById("ov-particles");
-
-  const mainPackSrc = document.getElementById("pack-bg-img")?.src || "bustina-lavinio.jpg";
-  document.getElementById("ov-pack-body-img").src = mainPackSrc;
-  document.getElementById("ov-pack-strip-img").src = mainPackSrc;
-
-  let phase = "wait";
-  let idx = 0;
-  let flipped = false;
-  let dragging = false;
-  let startX = 0;
-  let tearProgress = 0;
-  let timers = [];
-  let autoFlipTimer = null;
-
-  const clearTimers = () => {
-    timers.forEach(id => clearTimeout(id));
-    timers = [];
-    if (autoFlipTimer) { clearTimeout(autoFlipTimer); autoFlipTimer = null; }
-  };
-
-  const setTear = (p) => {
-    tearProgress = Math.max(0, Math.min(1, p));
-    packScene.style.setProperty("--tear", tearProgress.toFixed(3));
-  };
-
-  clearTimers();
-  setTear(0);
-  summary.classList.remove("open");
-  stage.style.display = "flex";
-  overlay.dataset.rays = "";
-  overlay.classList.add("open");
-
-  packScene.style.display = "flex";
-  packScene.classList.remove("beam-on", "card-rising", "lip-glow", "drop-out");
-  topStrip.classList.remove("ripped");
-  packHint.classList.remove("hide");
-  packTicks.classList.remove("show");
-  dots.classList.remove("show");
-
-  cardInner.style.transition = "none";
-  cardWrap.classList.remove("open", "flipped", "from-pack", "centered");
-  frontImg.src = "";
-  void cardInner.offsetWidth;
-  cardInner.style.transition = "";
-
-  banner.classList.remove("show");
-  banner.textContent = "";
-  delete banner.dataset.r;
-  caption.textContent = "";
-
-  const triggerFlash = (rarity) => {
-    flash.classList.remove("fire");
-    void flash.offsetWidth;
-    flash.classList.add("fire");
-    const color = rarity === "Leggendaria" ? "#fde047" : rarity === "Ultra rara" ? "#e879f9" : rarity === "Rara" ? "#60a5fa" : "#bae6fd";
-    spawnParticles(canvas, color, rarity === "Leggendaria" || rarity === "Ultra rara" ? 46 : 20, 0.5);
-  };
-
+  pulls.forEach(c => state.owned[c.id] = (state.owned[c.id] || 0) + 1); saveState();
+  const overlay = document.getElementById("pack-overlay"), stage = document.getElementById("ov-stage"), summary = document.getElementById("ov-summary"), packScene = document.getElementById("ov-pack-scene"), topStrip = document.getElementById("ov-pack-top-strip"), cardWrap = document.getElementById("ov-card-wrap"), frontImg = document.getElementById("ov-front-img"), banner = document.getElementById("ov-rarity-banner"), caption = document.getElementById("ov-caption");
+  let phase = "wait", idx = 0, flipped = false;
+  summary.classList.remove("open"); stage.style.display = "flex"; packScene.style.display = "flex"; packScene.classList.remove("drop-out"); topStrip.classList.remove("ripped"); cardWrap.classList.remove("open", "flipped"); overlay.classList.add("open");
   const showSummary = () => {
-    clearTimers();
-    phase = "summary";
-    stage.style.display = "none";
-    dots.classList.remove("show");
-    overlay.dataset.rays = "";
-    summary.classList.add("open");
-
-    const newCount = prevCounts.filter(n => n === 0).length;
-    document.getElementById("ov-sum-title").textContent =
-      newCount === 0 ? "SOLO DOPPIONI" : newCount === pulls.length ? "NUOVE CARTE!" : "RIEPILOGO BUSTINA";
-
+    phase = "summary"; stage.style.display = "none"; summary.classList.add("open");
     const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
     document.getElementById("ov-prog-album-txt").textContent = `${unique}/${CATALOG.length}`;
     document.getElementById("ov-prog-album-bar").style.width = `${(unique / CATALOG.length) * 100}%`;
-
-    const legPool = CATALOG.filter(c => c.rarity === "Leggendaria");
-    const legOwned = legPool.filter(c => (state.owned[c.id] || 0) > 0).length;
-    document.getElementById("ov-prog-leg-txt").textContent = `${legOwned}/${legPool.length}`;
-    document.getElementById("ov-prog-leg-bar").style.width = `${(legOwned / Math.max(1, legPool.length)) * 100}%`;
-
-    const grid = document.getElementById("ov-sum-grid");
-    grid.innerHTML = "";
-    pulls.forEach((card, i) => {
-      const n = state.owned[card.id] || 1;
-      const item = document.createElement("div");
-      item.className = "ov-sum-card";
-      const shell = document.createElement("div");
-      shell.className = "card-shell";
-      shell.dataset.rarity = card.rarity;
-      const inner = document.createElement("div");
-      inner.className = "card-inner";
-      const img = preloadedImgs[i];
-      img.decoding = "sync";
-      img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
-      inner.appendChild(img);
-      shell.appendChild(inner);
-      const meta = document.createElement("div");
-      meta.className = "ov-sum-meta";
-      meta.innerHTML = `<span>${card.name}</span>${n > 1 ? `<span class="ov-dup-pill">×${n}</span>` : ""}`;
-      item.appendChild(shell); item.appendChild(meta);
-      grid.appendChild(item);
-    });
+    const grid = document.getElementById("ov-sum-grid"); grid.innerHTML = "";
+    pulls.forEach(card => { const d = document.createElement("div"); d.innerHTML = `<img src="${cardImageSrc(card)}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;"><div style="font-size:0.72rem;font-weight:800;margin-top:4px;">${card.name}</div>`; grid.appendChild(d); });
   };
-
-  const flipCurrentCard = () => {
-    if (phase !== "cards" || flipped) return;
-    if (autoFlipTimer) { clearTimeout(autoFlipTimer); autoFlipTimer = null; }
-    flipped = true;
-    const card = pulls[idx];
-    cardWrap.classList.add("flipped");
-    overlay.dataset.rays = card.rarity;
-    banner.dataset.r = card.rarity;
-    banner.textContent = card.rarity.toUpperCase();
-    banner.classList.add("show");
-    triggerFlash(card.rarity);
-    if (card.rarity === "Ultra rara" || card.rarity === "Leggendaria") {
-      playTone("rare");
-      stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
-    } else {
-      playTone("flip");
-    }
-    const totalOwned = state.owned[card.id] || 1;
-    caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${totalOwned}</span>`;
+  const renderCard = () => {
+    phase = "cards"; flipped = false; const card = pulls[idx]; cardWrap.classList.remove("flipped"); cardWrap.classList.add("open");
+    frontImg.src = cardImageSrc(card); bindFallback(frontImg, card); banner.textContent = ""; caption.textContent = "";
+    setTimeout(() => { if (phase === "cards" && !flipped) { flipped = true; cardWrap.classList.add("flipped"); banner.textContent = card.rarity.toUpperCase(); banner.classList.add("show"); caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${state.owned[card.id]}</span>`; } }, 650);
   };
-
-  const renderCard = (fromPack = false) => {
-    phase = "cards";
-    flipped = false;
-    const card = pulls[idx];
-    overlay.dataset.rays = "";
-    banner.classList.remove("show");
-    banner.textContent = "";
-    delete banner.dataset.r;
-    caption.textContent = "";
-    dots.classList.add("show");
-    dots.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
-
-    cardInner.style.transition = "none";
-    cardWrap.classList.remove("open", "flipped", "from-pack", "centered");
-    cardWrap.dataset.rarity = card.rarity;
-
-    frontImg.src = "";
-    void cardInner.offsetWidth;
-
-    frontImg.src = cardImageSrc(card);
-    frontImg.alt = card.name;
-    bindFallback(frontImg, card);
-    cardInner.style.transition = "";
-
-    if (fromPack) {
-      cardWrap.classList.add("open", "from-pack");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          cardWrap.classList.add("centered");
-        });
-      });
-      autoFlipTimer = setTimeout(() => {
-        flipCurrentCard();
-      }, 950);
-    } else {
-      cardWrap.classList.add("open", "centered");
-    }
+  const startTear = () => {
+    if (phase !== "wait") return; phase = "tearing"; topStrip.classList.add("ripped"); playTone("rip");
+    setTimeout(() => { packScene.classList.add("drop-out"); packScene.style.display = "none"; renderCard(); }, 700);
   };
-
-  const startTearSequence = () => {
-    if (phase !== "wait") return;
-    phase = "tearing";
-    dragging = false;
-    packHint.classList.add("hide");
-    playTone("rip");
-
-    topStrip.classList.add("ripped");
-    spawnParticles(canvas, "#e0f2fe", 36, 0.24);
-
-    timers.push(setTimeout(() => {
-      packScene.classList.add("beam-on");
-      packTicks.classList.add("show");
-    }, 260));
-
-    timers.push(setTimeout(() => {
-      packScene.classList.add("lip-glow", "card-rising");
-    }, 950));
-
-    timers.push(setTimeout(() => {
-      packScene.classList.add("drop-out");
-      packTicks.classList.remove("show");
-      packScene.style.display = "none";
-      renderCard(true);
-    }, 1820));
-  };
-
-  const onCardTap = () => {
-    if (phase !== "cards") return;
-    if (!flipped) flipCurrentCard();
-    else {
-      idx++;
-      if (idx < pulls.length) renderCard(false);
-      else showSummary();
-    }
-  };
-
-  topStrip.onpointerdown = (e) => {
-    if (phase !== "wait") return;
-    dragging = true;
-    startX = e.clientX;
-    topStrip.setPointerCapture?.(e.pointerId);
-  };
-  topStrip.onpointermove = (e) => {
-    if (!dragging || phase !== "wait") return;
-    const rect = topStrip.getBoundingClientRect();
-    const dx = Math.max(0, e.clientX - startX);
-    setTear(dx / Math.max(70, rect.width * 0.48));
-    if (tearProgress >= 0.72) startTearSequence();
-  };
-  topStrip.onpointerup = () => {
-    if (!dragging) return;
-    dragging = false;
-    if (tearProgress >= 0.3) startTearSequence();
-    else setTear(0);
-  };
-  topStrip.onclick = () => {
-    if (phase === "wait" && tearProgress === 0) startTearSequence();
-  };
-
-  cardWrap.onclick = onCardTap;
-  document.getElementById("ov-next").onclick = () => {
-    if (phase === "wait") startTearSequence();
-    else if (phase === "cards") {
-      if (!flipped) flipCurrentCard();
-      else { idx++; if (idx < pulls.length) renderCard(false); else showSummary(); }
-    }
-  };
-  document.getElementById("ov-sound").onclick = (e) => {
-    soundEnabled = !soundEnabled;
-    e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
-  };
-  document.getElementById("ov-close").onclick = () => {
-    clearTimers();
-    overlay.classList.remove("open");
-    isOpening = false;
-    renderKpis();
-    maybeTriggerSecretReveal();
-  };
-  document.getElementById("ov-go-album").onclick = () => {
-    clearTimers();
-    overlay.classList.remove("open");
-    isOpening = false;
-    renderKpis();
-    switchTab("album");
-    maybeTriggerSecretReveal();
-  };
+  topStrip.onclick = startTear;
+  cardWrap.onclick = () => { if (phase !== "cards") return; idx++; if (idx < pulls.length) renderCard(); else showSummary(); };
+  document.getElementById("ov-next").onclick = () => { if (phase === "wait") startTear(); else if (phase === "cards") { idx++; if (idx < pulls.length) renderCard(); else showSummary(); } };
+  document.getElementById("ov-close").onclick = () => { overlay.classList.remove("open"); isOpening = false; renderKpis(); maybeTriggerSecretReveal(); };
+  document.getElementById("ov-go-album").onclick = () => { overlay.classList.remove("open"); isOpening = false; renderKpis(); switchTab("album"); maybeTriggerSecretReveal(); };
 }
-
 document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
 document.getElementById("pack-visual").addEventListener("click", openPackSequence);
 
 function buildSlot(card, count) {
-  const locked = count === 0;
-  const slot = document.createElement("div");
-  slot.className = "slot" + (locked ? " locked" : "");
-  const shell = document.createElement("div");
-  shell.className = "card-shell";
-  shell.dataset.rarity = card.rarity;
-  const inner = document.createElement("div");
-  inner.className = "card-inner";
-  if (locked) {
-    inner.innerHTML = `<div class="q-mark">?</div>`;
-  } else {
-    const img = document.createElement("img");
-    img.src = cardImageSrc(card); img.alt = card.name; img.loading = "lazy";
-    bindFallback(img, card);
-    inner.appendChild(img);
-    if (count > 1) {
-      const copy = document.createElement("div"); copy.className = "copy-tag"; copy.textContent = "x" + count;
-      inner.appendChild(copy);
-    }
-    const pill = document.createElement("div"); pill.className = "rarity-pill"; pill.dataset.rarity = card.rarity; pill.textContent = card.rarity;
-    inner.appendChild(pill);
+  const locked = count === 0, slot = document.createElement("div"); slot.className = "slot" + (locked ? " locked" : "");
+  const shell = document.createElement("div"); shell.className = "card-shell"; shell.dataset.rarity = card.rarity;
+  const inner = document.createElement("div"); inner.className = "card-inner";
+  if (locked) inner.innerHTML = `<div class="q-mark">?</div>`;
+  else {
+    const img = document.createElement("img"); img.src = cardImageSrc(card); img.alt = card.name; img.loading = "lazy"; bindFallback(img, card); inner.appendChild(img);
+    if (count > 1) { const cp = document.createElement("div"); cp.className = "copy-tag"; cp.textContent = "x" + count; inner.appendChild(cp); }
+    const pill = document.createElement("div"); pill.className = "rarity-pill"; pill.textContent = card.rarity; inner.appendChild(pill);
   }
   shell.appendChild(inner);
-
-  const plate = document.createElement("div");
-  plate.className = "slot-plate";
-  if (!locked) plate.dataset.rarity = card.rarity;
-  const idEl = document.createElement("div"); idEl.className = "slot-id"; idEl.textContent = "#" + String(card.id).padStart(3, "0");
-  const nameEl = document.createElement("div"); nameEl.className = "slot-name"; nameEl.textContent = locked ? "Da trovare" : card.name;
-  plate.appendChild(idEl);
-  plate.appendChild(nameEl);
-
-  slot.appendChild(shell);
-  slot.appendChild(plate);
-  slot.addEventListener("click", () => openModal(card, count));
+  const plate = document.createElement("div"); plate.className = "slot-plate"; if (!locked) plate.dataset.rarity = card.rarity;
+  plate.innerHTML = `<div class="slot-id">#${String(card.id).padStart(3, "0")}</div><div class="slot-name">${locked ? "Da trovare" : card.name}</div>`;
+  slot.appendChild(shell); slot.appendChild(plate);
+  slot.addEventListener("click", () => {
+    const box = document.getElementById("modal-box"); box.innerHTML = ""; box.appendChild(buildSlot(card, Math.max(1, count)));
+    const b = document.createElement("button"); b.textContent = "Chiudi"; b.style.cssText = "width:100%;margin-top:8px;"; b.onclick = () => document.getElementById("modal").classList.remove("open"); box.appendChild(b);
+    document.getElementById("modal").classList.add("open");
+  });
   return slot;
 }
-
-function openModal(card, count) {
-  const box = document.getElementById("modal-box");
-  box.innerHTML = "";
-  const slot = buildSlot(card, Math.max(1, count));
-  box.appendChild(slot);
-  const btn = document.createElement("button");
-  btn.textContent = "Chiudi"; btn.style.width = "100%"; btn.style.marginTop = "10px";
-  btn.onclick = () => document.getElementById("modal").classList.remove("open");
-  box.appendChild(btn);
-  document.getElementById("modal").classList.add("open");
-}
-document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); });
+document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") e.target.classList.remove("open"); });
 
 function renderRarityBar() {
-  const bar = document.getElementById("album-rarity-bar");
-  if (!bar) return;
-  const rarities = ["Comune", "Rara", "Ultra rara", "Leggendaria"];
-  bar.innerHTML = "";
-  rarities.forEach(rar => {
-    const total = CATALOG.filter(c => c.rarity === rar).length;
-    const owned = CATALOG.filter(c => c.rarity === rar && (state.owned[c.id] || 0) > 0).length;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "rarity-stat-pill" + (rarityFilter === rar ? " active" : "");
-    btn.dataset.rarity = rar;
+  const bar = document.getElementById("album-rarity-bar"); bar.innerHTML = "";
+  ["Comune", "Rara", "Ultra rara", "Leggendaria"].forEach(rar => {
+    const total = CATALOG.filter(c => c.rarity === rar).length, owned = CATALOG.filter(c => c.rarity === rar && (state.owned[c.id] || 0) > 0).length;
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "rarity-stat-pill" + (rarityFilter === rar ? " active" : ""); btn.dataset.rarity = rar;
     btn.innerHTML = `<span class="rarity-dot"></span><span>${rar} ${owned}/${total}</span>`;
-    btn.addEventListener("click", () => {
-      rarityFilter = rarityFilter === rar ? "ALL" : rar;
-      pageIndex = 0; renderRarityBar(); renderBinder();
-    });
+    btn.onclick = () => { rarityFilter = rarityFilter === rar ? "ALL" : rar; pageIndex = 0; renderBinder(); };
     bar.appendChild(btn);
   });
 }
-
 function filteredCatalog() {
-  const baseList = CATALOG.filter(c => {
-    if (rarityFilter !== "ALL" && c.rarity !== rarityFilter) return false;
-    const owned = (state.owned[c.id] || 0) > 0;
-    if (filterMode === "OWNED") return owned;
-    if (filterMode === "MISSING") return !owned;
-    return true;
-  });
-  if (!isSecretUnlocked()) return baseList;
-  const secretOwned = (state.owned[SECRET_CARD.id] || 0) > 0;
-  const matchRarity = rarityFilter === "ALL" || rarityFilter === SECRET_CARD.rarity;
-  const matchFilter = filterMode === "ALL" || (filterMode === "OWNED" && secretOwned) || (filterMode === "MISSING" && !secretOwned);
-  return (matchRarity && matchFilter) ? [...baseList, SECRET_CARD] : baseList;
+  const base = CATALOG.filter(c => (rarityFilter === "ALL" || c.rarity === rarityFilter) && (filterMode === "ALL" || (filterMode === "OWNED" && (state.owned[c.id] || 0) > 0) || (filterMode === "MISSING" && !(state.owned[c.id] || 0))));
+  if (!isSecretUnlocked()) return base;
+  const owned = (state.owned[SECRET_CARD.id] || 0) > 0;
+  return ((rarityFilter === "ALL" || rarityFilter === SECRET_CARD.rarity) && (filterMode === "ALL" || (filterMode === "OWNED" && owned) || (filterMode === "MISSING" && !owned))) ? [...base, SECRET_CARD] : base;
 }
-
 function renderBinder() {
   renderRarityBar();
-  const list = filteredCatalog();
-  const perSpread = 12;
-  const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+  const list = filteredCatalog(), perSpread = 12, totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
   if (pageIndex >= totalSpreads) pageIndex = 0;
-  const start = pageIndex * perSpread;
-  const slice = list.slice(start, start + perSpread);
-  const left = slice.slice(0, 6);
-  const right = slice.slice(6, 12);
-  const pagesEl = document.getElementById("binder-pages");
-  pagesEl.innerHTML = "";
-  const makePage = (items, num) => {
-    const p = document.createElement("div"); p.className = "binder-page";
-    const g = document.createElement("div"); g.className = "page-grid";
-    items.forEach(card => g.appendChild(buildSlot(card, state.owned[card.id] || 0)));
-    p.appendChild(g);
-    const pn = document.createElement("div"); pn.className = "page-num"; pn.textContent = String(num).padStart(2, "0");
-    p.appendChild(pn);
-    return p;
-  };
-  pagesEl.appendChild(makePage(left, pageIndex * 2 + 1));
-  if (right.length || window.innerWidth >= 780) pagesEl.appendChild(makePage(right, pageIndex * 2 + 2));
+  const slice = list.slice(pageIndex * perSpread, pageIndex * perSpread + perSpread), pagesEl = document.getElementById("binder-pages"); pagesEl.innerHTML = "";
+  const makePage = (items, num) => { const p = document.createElement("div"); p.className = "binder-page"; const g = document.createElement("div"); g.className = "page-grid"; items.forEach(c => g.appendChild(buildSlot(c, state.owned[c.id] || 0))); p.appendChild(g); p.innerHTML += `<div class="page-num">${String(num).padStart(2, "0")}</div>`; return p; };
+  pagesEl.appendChild(makePage(slice.slice(0, 6), pageIndex * 2 + 1));
+  if (slice.slice(6, 12).length || innerWidth >= 780) pagesEl.appendChild(makePage(slice.slice(6, 12), pageIndex * 2 + 2));
   document.getElementById("page-indicator").textContent = `Pagina ${pageIndex + 1} / ${totalSpreads}`;
   document.getElementById("btn-prev-page").disabled = pageIndex === 0;
   document.getElementById("btn-next-page").disabled = pageIndex >= totalSpreads - 1;
 }
-
 function renderKpis() {
-  const now = Date.now();
-  const diff = Math.max(0, DAY_MS - (now - (state.lastFreeAt || now)));
-  const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-  const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-  const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-  document.getElementById("kpi-timer").textContent = `${h}:${m}:${s}`;
+  const diff = Math.max(0, DAY_MS - (Date.now() - (state.lastFreeAt || Date.now())));
+  document.getElementById("kpi-timer").textContent = `${String(Math.floor(diff / 3600000)).padStart(2, "0")}:${String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0")}:${String(Math.floor((diff % 60000) / 1000)).padStart(2, "0")}`;
   document.getElementById("kpi-packs").textContent = state.packs;
-  const badge = document.getElementById("pack-count-badge");
-  if (badge) badge.textContent = "×" + state.packs;
+  document.getElementById("pack-count-badge").textContent = "×" + state.packs;
   document.getElementById("kpi-credits").textContent = state.credits;
-  const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
-  document.getElementById("top-count").textContent = `${unique}/${CATALOG.length}`;
+  document.getElementById("top-count").textContent = `${CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length}/${CATALOG.length}`;
   document.getElementById("btn-open-pack").disabled = isOpening || state.packs <= 0;
   document.getElementById("btn-buy-pack").disabled = state.credits < 100;
 }
 
 const ADMIN_PIN_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
-const ADMIN_SESSION_KEY = "lavinio_tgc_admin_ok";
-const IS_ADMIN_LINK = new URLSearchParams(window.location.search).get("admin") === "1";
-
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-}
-
+const IS_ADMIN_LINK = new URLSearchParams(location.search).get("admin") === "1";
 async function ensureAdminUnlocked() {
   if (!IS_ADMIN_LINK) return false;
-  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") return true;
-  const pin = window.prompt("Inserisci PIN Admin:");
-  if (!pin) return false;
-  const hash = await sha256Hex(pin.trim());
-  if (hash === ADMIN_PIN_HASH) {
-    sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-    sessionStorage.setItem("lavinio_tgc_admin_pin_raw", pin.trim());
-    return true;
-  }
-  toast("PIN non valido");
-  return false;
+  if (sessionStorage.getItem("lavinio_tgc_admin_ok") === "1") return true;
+  const pin = prompt("Inserisci PIN Admin:"); if (!pin) return false;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pin.trim()));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex === ADMIN_PIN_HASH) { sessionStorage.setItem("lavinio_tgc_admin_ok", "1"); sessionStorage.setItem("lavinio_tgc_admin_pin_raw", pin.trim()); return true; }
+  toast("PIN non valido"); return false;
 }
-
-function applyAdminVisibility() {
-  document.querySelectorAll('[data-tab="admin"]').forEach(el => {
-    el.style.display = IS_ADMIN_LINK ? "" : "none";
-  });
-}
-
 async function switchTab(tab) {
-  if (tab === "admin") {
-    const ok = await ensureAdminUnlocked();
-    if (!ok) tab = "home";
-  }
+  if (tab === "admin" && !(await ensureAdminUnlocked())) tab = "home";
   document.querySelectorAll(".app-shell > section").forEach(s => s.style.display = s.id === "tab-" + tab ? "" : "none");
-  document.querySelectorAll(".top-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  if (tab === "album") {
-    renderBinder();
-    maybeTriggerSecretReveal();
-  }
+  document.querySelectorAll(".top-tab, .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  if (tab === "album") { renderBinder(); maybeTriggerSecretReveal(); }
   if (tab === "admin") renderCodes();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  scrollTo({ top: 0, behavior: "smooth" });
 }
-
 document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterMode = btn.dataset.filter; pageIndex = 0;
-    document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn));
-    renderBinder();
-  });
-});
-document.getElementById("btn-prev-page").addEventListener("click", () => { if (pageIndex > 0) { pageIndex--; renderBinder(); } });
-document.getElementById("btn-next-page").addEventListener("click", () => { pageIndex++; renderBinder(); });
-window.addEventListener("resize", renderBinder);
+document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(btn => btn.addEventListener("click", () => { filterMode = btn.dataset.filter; pageIndex = 0; document.querySelectorAll("#album-filter-tabs .sub-tab").forEach(b => b.classList.toggle("active", b === btn)); renderBinder(); }));
+document.getElementById("btn-prev-page").onclick = () => { if (pageIndex > 0) { pageIndex--; renderBinder(); } };
+document.getElementById("btn-next-page").onclick = () => { pageIndex++; renderBinder(); };
+addEventListener("resize", renderBinder);
 
-document.getElementById("btn-buy-pack").addEventListener("click", () => {
-  if (state.credits < 100) return;
-  state.credits -= 100; state.packs += 1; saveState(); renderKpis(); toast("+1 bustina");
-});
-document.getElementById("btn-recycle-dupes").addEventListener("click", () => {
+document.getElementById("btn-buy-pack").onclick = () => { if (state.credits < 100) return; state.credits -= 100; state.packs += 1; saveState(); renderKpis(); toast("+1 bustina"); };
+document.getElementById("btn-recycle-dupes").onclick = () => {
   let gained = 0, count = 0;
-  for (const c of CATALOG) {
-    const n = state.owned[c.id] || 0;
-    if (n > 1) { const extra = n - 1; count += extra; gained += extra * (RECYCLE[c.rarity] || 20); state.owned[c.id] = 1; }
-  }
+  for (const c of CATALOG) { const n = state.owned[c.id] || 0; if (n > 1) { const extra = n - 1; count += extra; gained += extra * (RECYCLE[c.rarity] || 20); state.owned[c.id] = 1; } }
   if (!count) return toast("Nessun doppione");
   state.credits += gained; saveState(); renderKpis(); renderBinder(); toast(`Riciclati ${count} (+${gained} cr)`);
-});
-
-const CLIENT_ID_KEY = "lavinio_tgc_client_id_v1";
-const ADMIN_PIN_SESSION_KEY = "lavinio_tgc_admin_pin_raw";
-function getClientId() {
-  let id = localStorage.getItem(CLIENT_ID_KEY);
-  if (!id) {
-    id = (crypto.randomUUID ? crypto.randomUUID() : ("cid_" + Math.random().toString(36).slice(2) + Date.now()));
-    localStorage.setItem(CLIENT_ID_KEY, id);
-  }
-  return id;
-}
-
-document.getElementById("btn-redeem").addEventListener("click", async () => {
-  const input = document.getElementById("code-input");
-  const code = input.value.trim().toUpperCase();
-  if (!code) return;
-  if (state.usedCodes[code]) return toast("Codice già usato");
-  const btn = document.getElementById("btn-redeem");
-  btn.disabled = true;
+};
+document.getElementById("btn-redeem").onclick = async () => {
+  const input = document.getElementById("code-input"), code = input.value.trim().toUpperCase(); if (!code || state.usedCodes[code]) return toast("Codice non valido o già usato");
   try {
-    const res = await fetch("/api/redeem-code", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, client_id: getClientId() })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return toast(data.message || "Codice non valido");
-    const bonus = Number(data.packs || 1);
-    state.usedCodes[code] = true; state.packs += bonus; saveState();
-    renderKpis(); input.value = ""; toast(`+${bonus} bustina`);
+    const res = await fetch("/api/redeem-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, client_id: localStorage.getItem("lavinio_tgc_client_id_v1") || "guest" }) });
+    const data = await res.json().catch(() => ({})); if (!res.ok || !data.ok) return toast(data.message || "Codice non valido");
+    state.usedCodes[code] = true; state.packs += Number(data.packs || 1); saveState(); renderKpis(); input.value = ""; toast(`+${data.packs || 1} bustina`);
   } catch { toast("Errore di rete"); }
-  finally { btn.disabled = false; }
-});
-
-function renderCodes() {
-  const localCodes = Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`);
-  document.getElementById("codes-list").textContent = "I codici creati qui vengono salvati su Supabase. Locali: " + (localCodes.join(", ") || "nessuno");
-}
-
-document.getElementById("btn-create-code").addEventListener("click", async () => {
-  const codeEl = document.getElementById("new-code");
-  const code = codeEl.value.trim().toUpperCase();
-  const packs = Math.max(1, parseInt(document.getElementById("new-code-packs").value || "1", 10));
-  const maxUses = Math.max(1, parseInt(document.getElementById("new-code-uses").value || "20", 10));
-  if (!code) return;
-  const pin = sessionStorage.getItem(ADMIN_PIN_SESSION_KEY) || window.prompt("Conferma PIN Admin per creare il codice:") || "";
-  if (!pin) return;
-  const btn = document.getElementById("btn-create-code");
-  btn.disabled = true;
+};
+function renderCodes() { document.getElementById("codes-list").textContent = "Locali: " + (Object.entries(state.codes).map(([k, v]) => `${k} (+${v})`).join(", ") || "nessuno"); }
+document.getElementById("btn-create-code").onclick = async () => {
+  const codeEl = document.getElementById("new-code"), code = codeEl.value.trim().toUpperCase(); if (!code) return;
+  const packs = Math.max(1, parseInt(document.getElementById("new-code-packs").value || "1", 10)), maxUses = Math.max(1, parseInt(document.getElementById("new-code-uses").value || "20", 10));
+  const pin = sessionStorage.getItem("lavinio_tgc_admin_pin_raw") || prompt("PIN Admin:") || ""; if (!pin) return;
   try {
-    const res = await fetch("/api/admin-create-code", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pin: pin.trim(), code, packs, max_uses: maxUses })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) return toast(data.message || "Errore creazione codice");
-    sessionStorage.setItem(ADMIN_PIN_SESSION_KEY, pin.trim());
-    state.codes[code] = packs; saveState(); codeEl.value = ""; renderCodes();
-    toast(`Codice ${code} creato (+${packs}, max ${maxUses})`);
+    const res = await fetch("/api/admin-create-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin.trim(), code, packs, max_uses: maxUses }) });
+    const data = await res.json().catch(() => ({})); if (!res.ok || !data.ok) return toast(data.message || "Errore");
+    state.codes[code] = packs; saveState(); codeEl.value = ""; renderCodes(); toast(`Codice ${code} creato`);
   } catch { toast("Errore di rete"); }
-  finally { btn.disabled = false; }
-});
-
-document.getElementById("multi-upload").addEventListener("change", async (e) => {
-  for (const f of Array.from(e.target.files || [])) {
-    const m = f.name.match(/^(\d{2})/); if (!m) continue;
-    overrides[m[1]] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
-  }
+};
+document.getElementById("multi-upload").onchange = async e => {
+  for (const f of Array.from(e.target.files || [])) { const m = f.name.match(/^(\d{2})/); if (!m) continue; overrides[m[1]] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); }); }
   localStorage.setItem(OVERRIDE_KEY, JSON.stringify(overrides)); renderBinder(); toast("Immagini aggiornate");
-});
-document.getElementById("btn-export").addEventListener("click", () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-  a.download = "lavinio-tgc-save.json"; a.click();
-});
-document.getElementById("import-json").addEventListener("change", async (e) => {
-  const f = e.target.files?.[0]; if (!f) return;
-  try { state = { ...defaultState(), ...JSON.parse(await f.text()) }; saveState(); renderKpis(); renderBinder(); renderCodes(); toast("Importato"); }
-  catch { toast("JSON non valido"); }
-});
-document.getElementById("btn-reset").addEventListener("click", () => {
-  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OVERRIDE_KEY);
-  state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto");
-});
+};
+document.getElementById("btn-export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "lavinio-tgc-save.json"; a.click(); };
+document.getElementById("import-json").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; try { state = { ...defaultState(), ...JSON.parse(await f.text()) }; saveState(); renderKpis(); renderBinder(); renderCodes(); toast("Importato"); } catch { toast("JSON non valido"); } };
+document.getElementById("btn-reset").onclick = () => { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OVERRIDE_KEY); state = defaultState(); overrides = {}; renderKpis(); renderBinder(); renderCodes(); toast("Reset fatto"); };
 
-const packImg = document.getElementById("pack-bg-img");
-if (packImg) {
-  const candidates = ["bustina-lavinio.jpg", "bustina-lavinio.jpeg", "bustina-lavinio.png", "cards/bustina-lavinio.jpg", "ee87f07d.jpeg"];
-  let ci = 0;
-  packImg.onerror = () => {
-    ci++;
-    if (ci < candidates.length) packImg.src = candidates[ci];
-    else packImg.style.display = "none";
-  };
+// Prova a nascondere eventuali elementi badge iniettati da Netlify
+function hideNetlifyBadge() {
+  document.querySelectorAll("a, div, button").forEach(el => {
+    if (el.closest(".app-shell, .topbar, .bottom-nav, .pack-overlay, .secret-overlay, .modal")) return;
+    const txt = (el.textContent || "").toLowerCase();
+    const href = (el.getAttribute("href") || "").toLowerCase();
+    if (txt.includes("powered by netlify") || href.includes("netlify.com")) {
+      el.style.setProperty("display", "none", "important");
+    }
+  });
 }
-applyAdminVisibility();
-claimDailyPackIfReady();
-renderKpis();
-renderBinder();
-renderCodes();
-setInterval(renderKpis, 1000);
+hideNetlifyBadge();
+new MutationObserver(hideNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+
+document.querySelectorAll('[data-tab="admin"]').forEach(el => el.style.display = IS_ADMIN_LINK ? "" : "none");
+claimDailyPackIfReady(); renderKpis(); renderBinder(); renderCodes(); setInterval(renderKpis, 1000);
 </script>
 </body>
 </html>
