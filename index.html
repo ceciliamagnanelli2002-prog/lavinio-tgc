@@ -665,6 +665,65 @@
     font-size: 0.85rem; font-weight: 750; display: none; white-space: nowrap;
   }
   @media (min-width: 760px) { .toast { bottom: 18px; } }
+
+  /* Carta finale segreta dorata (#051 Er Socio) */
+  .secret-overlay {
+    position: fixed; inset: 0; z-index: 78; display: none;
+    flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    padding: calc(18px + var(--safe-t)) 18px calc(24px + var(--safe-b));
+    background: radial-gradient(circle at 50% 45%, #fef08a 0%, #f59e0b 38%, #1e1b18 100%);
+    overflow: hidden;
+  }
+  .secret-overlay.open { display: flex; }
+  .secret-rays {
+    position: absolute; inset: -70vmax; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(254,240,138,0.55) 0deg 7deg, rgba(217,119,6,0.18) 7deg 14deg);
+    animation: raysSpin 8s linear infinite;
+  }
+  .secret-badge {
+    position: relative; z-index: 2;
+    font-size: clamp(1rem, 4vw, 1.4rem); font-weight: 950; letter-spacing: 3px;
+    text-transform: uppercase; color: #fef9c3; text-shadow: 0 4px 20px rgba(0,0,0,0.65);
+    animation: secretPulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes secretPulse {
+    from { transform: scale(0.97); }
+    to { transform: scale(1.04); }
+  }
+  .secret-card-wrap {
+    position: relative; z-index: 2;
+    width: min(272px, 74vw); aspect-ratio: 3 / 4.25;
+    perspective: 1200px; cursor: pointer;
+    transform: scale(0.35) translateY(60px); opacity: 0;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  }
+  .secret-overlay.show .secret-card-wrap { transform: scale(1) translateY(0); opacity: 1; }
+  .secret-card-inner {
+    width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .secret-card-wrap.flipped .secret-card-inner { transform: rotateY(180deg); }
+  .secret-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 18px; padding: 4px;
+    background: linear-gradient(135deg, #fef9c3, #f59e0b, #fffbeb, #b45309);
+    box-shadow: 0 0 45px rgba(254, 240, 138, 0.95), 0 0 95px rgba(245, 158, 11, 0.75);
+  }
+  .secret-back {
+    width: 100%; height: 100%; border-radius: 14px;
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, #451a03, #92400e, #451a03);
+    color: #fde68a; font-weight: 950; letter-spacing: 2px;
+  }
+  .secret-front { transform: rotateY(180deg); }
+  .secret-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+  .secret-cta {
+    position: relative; z-index: 2;
+    background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+    color: #0f172a; border: none; border-radius: 14px;
+    padding: 13px 22px; font-weight: 950; font-size: 1rem; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
 </style>
 </head>
 <body>
@@ -877,6 +936,22 @@
     </div>
   </div>
 
+  <!-- OVERLAY CARTA FINALE SEGRETA -->
+  <div class="secret-overlay" id="secret-overlay" aria-hidden="true">
+    <div class="secret-rays"></div>
+    <canvas class="ov-particles" id="secret-particles"></canvas>
+    <div class="secret-badge">Collezione completata · Er Socio</div>
+    <div class="secret-card-wrap" id="secret-card-wrap">
+      <div class="secret-card-inner">
+        <div class="secret-face secret-back">LAVINIO ★ 051</div>
+        <div class="secret-face secret-front">
+          <img id="secret-card-img" src="" alt="Er Socio">
+        </div>
+      </div>
+    </div>
+    <button type="button" class="secret-cta" id="secret-claim-btn">Aggiungi all'album</button>
+  </div>
+
   <div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
   <div class="toast" id="toast"></div>
 
@@ -933,6 +1008,13 @@ const CATALOG = [
   { "id": "49", "name": "Ultima heets", "rarity": "Comune", "image": "49_Ultima_heets_Comune.jpeg", "fallbackImage": "cards/49_Carta_49_Comune.jpeg" },
   { "id": "50", "name": "Dolciarolo", "rarity": "Comune", "image": "50_Dolciarolo_Comune.jpeg", "fallbackImage": "cards/50_Carta_50_Comune.jpeg" }
 ];
+const SECRET_CARD = {
+  id: "51",
+  name: "Er Socio",
+  rarity: "Leggendaria",
+  image: "51_Er_Socio.jpeg",
+  fallbackImage: "cards/51_Er_Socio.jpeg"
+};
 const WEIGHTS = { "Comune": 68, "Rara": 20, "Ultra rara": 9, "Leggendaria": 3 };
 const RECYCLE = { "Comune": 15, "Rara": 35, "Ultra rara": 70, "Leggendaria": 150 };
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -985,6 +1067,13 @@ function bindFallback(img, card) {
     if (step === 0 && !overrides[card.id] && card.fallbackImage) { step = 1; img.src = card.fallbackImage; }
     else { img.onerror = null; img.src = svgFallback(card); }
   };
+}
+
+function isBaseCollectionComplete() {
+  return CATALOG.every(c => (state.owned[c.id] || 0) > 0);
+}
+function isSecretUnlocked() {
+  return isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0;
 }
 
 function pickRarity() {
@@ -1052,6 +1141,48 @@ function spawnParticles(canvas, color, count, originY = 0.26) {
     else { cancelAnimationFrame(raf); ctx.clearRect(0, 0, w, h); }
   };
   step();
+}
+
+function maybeTriggerSecretReveal() {
+  if (!isBaseCollectionComplete()) return false;
+  if ((state.owned[SECRET_CARD.id] || 0) > 0) return false;
+
+  const ov = document.getElementById("secret-overlay");
+  const wrap = document.getElementById("secret-card-wrap");
+  const img = document.getElementById("secret-card-img");
+  const canvas = document.getElementById("secret-particles");
+  const btn = document.getElementById("secret-claim-btn");
+
+  wrap.classList.remove("flipped");
+  ov.classList.remove("show");
+  img.src = cardImageSrc(SECRET_CARD);
+  bindFallback(img, SECRET_CARD);
+  ov.classList.add("open");
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      ov.classList.add("show");
+      spawnParticles(canvas, "#fef08a", 85, 0.45);
+      playTone("rare");
+    });
+  });
+
+  const flipTimer = setTimeout(() => {
+    wrap.classList.add("flipped");
+    spawnParticles(canvas, "#fde047", 65, 0.5);
+  }, 750);
+
+  wrap.onclick = () => wrap.classList.toggle("flipped");
+  btn.onclick = () => {
+    clearTimeout(flipTimer);
+    state.owned[SECRET_CARD.id] = Math.max(1, state.owned[SECRET_CARD.id] || 0);
+    saveState();
+    ov.classList.remove("show", "open");
+    renderKpis();
+    switchTab("album");
+    toast("Er Socio aggiunto all'album!");
+  };
+  return true;
 }
 
 function openPackSequence() {
@@ -1224,7 +1355,6 @@ function openPackSequence() {
     dots.classList.add("show");
     dots.innerHTML = pulls.map((_, i) => `<span class="ov-dot ${i === idx ? "active" : ""}"></span>`).join("");
 
-    // Reset istantaneo sul dorso senza transizione per evitare flash della carta successiva
     cardInner.style.transition = "none";
     cardWrap.classList.remove("open", "flipped", "from-pack", "centered");
     cardWrap.dataset.rarity = card.rarity;
@@ -1329,6 +1459,7 @@ function openPackSequence() {
     overlay.classList.remove("open");
     isOpening = false;
     renderKpis();
+    maybeTriggerSecretReveal();
   };
   document.getElementById("ov-go-album").onclick = () => {
     clearTimers();
@@ -1336,6 +1467,7 @@ function openPackSequence() {
     isOpening = false;
     renderKpis();
     switchTab("album");
+    maybeTriggerSecretReveal();
   };
 }
 
@@ -1416,13 +1548,18 @@ function renderRarityBar() {
 }
 
 function filteredCatalog() {
-  return CATALOG.filter(c => {
+  const baseList = CATALOG.filter(c => {
     if (rarityFilter !== "ALL" && c.rarity !== rarityFilter) return false;
     const owned = (state.owned[c.id] || 0) > 0;
     if (filterMode === "OWNED") return owned;
     if (filterMode === "MISSING") return !owned;
     return true;
   });
+  if (!isSecretUnlocked()) return baseList;
+  const secretOwned = (state.owned[SECRET_CARD.id] || 0) > 0;
+  const matchRarity = rarityFilter === "ALL" || rarityFilter === SECRET_CARD.rarity;
+  const matchFilter = filterMode === "ALL" || (filterMode === "OWNED" && secretOwned) || (filterMode === "MISSING" && !secretOwned);
+  return (matchRarity && matchFilter) ? [...baseList, SECRET_CARD] : baseList;
 }
 
 function renderBinder() {
@@ -1508,7 +1645,10 @@ async function switchTab(tab) {
   document.querySelectorAll(".app-shell > section").forEach(s => s.style.display = s.id === "tab-" + tab ? "" : "none");
   document.querySelectorAll(".top-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  if (tab === "album") renderBinder();
+  if (tab === "album") {
+    renderBinder();
+    maybeTriggerSecretReveal();
+  }
   if (tab === "admin") renderCodes();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
