@@ -178,7 +178,7 @@
   .ov-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(circle at 50% 50%, transparent 32%, rgba(14, 116, 144, 0.22) 88%); }
   .ov-flash { position: absolute; inset: 0; pointer-events: none; z-index: 12; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, var(--glow) 45%, transparent 78%); }
   .ov-particles { position: absolute; inset: 0; pointer-events: none; z-index: 13; }
-  .ov-top { position: relative; z-index: 14; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ov-top { position: relative; z-index: 14; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; }
   .ov-dots { display: none; gap: 6px; align-items: center; margin: 0 auto; }
   .ov-dots.show { display: flex; }
   .ov-dot { width: 22px; height: 5px; border-radius: 999px; background: rgba(15,23,42,0.22); }
@@ -188,7 +188,7 @@
     background: rgba(15, 23, 42, 0.72); color: #fff; border: 1px solid rgba(255,255,255,0.28);
     border-radius: 999px; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer;
   }
-  .ov-stage { position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .ov-stage { position: relative; z-index: 5; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; cursor: pointer; }
   .ov-rarity-banner {
     font-size: clamp(1.3rem, 5vw, 2.1rem); font-weight: 950; letter-spacing: 3px; text-transform: uppercase;
     min-height: 2.4rem; text-align: center; opacity: 0; transition: opacity 0.2s ease;
@@ -208,7 +208,7 @@
     filter: blur(8px); transition: transform 0.92s ease, opacity 0.65s ease;
   }
   .ov-pack-top-strip {
-    position: absolute; inset: 0; z-index: 9; cursor: grab;
+    position: absolute; inset: 0; z-index: 9; cursor: pointer;
     clip-path: polygon(0% 0%, 100% 0%, 100% 9.2%, 86% 11.4%, 68% 8.6%, 50% 11.6%, 32% 8.8%, 14% 11.2%, 0% 9.4%);
   }
   .ov-pack-top-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -235,6 +235,7 @@
   .ov-front { transform: rotateY(180deg); background: linear-gradient(135deg, #fde047, #d97706); }
   .ov-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
   .ov-caption { min-height: 2rem; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.05rem; font-weight: 900; }
+  .ov-status-pill { font-size: 0.84rem; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.88); color: #0f172a; }
   .ov-dup-pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(15,23,42,0.84); color: #fff; }
   .ov-summary {
     display: none; position: relative; z-index: 6; width: 100%; max-width: 500px; margin: auto;
@@ -491,7 +492,6 @@
     <div class="ov-top">
       <div class="ov-dots" id="ov-dots"></div>
       <div class="ov-controls">
-        <button type="button" class="ov-icon-btn" id="ov-sound">🔊</button>
         <button type="button" class="ov-icon-btn" id="ov-next">⏭</button>
         <button type="button" class="ov-icon-btn" id="ov-close">✕</button>
       </div>
@@ -503,7 +503,7 @@
         <div class="ov-pack-card-peek" id="ov-pack-card-peek"><div class="ov-pack-card-peek-inner" id="ov-pack-card-peek-inner"><div class="ov-face ov-back" style="position:relative;width:100%;height:100%;"><div class="ov-back-surf">LAVINIO TGC</div></div></div></div>
         <div class="ov-pack-body-lower" id="ov-pack-body-lower"><img id="ov-pack-body-img" src="bustina-lavinio.jpg" alt=""></div>
         <div class="ov-pack-top-strip" id="ov-pack-top-strip"><img id="ov-pack-strip-img" src="bustina-lavinio.jpg" alt=""></div>
-        <div class="ov-pack-hint" id="ov-pack-hint">Strappa la striscia in alto</div>
+        <div class="ov-pack-hint" id="ov-pack-hint">Tocca la bustina per aprirla</div>
         <div class="ov-pack-ticks" id="ov-pack-ticks"><span class="ov-pack-tick"></span><span class="ov-pack-tick"></span><span class="ov-pack-tick"></span></div>
       </div>
       <div class="ov-card-wrap" id="ov-card-wrap"><div class="ov-card-inner" id="ov-card-inner"><div class="ov-face ov-back"><div class="ov-back-surf">LAVINIO TGC</div></div><div class="ov-face ov-front"><img id="ov-front-img" src="" alt=""></div></div></div>
@@ -590,7 +590,7 @@ const STORAGE_KEY = "lavinio_tgc_state_v2";
 const OVERRIDE_KEY = "lavinio_tgc_overrides_v2";
 
 function defaultState() { return { packs: 1, credits: 0, lastFreeAt: 0, owned: {}, codes: { "LAVINIO-START": 1 }, usedCodes: {} }; }
-let state = loadState(), overrides = loadOverrides(), filterMode = "ALL", rarityFilter = "ALL", pageIndex = 0, isOpening = false, soundEnabled = true;
+let state = loadState(), overrides = loadOverrides(), filterMode = "ALL", rarityFilter = "ALL", pageIndex = 0, isOpening = false;
 function loadState() { try { return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { return defaultState(); } }
 function loadOverrides() { try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); } catch { return {}; } }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -598,22 +598,23 @@ function toast(msg) { const el = document.getElementById("toast"); el.textConten
 function claimDailyPackIfReady() { const now = Date.now(); if (!state.lastFreeAt || now - state.lastFreeAt >= DAY_MS) { if (state.lastFreeAt) state.packs += 1; state.lastFreeAt = now; saveState(); } }
 function cardImageSrc(card) { return overrides[card.id] || card.image; }
 function svgFallback(card) { return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="50%" fill="#fff" font-size="20" text-anchor="middle">#${card.id}</text></svg>`); }
-function bindFallback(img, card) { let s = 0; img.onerror = () => { if (s === 0 && !overrides[card.id] && card.fallbackImage) { s = 1; img.src = card.fallbackImage; } else { img.onerror = null; img.src = svgFallback(card); } }; }
+function bindFallback(img, card, onSettled) {
+  let s = 0;
+  img.onerror = () => {
+    if (s === 0 && !overrides[card.id] && card.fallbackImage) {
+      s = 1;
+      img.src = card.fallbackImage;
+    } else {
+      img.onerror = null;
+      img.src = svgFallback(card);
+      if (typeof onSettled === "function") onSettled();
+    }
+  };
+}
 function isBaseCollectionComplete() { return CATALOG.every(c => (state.owned[c.id] || 0) > 0); }
 function isSecretUnlocked() { return isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0; }
 function pickRarity() { const r = Math.random() * 100; let acc = 0; for (const [k, w] of Object.entries(WEIGHTS)) { acc += w; if (r < acc) return k; } return "Comune"; }
 function drawCard() { const rar = pickRarity(); const pool = CATALOG.filter(c => c.rarity === rar); return (pool.length ? pool : CATALOG)[Math.floor(Math.random() * (pool.length ? pool.length : CATALOG.length))]; }
-function playTone(type) {
-  if (!soundEnabled) return;
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.frequency.setValueAtTime(type === "rare" ? 784 : 440, now);
-    gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-    osc.start(now); osc.stop(now + 0.26);
-  } catch {}
-}
 function spawnParticles(canvas, color, count, originY = 0.4) {
   const ctx = canvas.getContext("2d"), w = canvas.width = canvas.clientWidth || innerWidth, h = canvas.height = canvas.clientHeight || innerHeight;
   const list = Array.from({ length: count }, () => ({ x: w / 2 + (Math.random() - 0.5) * 120, y: h * originY, vx: (Math.random() - 0.5) * 10, vy: -2 - Math.random() * 6, r: 2 + Math.random() * 4, a: 1 }));
@@ -628,7 +629,7 @@ function maybeTriggerSecretReveal() {
   if (!isBaseCollectionComplete() || (state.owned[SECRET_CARD.id] || 0) > 0) return false;
   const ov = document.getElementById("secret-overlay"), wrap = document.getElementById("secret-card-wrap"), img = document.getElementById("secret-card-img"), btn = document.getElementById("secret-claim-btn");
   wrap.classList.remove("flipped"); ov.classList.remove("show"); img.src = cardImageSrc(SECRET_CARD); bindFallback(img, SECRET_CARD); ov.classList.add("open");
-  requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add("show"); spawnParticles(document.getElementById("secret-particles"), "#fef08a", 80, 0.45); playTone("rare"); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add("show"); spawnParticles(document.getElementById("secret-particles"), "#fef08a", 80, 0.45); }));
   const t = setTimeout(() => wrap.classList.add("flipped"), 750);
   wrap.onclick = () => wrap.classList.toggle("flipped");
   btn.onclick = () => { clearTimeout(t); state.owned[SECRET_CARD.id] = 1; saveState(); ov.classList.remove("show", "open"); renderKpis(); switchTab("album"); toast("Er Socio aggiunto all'album!"); };
@@ -654,14 +655,24 @@ function openPackSequence() {
   });
 
   const overlay = document.getElementById("pack-overlay"), stage = document.getElementById("ov-stage"), summary = document.getElementById("ov-summary"), packScene = document.getElementById("ov-pack-scene"), topStrip = document.getElementById("ov-pack-top-strip"), cardWrap = document.getElementById("ov-card-wrap"), cardInner = document.getElementById("ov-card-inner"), frontImg = document.getElementById("ov-front-img"), banner = document.getElementById("ov-rarity-banner"), caption = document.getElementById("ov-caption");
-  let phase = "wait", idx = 0, flipped = false, flipTimer = null;
+  let phase = "wait", idx = 0, flipped = false, imageReady = false, fallbackTimer = null;
+
   summary.classList.remove("open"); stage.style.display = "flex"; packScene.style.display = "flex"; packScene.classList.remove("drop-out"); topStrip.classList.remove("ripped"); cardWrap.classList.remove("open", "flipped"); frontImg.removeAttribute("src"); banner.textContent = ""; banner.classList.remove("show"); caption.textContent = ""; overlay.classList.add("open");
+
+  const setStatusCaption = (text) => {
+    caption.innerHTML = `<span class="ov-status-pill">${text}</span>`;
+  };
+
   const showSummary = () => {
-    clearTimeout(flipTimer);
+    clearTimeout(fallbackTimer);
     phase = "summary"; stage.style.display = "none"; summary.classList.add("open");
     const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
     document.getElementById("ov-prog-album-txt").textContent = `${unique}/${CATALOG.length}`;
     document.getElementById("ov-prog-album-bar").style.width = `${(unique / CATALOG.length) * 100}%`;
+    const legs = CATALOG.filter(c => c.rarity === "Leggendaria");
+    const ownedLegs = legs.filter(c => (state.owned[c.id] || 0) > 0).length;
+    document.getElementById("ov-prog-leg-txt").textContent = `${ownedLegs}/${legs.length}`;
+    document.getElementById("ov-prog-leg-bar").style.width = `${legs.length ? (ownedLegs / legs.length) * 100 : 0}%`;
     const grid = document.getElementById("ov-sum-grid"); grid.innerHTML = "";
     pulls.forEach(card => {
       const d = document.createElement("div");
@@ -677,62 +688,95 @@ function openPackSequence() {
       grid.appendChild(d);
     });
   };
-  const renderCard = () => {
-    clearTimeout(flipTimer);
-    phase = "cards"; flipped = false; const card = pulls[idx]; const currentIdx = idx;
 
+  const revealCurrentCard = (card) => {
+    if (flipped) return;
+    if (!imageReady) {
+      setStatusCaption("Caricamento carta...");
+      return;
+    }
+    clearTimeout(fallbackTimer);
+    flipped = true;
+    cardWrap.classList.add("flipped");
+    banner.textContent = card.rarity.toUpperCase();
+    banner.classList.add("show");
+    caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${state.owned[card.id]}</span>`;
+  };
+
+  const renderCard = () => {
+    clearTimeout(fallbackTimer);
+    phase = "cards"; flipped = false; imageReady = false; const card = pulls[idx]; const currentIdx = idx;
+
+    // Reset istantaneo sul retro senza animazione (così non si vede la carta precedente)
     cardInner.style.transition = "none";
     cardWrap.classList.remove("flipped");
     cardWrap.classList.add("open");
     frontImg.removeAttribute("src");
     banner.textContent = "";
     banner.classList.remove("show");
-    caption.textContent = "";
+    setStatusCaption("Caricamento carta...");
 
     void cardInner.offsetWidth;
     cardInner.style.transition = "";
 
-    let revealed = false;
-    const revealNow = () => {
-      if (revealed || phase !== "cards" || idx !== currentIdx || flipped) return;
-      revealed = true;
-      flipped = true;
-      cardWrap.classList.add("flipped");
-      banner.textContent = card.rarity.toUpperCase();
-      banner.classList.add("show");
-      caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${state.owned[card.id]}</span>`;
+    const markReady = () => {
+      if (phase !== "cards" || idx !== currentIdx || flipped) return;
+      imageReady = true;
+      setStatusCaption("Tocca per girare");
     };
 
     frontImg.onload = () => {
-      flipTimer = setTimeout(revealNow, 350);
+      if (frontImg.naturalWidth > 0) markReady();
     };
-    bindFallback(frontImg, card);
+    bindFallback(frontImg, card, markReady);
     frontImg.src = cardImageSrc(card);
 
     if (frontImg.complete && frontImg.naturalWidth > 0) {
-      flipTimer = setTimeout(revealNow, 450);
-    } else {
-      flipTimer = setTimeout(revealNow, 1500);
+      markReady();
     }
+
+    fallbackTimer = setTimeout(() => {
+      if (phase === "cards" && idx === currentIdx && !flipped && !imageReady) {
+        setStatusCaption("Connessione lenta, attendo...");
+      }
+    }, 1500);
   };
+
   const startTear = () => {
-    if (phase !== "wait") return; phase = "tearing"; topStrip.classList.add("ripped"); playTone("rip");
+    if (phase !== "wait") return; phase = "tearing"; topStrip.classList.add("ripped");
     setTimeout(() => { packScene.classList.add("drop-out"); packScene.style.display = "none"; renderCard(); }, 700);
   };
-  const advance = () => {
-    if (phase === "wait") startTear();
-    else if (phase === "cards") {
-      if (!flipped) return;
-      idx++;
-      if (idx < pulls.length) renderCard();
-      else showSummary();
+
+  const handleTap = () => {
+    if (phase === "wait") {
+      startTear();
+    } else if (phase === "cards") {
+      const card = pulls[idx];
+      if (!flipped) {
+        revealCurrentCard(card);
+      } else {
+        idx++;
+        if (idx < pulls.length) renderCard();
+        else showSummary();
+      }
     }
   };
-  topStrip.onclick = startTear;
-  cardWrap.onclick = advance;
-  document.getElementById("ov-next").onclick = advance;
-  document.getElementById("ov-close").onclick = () => { clearTimeout(flipTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); maybeTriggerSecretReveal(); };
-  document.getElementById("ov-go-album").onclick = () => { clearTimeout(flipTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); switchTab("album"); maybeTriggerSecretReveal(); };
+
+  topStrip.onclick = e => { e.stopPropagation(); startTear(); };
+  packScene.onclick = e => { e.stopPropagation(); startTear(); };
+  stage.onclick = handleTap;
+  document.getElementById("ov-next").onclick = e => {
+    e.stopPropagation();
+    if (phase === "wait") startTear();
+    else if (phase === "cards") {
+      if (!flipped) {
+        if (!imageReady) imageReady = true;
+        revealCurrentCard(pulls[idx]);
+      } else { idx++; if (idx < pulls.length) renderCard(); else showSummary(); }
+    }
+  };
+  document.getElementById("ov-close").onclick = e => { e.stopPropagation(); clearTimeout(fallbackTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); maybeTriggerSecretReveal(); };
+  document.getElementById("ov-go-album").onclick = e => { e.stopPropagation(); clearTimeout(fallbackTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); switchTab("album"); maybeTriggerSecretReveal(); };
 }
 document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
 document.getElementById("pack-visual").addEventListener("click", openPackSequence);
@@ -873,7 +917,11 @@ function pinNetlifyBadgeAboveNav() {
   wrap.style.setProperty("z-index", "50", "important");
 }
 pinNetlifyBadgeAboveNav();
-new MutationObserver(pinNetlifyBadgeAboveNav).observe(document.documentElement, { childList: true, subtree: true });
+const nlObserver = new MutationObserver(() => {
+  pinNetlifyBadgeAboveNav();
+  if (document.querySelector(".nl-wrap")) nlObserver.disconnect();
+});
+nlObserver.observe(document.documentElement, { childList: true, subtree: true });
 
 document.querySelectorAll('[data-tab="admin"]').forEach(el => el.style.display = IS_ADMIN_LINK ? "" : "none");
 claimDailyPackIfReady(); renderKpis(); renderBinder(); renderCodes(); setInterval(renderKpis, 1000);
