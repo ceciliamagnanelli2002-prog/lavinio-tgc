@@ -634,36 +634,105 @@ function maybeTriggerSecretReveal() {
   btn.onclick = () => { clearTimeout(t); state.owned[SECRET_CARD.id] = 1; saveState(); ov.classList.remove("show", "open"); renderKpis(); switchTab("album"); toast("Er Socio aggiunto all'album!"); };
   return true;
 }
+function preloadImage(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+}
 function openPackSequence() {
   if (isOpening || state.packs <= 0) return;
   isOpening = true; state.packs -= 1; saveState(); renderKpis();
   const pulls = [drawCard(), drawCard(), drawCard()];
   pulls.forEach(c => state.owned[c.id] = (state.owned[c.id] || 0) + 1); saveState();
-  const overlay = document.getElementById("pack-overlay"), stage = document.getElementById("ov-stage"), summary = document.getElementById("ov-summary"), packScene = document.getElementById("ov-pack-scene"), topStrip = document.getElementById("ov-pack-top-strip"), cardWrap = document.getElementById("ov-card-wrap"), frontImg = document.getElementById("ov-front-img"), banner = document.getElementById("ov-rarity-banner"), caption = document.getElementById("ov-caption");
-  let phase = "wait", idx = 0, flipped = false;
-  summary.classList.remove("open"); stage.style.display = "flex"; packScene.style.display = "flex"; packScene.classList.remove("drop-out"); topStrip.classList.remove("ripped"); cardWrap.classList.remove("open", "flipped"); overlay.classList.add("open");
+
+  pulls.forEach(c => {
+    preloadImage(cardImageSrc(c));
+    if (c.fallbackImage) preloadImage(c.fallbackImage);
+  });
+
+  const overlay = document.getElementById("pack-overlay"), stage = document.getElementById("ov-stage"), summary = document.getElementById("ov-summary"), packScene = document.getElementById("ov-pack-scene"), topStrip = document.getElementById("ov-pack-top-strip"), cardWrap = document.getElementById("ov-card-wrap"), cardInner = document.getElementById("ov-card-inner"), frontImg = document.getElementById("ov-front-img"), banner = document.getElementById("ov-rarity-banner"), caption = document.getElementById("ov-caption");
+  let phase = "wait", idx = 0, flipped = false, flipTimer = null;
+  summary.classList.remove("open"); stage.style.display = "flex"; packScene.style.display = "flex"; packScene.classList.remove("drop-out"); topStrip.classList.remove("ripped"); cardWrap.classList.remove("open", "flipped"); frontImg.removeAttribute("src"); banner.textContent = ""; banner.classList.remove("show"); caption.textContent = ""; overlay.classList.add("open");
   const showSummary = () => {
+    clearTimeout(flipTimer);
     phase = "summary"; stage.style.display = "none"; summary.classList.add("open");
     const unique = CATALOG.filter(c => (state.owned[c.id] || 0) > 0).length;
     document.getElementById("ov-prog-album-txt").textContent = `${unique}/${CATALOG.length}`;
     document.getElementById("ov-prog-album-bar").style.width = `${(unique / CATALOG.length) * 100}%`;
     const grid = document.getElementById("ov-sum-grid"); grid.innerHTML = "";
-    pulls.forEach(card => { const d = document.createElement("div"); d.innerHTML = `<img src="${cardImageSrc(card)}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;"><div style="font-size:0.72rem;font-weight:800;margin-top:4px;">${card.name}</div>`; grid.appendChild(d); });
+    pulls.forEach(card => {
+      const d = document.createElement("div");
+      const img = document.createElement("img");
+      img.src = cardImageSrc(card);
+      img.style.cssText = "width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;";
+      bindFallback(img, card);
+      const label = document.createElement("div");
+      label.style.cssText = "font-size:0.72rem;font-weight:800;margin-top:4px;";
+      label.textContent = card.name;
+      d.appendChild(img);
+      d.appendChild(label);
+      grid.appendChild(d);
+    });
   };
   const renderCard = () => {
-    phase = "cards"; flipped = false; const card = pulls[idx]; cardWrap.classList.remove("flipped"); cardWrap.classList.add("open");
-    frontImg.src = cardImageSrc(card); bindFallback(frontImg, card); banner.textContent = ""; caption.textContent = "";
-    setTimeout(() => { if (phase === "cards" && !flipped) { flipped = true; cardWrap.classList.add("flipped"); banner.textContent = card.rarity.toUpperCase(); banner.classList.add("show"); caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${state.owned[card.id]}</span>`; } }, 650);
+    clearTimeout(flipTimer);
+    phase = "cards"; flipped = false; const card = pulls[idx]; const currentIdx = idx;
+
+    cardInner.style.transition = "none";
+    cardWrap.classList.remove("flipped");
+    cardWrap.classList.add("open");
+    frontImg.removeAttribute("src");
+    banner.textContent = "";
+    banner.classList.remove("show");
+    caption.textContent = "";
+
+    void cardInner.offsetWidth;
+    cardInner.style.transition = "";
+
+    let revealed = false;
+    const revealNow = () => {
+      if (revealed || phase !== "cards" || idx !== currentIdx || flipped) return;
+      revealed = true;
+      flipped = true;
+      cardWrap.classList.add("flipped");
+      banner.textContent = card.rarity.toUpperCase();
+      banner.classList.add("show");
+      caption.innerHTML = `<span>${card.name}</span><span class="ov-dup-pill">×${state.owned[card.id]}</span>`;
+    };
+
+    frontImg.onload = () => {
+      flipTimer = setTimeout(revealNow, 350);
+    };
+    bindFallback(frontImg, card);
+    frontImg.src = cardImageSrc(card);
+
+    if (frontImg.complete && frontImg.naturalWidth > 0) {
+      flipTimer = setTimeout(revealNow, 450);
+    } else {
+      flipTimer = setTimeout(revealNow, 1500);
+    }
   };
   const startTear = () => {
     if (phase !== "wait") return; phase = "tearing"; topStrip.classList.add("ripped"); playTone("rip");
     setTimeout(() => { packScene.classList.add("drop-out"); packScene.style.display = "none"; renderCard(); }, 700);
   };
+  const advance = () => {
+    if (phase === "wait") startTear();
+    else if (phase === "cards") {
+      if (!flipped) return;
+      idx++;
+      if (idx < pulls.length) renderCard();
+      else showSummary();
+    }
+  };
   topStrip.onclick = startTear;
-  cardWrap.onclick = () => { if (phase !== "cards") return; idx++; if (idx < pulls.length) renderCard(); else showSummary(); };
-  document.getElementById("ov-next").onclick = () => { if (phase === "wait") startTear(); else if (phase === "cards") { idx++; if (idx < pulls.length) renderCard(); else showSummary(); } };
-  document.getElementById("ov-close").onclick = () => { overlay.classList.remove("open"); isOpening = false; renderKpis(); maybeTriggerSecretReveal(); };
-  document.getElementById("ov-go-album").onclick = () => { overlay.classList.remove("open"); isOpening = false; renderKpis(); switchTab("album"); maybeTriggerSecretReveal(); };
+  cardWrap.onclick = advance;
+  document.getElementById("ov-next").onclick = advance;
+  document.getElementById("ov-close").onclick = () => { clearTimeout(flipTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); maybeTriggerSecretReveal(); };
+  document.getElementById("ov-go-album").onclick = () => { clearTimeout(flipTimer); overlay.classList.remove("open"); isOpening = false; renderKpis(); switchTab("album"); maybeTriggerSecretReveal(); };
 }
 document.getElementById("btn-open-pack").addEventListener("click", openPackSequence);
 document.getElementById("pack-visual").addEventListener("click", openPackSequence);
